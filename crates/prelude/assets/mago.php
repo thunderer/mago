@@ -151,6 +151,21 @@ final class TypedWithUntil
     public function __construct(public string $type, public int $version) {}
 }
 
+#[Attribute(Attribute::TARGET_CLASS_CONSTANT | Attribute::TARGET_CONSTANT)]
+final class Values
+{
+    /**
+     * @param array<int, mixed> $values
+     */
+    public function __construct(public array $values) {}
+}
+
+#[Attribute(Attribute::TARGET_CLASS)]
+final class FinalUntil
+{
+    public function __construct(public int $version) {}
+}
+
 /**
  * Treats the parameter, return, or property as having no native type
  * declaration starting from the given PHP version.

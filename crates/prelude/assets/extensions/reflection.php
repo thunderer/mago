@@ -709,6 +709,7 @@ final class ReflectionReference
 }
 
 #[Mago\AvailableSince(80400)]
+#[Mago\FinalUntil(80499)]
 class ReflectionConstant implements Reflector
 {
     #[Mago\AvailableSince(80500)]

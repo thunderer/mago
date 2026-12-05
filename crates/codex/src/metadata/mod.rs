@@ -1164,6 +1164,26 @@ impl CodebaseMetadata {
         Some(invalid_files)
     }
 
+    pub fn specialize(&mut self, version: mago_php_version::PHPVersion) {
+        for constant in self.constants.values_mut() {
+            constant.select_value(version);
+        }
+
+        for class_like in self.class_likes.values_mut() {
+            for constant in class_like.constants.values_mut() {
+                constant.select_value(version);
+            }
+
+            if let Some(until) = class_like.final_until {
+                class_like.flags.set(crate::metadata::flags::MetadataFlags::FINAL, version <= until);
+            }
+        }
+
+        for function_like in self.function_likes.values_mut() {
+            function_like.parameters.retain(|parameter| parameter.version_constraint.allows_version(version));
+        }
+    }
+
     /// Merges information from another `CodebaseMetadata` into this one.
     ///
     /// When both metadata have the same priority, the one with the smaller span is kept

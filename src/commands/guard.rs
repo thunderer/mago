@@ -160,8 +160,9 @@ impl GuardCommand {
         let command_start = trace_enabled.then(Instant::now);
 
         let prelude_start = trace_enabled.then(Instant::now);
-        let Prelude { database, metadata, .. } =
+        let Prelude { database, mut metadata, .. } =
             if self.no_stubs { Prelude::default() } else { crate::prelude::load() };
+        metadata.specialize(configuration.php_version);
         let prelude_duration = prelude_start.map(|s| s.elapsed());
 
         // Determine requested mode from CLI flags

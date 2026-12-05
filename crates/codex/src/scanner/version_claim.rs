@@ -1,5 +1,7 @@
 use mago_allocator::Arena;
+use mago_names::scope::NamespaceScope;
 use mago_php_version::PHPVersion;
+use mago_syntax::cst::ArrayElement;
 use mago_syntax::cst::AttributeList;
 use mago_syntax::cst::Expression;
 use mago_syntax::cst::Literal;
@@ -15,6 +17,8 @@ use mago_word::word;
 
 use crate::metadata::version_constraint::VersionConstraint;
 use crate::scanner::Context;
+use crate::scanner::inference::infer;
+use crate::ttype::union::TUnion;
 
 /// Outcome of evaluating the `Mago\*` version-gating attributes on a symbol
 /// against the configured PHP version.
@@ -288,4 +292,70 @@ fn literal_string(expression: &Expression<'_>) -> Option<Word> {
         Expression::Literal(Literal::String(LiteralString { value: Some(value), .. })) => Some(word(value)),
         _ => None,
     }
+}
+
+pub fn scan_value_history<'arena, A>(
+    attribute_lists: &'arena Sequence<'arena, AttributeList<'arena>>,
+    context: &Context<'_, 'arena, A>,
+    scope: &NamespaceScope,
+    classname: Option<Word>,
+) -> Vec<(PHPVersion, TUnion)>
+where
+    A: Arena,
+{
+    let mut history = Vec::new();
+    for attribute_list in attribute_lists {
+        for attribute in &attribute_list.attributes {
+            let resolved = context.resolved_names.get(&attribute.name);
+            if !mago_bytes::trim_start_byte(resolved, b'\\').eq_ignore_ascii_case(b"Mago\\Values") {
+                continue;
+            }
+
+            let Some(values) = attribute.argument_list.as_ref().and_then(|list| list.arguments.iter().next()?.value())
+            else {
+                continue;
+            };
+
+            let elements = match values.unparenthesized() {
+                Expression::Array(array) => &array.elements,
+                Expression::LegacyArray(array) => &array.elements,
+                _ => continue,
+            };
+
+            for element in elements.iter() {
+                let ArrayElement::KeyValue(element) = element else {
+                    continue;
+                };
+
+                if let (Some(version), Some(value)) =
+                    (literal_u32(element.key), infer(context, scope, element.value, classname))
+                {
+                    history.push((decode_decimal_version_id(version), value));
+                }
+            }
+        }
+    }
+
+    history.sort_by_key(|(version, _)| *version);
+    history
+}
+
+pub fn scan_final_until<'arena, A>(
+    attribute_lists: &'arena Sequence<'arena, AttributeList<'arena>>,
+    context: &Context<'_, 'arena, A>,
+) -> Option<PHPVersion>
+where
+    A: Arena,
+{
+    attribute_lists
+        .iter()
+        .flat_map(|attribute_list| attribute_list.attributes.iter())
+        .filter(|attribute| {
+            mago_bytes::trim_start_byte(context.resolved_names.get(&attribute.name), b'\\')
+                .eq_ignore_ascii_case(b"Mago\\FinalUntil")
+        })
+        .filter_map(|attribute| attribute.argument_list.as_ref()?.arguments.iter().next()?.value())
+        .filter_map(literal_u32)
+        .map(decode_decimal_version_id)
+        .max()
 }

@@ -331,7 +331,10 @@ impl AnalyzeCommand {
         );
 
         drop(loading);
-        let Prelude { database: prelude_database, metadata, symbol_references } = prelude;
+        let Prelude { database: prelude_database, mut metadata, symbol_references } = prelude;
+        let specialize_start = std::time::Instant::now();
+        metadata.specialize(configuration.php_version);
+        tracing::trace!("Prelude specialized in {:?}.", specialize_start.elapsed());
         let mut database = database?;
         rename_substituted_files(&mut database, &configuration.source.workspace, &substitutions);
         database.merge_base(prelude_database);
@@ -415,8 +418,9 @@ impl AnalyzeCommand {
                 configuration.analyzer.performance.slow_file_warning_threshold_ms = threshold;
             }
 
-            let Prelude { database, metadata, symbol_references } =
+            let Prelude { database, mut metadata, symbol_references } =
                 if self.no_stubs { Prelude::default() } else { crate::prelude::load() };
+            metadata.specialize(configuration.php_version);
 
             let mut orchestrator = create_orchestrator(&configuration, color_choice, false, false, true);
             orchestrator.add_exclude_patterns(configuration.analyzer.excludes.iter());

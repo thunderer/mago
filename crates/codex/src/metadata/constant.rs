@@ -32,6 +32,8 @@ pub struct ConstantMetadata {
     pub(crate) explicit_docblock_flags: MetadataFlags,
     pub issues: Vec<Issue>,
     pub version_constraint: VersionConstraint,
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub value_history: Vec<(PHPVersion, TUnion)>,
 }
 
 impl ConstantMetadata {
@@ -54,6 +56,7 @@ impl ConstantMetadata {
             inferred_type: None,
             issues: Vec::new(),
             version_constraint: VersionConstraint::unconstrained(),
+            value_history: Vec::new(),
         }
     }
 
@@ -61,6 +64,12 @@ impl ConstantMetadata {
     #[inline]
     pub fn take_issues(&mut self) -> Vec<Issue> {
         std::mem::take(&mut self.issues)
+    }
+
+    pub fn select_value(&mut self, version: PHPVersion) {
+        if let Some((_, value)) = self.value_history.iter().rev().find(|(since, _)| *since <= version) {
+            self.inferred_type = Some(value.clone());
+        }
     }
 
     /// Returns `true` when this constant is available in the given PHP version.

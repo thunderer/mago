@@ -27,6 +27,8 @@ pub struct ClassLikeConstantMetadata {
     #[cfg_attr(feature = "serde", serde(default))]
     pub(crate) explicit_docblock_flags: MetadataFlags,
     pub version_constraint: VersionConstraint,
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub value_history: Vec<(PHPVersion, TUnion)>,
 }
 
 impl ClassLikeConstantMetadata {
@@ -43,6 +45,7 @@ impl ClassLikeConstantMetadata {
             flags,
             explicit_docblock_flags: MetadataFlags::empty(),
             version_constraint: VersionConstraint::unconstrained(),
+            value_history: Vec::new(),
         }
     }
 
@@ -52,6 +55,12 @@ impl ClassLikeConstantMetadata {
         }
 
         self.type_declaration = Some(type_declaration);
+    }
+
+    pub fn select_value(&mut self, version: PHPVersion) {
+        if let Some((_, value)) = self.value_history.iter().rev().find(|(since, _)| *since <= version) {
+            self.inferred_type = Some(value.clone());
+        }
     }
 
     /// Returns `true` when this class constant is available in the given PHP

@@ -25,6 +25,7 @@ use crate::scanner::inference::infer_with_constants;
 use crate::scanner::ttype::get_type_metadata_from_type;
 use crate::scanner::typing_error_issue;
 use crate::scanner::version_claim::evaluate_version_attributes;
+use crate::scanner::version_claim::scan_value_history;
 use crate::ttype::builder::reject_unresolvable_tag_variable;
 use crate::ttype::resolution::TypeResolutionContext;
 
@@ -42,6 +43,7 @@ where
     let verdict = evaluate_version_attributes(&constant.attribute_lists, context, context.php_version);
 
     let attributes = scan_attribute_lists(&constant.attribute_lists, context, scope, None);
+    let value_history = scan_value_history(&constant.attribute_lists, context, scope, None);
     let document = parse_docblock(
         context,
         constant.attribute_lists.first().map_or_else(|| constant.span(), |list| list.span().join(constant.span())),
@@ -57,6 +59,7 @@ where
 
             let mut metadata = ConstantMetadata::new(name, item.span(), flags);
             metadata.version_constraint = verdict.constraint.clone();
+            metadata.value_history.clone_from(&value_history);
             metadata.attributes.clone_from(&attributes);
             metadata.inferred_type = infer_with_constants(context, scope, item.value, None, Some(constants));
 

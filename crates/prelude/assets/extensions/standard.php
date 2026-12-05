@@ -421,21 +421,28 @@ const DIRECTORY_SEPARATOR = DIRECTORY_SEPARATOR;
 
 const PATH_SEPARATOR = PATH_SEPARATOR;
 
-const GLOB_BRACE = 1024;
+#[Mago\Values([80000 => 1024, 80500 => 128])]
+const GLOB_BRACE = 128;
 
-const GLOB_MARK = 2;
+#[Mago\Values([80000 => 2, 80500 => 8])]
+const GLOB_MARK = 8;
 
-const GLOB_NOSORT = 4;
+#[Mago\Values([80000 => 4, 80500 => 32])]
+const GLOB_NOSORT = 32;
 
 const GLOB_NOCHECK = 16;
 
-const GLOB_NOESCAPE = 64;
+#[Mago\Values([80000 => 64, 80500 => 4096])]
+const GLOB_NOESCAPE = 4096;
 
-const GLOB_ERR = 1;
+#[Mago\Values([80000 => 1, 80500 => 4])]
+const GLOB_ERR = 4;
 
+#[Mago\Values([80000 => 8192, 80500 => 1073741824])]
 const GLOB_ONLYDIR = 1073741824;
 
-const GLOB_AVAILABLE_FLAGS = 1073741911;
+#[Mago\Values([80000 => 9303, 80500 => 1073746108])]
+const GLOB_AVAILABLE_FLAGS = 1073746108;
 
 const EXTR_OVERWRITE = 0;
 
@@ -558,7 +565,8 @@ const IMAGETYPE_WEBP = 18;
 
 const IMAGETYPE_UNKNOWN = 0;
 
-const IMAGETYPE_COUNT = 20;
+#[Mago\Values([80000 => 19, 80100 => 20, 80500 => 22])]
+const IMAGETYPE_COUNT = 22;
 
 #[Mago\AvailableSince(80100)]
 const IMAGETYPE_AVIF = 19;

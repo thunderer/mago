@@ -308,6 +308,7 @@ const T_OPEN_TAG_WITH_ECHO = 395;
 
 const T_CLOSE_TAG = 396;
 
+#[Mago\Values([80000 => 390, 80100 => 392, 80400 => 396, 80500 => 397])]
 const T_WHITESPACE = 397;
 
 const T_START_HEREDOC = 398;

@@ -1365,7 +1365,8 @@ class FilesystemIterator extends DirectoryIterator implements Iterator
     const CURRENT_MODE_MASK = 240;
     const KEY_AS_PATHNAME = 0;
     const KEY_AS_FILENAME = 256;
-    const FOLLOW_SYMLINKS = 512;
+    #[Mago\Values([80000 => 512, 80100 => 16384])]
+    const FOLLOW_SYMLINKS = 16384;
     const KEY_MODE_MASK = 3840;
     const NEW_CURRENT_AND_KEY = 256;
     const SKIP_DOTS = 4096;
@@ -1415,7 +1416,8 @@ class RecursiveDirectoryIterator extends FilesystemIterator implements Recursive
     const CURRENT_MODE_MASK = 240;
     const KEY_AS_PATHNAME = 0;
     const KEY_AS_FILENAME = 256;
-    const FOLLOW_SYMLINKS = 512;
+    #[Mago\Values([80000 => 512, 80100 => 16384])]
+    const FOLLOW_SYMLINKS = 16384;
     const KEY_MODE_MASK = 3840;
     const NEW_CURRENT_AND_KEY = 256;
     const SKIP_DOTS = 4096;

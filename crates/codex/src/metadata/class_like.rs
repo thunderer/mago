@@ -144,6 +144,8 @@ pub struct ClassLikeMetadata {
     #[cfg_attr(feature = "serde", serde(default))]
     pub yield_type: Option<TypeMetadata>,
     pub version_constraint: VersionConstraint,
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub final_until: Option<mago_php_version::PHPVersion>,
 }
 
 impl ClassLikeMetadata {
@@ -250,6 +252,7 @@ impl ClassLikeMetadata {
             declared_mixin_count: None,
             yield_type: None,
             version_constraint: VersionConstraint::unconstrained(),
+            final_until: None,
         }
     }
 

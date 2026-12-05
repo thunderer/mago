@@ -46,7 +46,8 @@ where
     A: Arena,
 {
     let verdict = evaluate_version_attributes(&parameter.attribute_lists, context, context.php_version);
-    if !verdict.is_available(context.php_version) {
+    let is_builtin = context.file.file_type == mago_database::file::FileType::Builtin;
+    if !is_builtin && !verdict.is_available(context.php_version) {
         return None;
     }
 
@@ -71,6 +72,10 @@ where
         flags,
     )
     .with_attributes(scan_attribute_lists(&parameter.attribute_lists, context, scope, classname));
+
+    if is_builtin {
+        metadata.version_constraint = verdict.constraint.clone();
+    }
 
     let mut type_declaration =
         parameter.hint.as_ref().map(|hint| get_type_metadata_from_hint(hint, classname, context));

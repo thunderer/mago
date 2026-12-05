@@ -75,17 +75,22 @@ namespace {
 
         public const FETCH_FUNC = 10;
 
-        public const FETCH_GROUP = 65536;
+        #[Mago\Values([80000 => 65536, 80500 => 32])]
+        public const FETCH_GROUP = 32;
 
-        public const FETCH_UNIQUE = 196608;
+        #[Mago\Values([80000 => 196608, 80500 => 64])]
+        public const FETCH_UNIQUE = 64;
 
         public const FETCH_KEY_PAIR = 12;
 
-        public const FETCH_CLASSTYPE = 262144;
+        #[Mago\Values([80000 => 262144, 80500 => 128])]
+        public const FETCH_CLASSTYPE = 128;
 
-        public const FETCH_SERIALIZE = 524288;
+        #[Mago\Values([80000 => 524288, 80500 => 512])]
+        public const FETCH_SERIALIZE = 512;
 
-        public const FETCH_PROPS_LATE = 1048576;
+        #[Mago\Values([80000 => 1048576, 80500 => 256])]
+        public const FETCH_PROPS_LATE = 256;
 
         public const FETCH_NAMED = 11;
 

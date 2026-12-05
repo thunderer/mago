@@ -4,6 +4,7 @@ use mago_span::Span;
 use crate::metadata::attribute::AttributeMetadata;
 use crate::metadata::flags::MetadataFlags;
 use crate::metadata::ttype::TypeMetadata;
+use crate::metadata::version_constraint::VersionConstraint;
 use crate::misc::VariableIdentifier;
 use crate::ttype::atomic::TAtomic;
 
@@ -17,6 +18,9 @@ use crate::ttype::atomic::TAtomic;
 pub struct FunctionLikeParameterMetadata {
     /// Attributes attached to the parameter declaration.
     pub attributes: Vec<AttributeMetadata>,
+
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub version_constraint: VersionConstraint,
 
     /// The identifier (name) of the parameter, including the leading '$'.
     pub name: VariableIdentifier,
@@ -78,6 +82,7 @@ impl FunctionLikeParameterMetadata {
     pub fn new(name: VariableIdentifier, span: Span, name_span: Span, flags: MetadataFlags) -> Self {
         Self {
             attributes: Vec::new(),
+            version_constraint: VersionConstraint::unconstrained(),
             name,
             flags,
             span,

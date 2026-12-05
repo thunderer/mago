@@ -306,6 +306,7 @@ where
 
     let mut class_like_metadata = ClassLikeMetadata::new(name, original_name, span, name_span, flags);
     class_like_metadata.version_constraint = verdict.constraint;
+    class_like_metadata.final_until = crate::scanner::version_claim::scan_final_until(attribute_lists, context);
 
     class_like_metadata.attributes = scan_attribute_lists(attribute_lists, context, scope, Some(original_name));
     class_like_metadata.enum_type = match enum_type {
@@ -1620,6 +1621,7 @@ fn enum_instance_union(name: Word) -> TUnion {
 fn create_enum_value_parameter(backing_type: TAtomic, enum_method_span: Span) -> FunctionLikeParameterMetadata {
     FunctionLikeParameterMetadata {
         attributes: vec![],
+        version_constraint: crate::metadata::version_constraint::VersionConstraint::unconstrained(),
         name: VariableIdentifier(word("$value")),
         type_declaration_metadata: Some(TypeMetadata::new(
             TUnion::from_vec(vec![backing_type.clone()]),

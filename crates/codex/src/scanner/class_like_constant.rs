@@ -24,6 +24,7 @@ use crate::scanner::ttype::get_type_metadata_from_type;
 use crate::scanner::ttype::merge_type_preserving_nullability;
 use crate::scanner::typing_error_issue;
 use crate::scanner::version_claim::evaluate_version_attributes;
+use crate::scanner::version_claim::scan_value_history;
 use crate::ttype::atomic::TAtomic;
 use crate::ttype::atomic::reference::TReference;
 use crate::ttype::atomic::reference::TReferenceMemberSelector;
@@ -48,6 +49,7 @@ where
     let verdict = evaluate_version_attributes(&constant.attribute_lists, context, context.php_version);
 
     let attributes = scan_attribute_lists(&constant.attribute_lists, context, scope, classname);
+    let value_history = scan_value_history(&constant.attribute_lists, context, scope, classname);
     let visibility =
         constant.modifiers.get_first_visibility().and_then(|m| Visibility::try_from(m).ok()).unwrap_or_default();
     let is_final = constant.modifiers.contains_final();
@@ -80,6 +82,7 @@ where
         .map(|item| {
             let mut meta = ClassLikeConstantMetadata::new(word(item.name.value), item.span(), visibility, flags);
             meta.version_constraint = verdict.constraint.clone();
+            meta.value_history.clone_from(&value_history);
             if let Some(type_declaration) = type_declaration.clone() {
                 meta.set_type_declaration(type_declaration);
             }
