@@ -186,6 +186,13 @@ final class UntypedUntil
 }
 
 /**
+ * Marks the class as not cloneable: `clone` on an instance of it, or of a class that extends it,
+ * throws an `Error`.
+ */
+#[Attribute(Attribute::TARGET_CLASS)]
+final class NotCloneable {}
+
+/**
  * Inspect the type of the given value.
  *
  * This function is used for debugging purposes to output the type of a variable.

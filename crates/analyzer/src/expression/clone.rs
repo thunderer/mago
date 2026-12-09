@@ -37,6 +37,7 @@ impl<'ast, 'arena> Analyzable<'ast, 'arena> for Clone<'arena> {
         let mut invalid_clone_atomics = vec![];
         let mut has_mixed_type = false;
         let mut has_cloneable_object = false;
+        let mut has_uncloneable_class = false;
 
         let mut atomic_types = object_type.types.iter().collect::<Vec<_>>();
         while let Some(atomic_type) = atomic_types.pop() {
@@ -53,6 +54,17 @@ impl<'ast, 'arena> Analyzable<'ast, 'arena> for Clone<'arena> {
                             && !context.codebase.class_or_interface_exists(named_object.name.as_bytes())
                         {
                             invalid_clone_atomics.push(atomic_type);
+                        } else if context.codebase.get_class_like(named_object.name.as_bytes()).is_some_and(|class| {
+                            class.flags.is_not_cloneable()
+                                || class.all_parent_classes.iter().any(|parent| {
+                                    context
+                                        .codebase
+                                        .get_class_like(parent.as_bytes())
+                                        .is_some_and(|parent| parent.flags.is_not_cloneable())
+                                })
+                        }) {
+                            invalid_clone_atomics.push(atomic_type);
+                            has_uncloneable_class = true;
                         } else {
                             has_cloneable_object = true;
                         }
@@ -114,6 +126,11 @@ impl<'ast, 'arena> Analyzable<'ast, 'arena> for Clone<'arena> {
                     (
                         "This expression is an enum, which is not cloneable",
                         "PHP enums are singleton-like objects and cannot be cloned. This will cause a fatal `Error`.",
+                    )
+                } else if has_uncloneable_class {
+                    (
+                        "This expression is an instance of a class that cannot be cloned",
+                        "PHP throws an `Error` when an instance of this class, or of a class that extends it, is cloned.",
                     )
                 } else {
                     (

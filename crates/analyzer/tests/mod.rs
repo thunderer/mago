@@ -4344,6 +4344,7 @@ test_case!(closure_in_argument_branch_gets_parameter_types);
 test_case!(closure_in_array_argument_gets_element_signature);
 test_case!(issue_3084);
 
+test_case!(clone_not_cloneable_attribute, expected_issue_counts = [("invalid-clone", 2)]);
 test_case!(
     tentative_return_type_override,
     {

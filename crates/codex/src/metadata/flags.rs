@@ -57,6 +57,7 @@ impl MetadataFlags {
     pub const CALLS_PARENT_CONSTRUCTOR: MetadataFlags = MetadataFlags(1 << 46);
     pub const PUBLIC_SET: MetadataFlags = MetadataFlags(1 << 47);
     pub const TENTATIVE_RETURN_TYPE: MetadataFlags = MetadataFlags(1 << 48);
+    pub const NOT_CLONEABLE: MetadataFlags = MetadataFlags(1 << 49);
 }
 
 impl MetadataFlags {
@@ -361,6 +362,12 @@ impl MetadataFlags {
     #[must_use]
     pub const fn has_tentative_return_type(self) -> bool {
         self.contains(Self::TENTATIVE_RETURN_TYPE)
+    }
+
+    #[inline]
+    #[must_use]
+    pub const fn is_not_cloneable(self) -> bool {
+        self.contains(Self::NOT_CLONEABLE)
     }
 
     #[inline]

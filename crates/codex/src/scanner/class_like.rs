@@ -309,6 +309,13 @@ where
     class_like_metadata.version_constraint = verdict.constraint;
 
     class_like_metadata.attributes = scan_attribute_lists(attribute_lists, context, scope, Some(original_name));
+    if class_like_metadata
+        .attributes
+        .iter()
+        .any(|attribute| attribute.name.as_bytes().eq_ignore_ascii_case(b"Mago\\NotCloneable"))
+    {
+        class_like_metadata.flags |= MetadataFlags::NOT_CLONEABLE;
+    }
     class_like_metadata.enum_type = match enum_type {
         Some(EnumBackingTypeHint { hint: Hint::String(_), .. }) => Some(TAtomic::Scalar(TScalar::string())),
         Some(EnumBackingTypeHint { hint: Hint::Integer(_), .. }) => Some(TAtomic::Scalar(TScalar::int())),
