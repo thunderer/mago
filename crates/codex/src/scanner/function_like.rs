@@ -450,6 +450,9 @@ fn scan_function_like_docblock<A>(
                 metadata.flags |= MetadataFlags::IGNORE_FALSABLE_RETURN;
                 ignore_falsable_return = true;
             }
+            TagValue::Generic(_) if tag.name.value.eq_ignore_ascii_case(b"tentative-return-type") => {
+                metadata.flags |= MetadataFlags::TENTATIVE_RETURN_TYPE;
+            }
             TagValue::InheritDoc(_) => {
                 metadata.flags |= MetadataFlags::INHERITS_DOCS;
             }
@@ -730,7 +733,7 @@ fn scan_function_like_docblock<A>(
         {
             Ok(return_type_signature) => {
                 let is_abstract_method = metadata.method_metadata.as_ref().is_some_and(|m| m.is_abstract);
-                let return_type_signature = if is_abstract_method {
+                let return_type_signature = if is_abstract_method || metadata.flags.has_tentative_return_type() {
                     return_type_signature
                 } else {
                     let real_type = metadata.return_type_declaration_metadata.as_ref();

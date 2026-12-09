@@ -4344,6 +4344,21 @@ test_case!(closure_in_argument_branch_gets_parameter_types);
 test_case!(closure_in_array_argument_gets_element_signature);
 test_case!(issue_3084);
 
+test_case!(
+    tentative_return_type_override,
+    {
+        let mut settings = default_test_settings();
+        settings.version = mago_php_version::PHPVersion::PHP84;
+        settings
+    },
+    expected_issue_counts = [("deprecated-feature", 2)]
+);
+test_case!(tentative_return_type_override_php80, {
+    let mut settings = default_test_settings();
+    settings.version = mago_php_version::PHPVersion::PHP80;
+    settings
+});
+
 #[test]
 #[cfg_attr(miri, ignore)]
 fn test_all_test_cases_are_ran() {

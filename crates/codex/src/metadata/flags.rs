@@ -56,6 +56,7 @@ impl MetadataFlags {
     pub const ALLOWS_DYNAMIC_PROPERTIES: MetadataFlags = MetadataFlags(1 << 45);
     pub const CALLS_PARENT_CONSTRUCTOR: MetadataFlags = MetadataFlags(1 << 46);
     pub const PUBLIC_SET: MetadataFlags = MetadataFlags(1 << 47);
+    pub const TENTATIVE_RETURN_TYPE: MetadataFlags = MetadataFlags(1 << 48);
 }
 
 impl MetadataFlags {
@@ -354,6 +355,12 @@ impl MetadataFlags {
     #[must_use]
     pub const fn is_external(self) -> bool {
         self.contains(Self::EXTERNAL)
+    }
+
+    #[inline]
+    #[must_use]
+    pub const fn has_tentative_return_type(self) -> bool {
+        self.contains(Self::TENTATIVE_RETURN_TYPE)
     }
 
     #[inline]

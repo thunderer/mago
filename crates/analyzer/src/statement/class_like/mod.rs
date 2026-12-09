@@ -3619,6 +3619,39 @@ fn report_signature_compatibility_issue<'ctx, A>(
                 .with_help(format!("Add a return type declaration compatible with `{parent_type}`.")),
             );
         }
+        SignatureCompatibilityIssue::TentativeReturnTypeMismatch { child_type, parent_type } => {
+            if context.settings.version < mago_php_version::PHPVersion::PHP81
+                || parent_method
+                    .attributes
+                    .iter()
+                    .any(|attribute| attribute.name.as_bytes().eq_ignore_ascii_case(b"ReturnTypeWillChange"))
+            {
+                return;
+            }
+
+            let problem = match child_type {
+                Some(child_type) => format!("returns `{child_type}`"),
+                None => String::from("has no return type declaration"),
+            };
+
+            context.collector.report_with_code(
+                IssueCode::DeprecatedFeature,
+                Issue::warning(format!(
+                    "Return type of `{child_name}::{method_name}()` should be compatible with `{parent_type}` of `{parent_name}::{method_name}()`"
+                ))
+                .with_annotation(Annotation::primary(primary_span).with_message(format!("This method {problem}")))
+                .with_annotation(Annotation::secondary(parent_class_span).with_message(format!(
+                    "`{parent_name}::{method_name}()` has the tentative return type `{parent_type}`"
+                )))
+                .with_annotation(
+                    Annotation::secondary(child_class_span).with_message(format!("In class `{child_name}`")),
+                )
+                .with_note("Since PHP 8.1, an override that does not keep a tentative return type is deprecated.")
+                .with_help(format!(
+                    "Declare a return type compatible with `{parent_type}`, or add `#[\\ReturnTypeWillChange]` to the method."
+                )),
+            );
+        }
         SignatureCompatibilityIssue::ParameterNameMismatch {
             parameter_index,
             child_name: child_param_name,

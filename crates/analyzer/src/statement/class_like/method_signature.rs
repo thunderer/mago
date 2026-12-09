@@ -30,6 +30,7 @@ pub enum SignatureCompatibilityIssue {
     IncompatibleReturnType { child_type: Word, parent_type: Word },
     IncompatibleThrowType { child_type: Word, parent_type: Word, child_is_implicit: bool },
     MissingReturnTypeDeclaration { parent_type: Word },
+    TentativeReturnTypeMismatch { child_type: Option<Word>, parent_type: Word },
     ParameterNameMismatch { parameter_index: usize, child_name: Word, parent_name: Word },
 }
 
@@ -372,15 +373,22 @@ pub fn validate_method_signature_compatibility(
 
     if let Some(parent_return) = &parent_method.return_type_declaration_metadata
         && child_method.return_type_declaration_metadata.is_none()
-        && !parent_method.flags.is_built_in()
+        && (!parent_method.flags.is_built_in() || parent_method.flags.has_tentative_return_type())
     {
         let mut expanded_parent_return_type = parent_return.type_union.clone();
         if expanded_parent_return_type.is_expandable() {
             expand_union(codebase, &mut expanded_parent_return_type, &parent_expansion_options);
         }
 
-        issues.push(SignatureCompatibilityIssue::MissingReturnTypeDeclaration {
-            parent_type: expanded_parent_return_type.get_id(),
+        issues.push(if parent_method.flags.has_tentative_return_type() {
+            SignatureCompatibilityIssue::TentativeReturnTypeMismatch {
+                child_type: None,
+                parent_type: expanded_parent_return_type.get_id(),
+            }
+        } else {
+            SignatureCompatibilityIssue::MissingReturnTypeDeclaration {
+                parent_type: expanded_parent_return_type.get_id(),
+            }
         });
         return issues;
     }
@@ -412,9 +420,16 @@ pub fn validate_method_signature_compatibility(
             ) && !native_int_only_fits_as_float(Some(&child_return.type_union), Some(&parent_return.type_union));
 
         if !is_compatible {
-            issues.push(SignatureCompatibilityIssue::IncompatibleReturnType {
-                child_type: expanded_child_return_type.get_id(),
-                parent_type: expanded_parent_return_type.get_id(),
+            issues.push(if parent_method.flags.has_tentative_return_type() {
+                SignatureCompatibilityIssue::TentativeReturnTypeMismatch {
+                    child_type: Some(expanded_child_return_type.get_id()),
+                    parent_type: expanded_parent_return_type.get_id(),
+                }
+            } else {
+                SignatureCompatibilityIssue::IncompatibleReturnType {
+                    child_type: expanded_child_return_type.get_id(),
+                    parent_type: expanded_parent_return_type.get_id(),
+                }
             });
             return issues;
         }
