@@ -32,6 +32,7 @@ interface IteratorAggregate extends Traversable
      * @return Traversable<K, V>
      *
      * @throws Exception
+     * @tentative-return-type
      */
     public function getIterator(): Traversable;
 }
@@ -48,20 +49,25 @@ interface Iterator extends Traversable
      * @return null|V
      *
      * @ignore-nullable-return
+     * @tentative-return-type
      */
     public function current(): mixed;
 
+    /** @tentative-return-type */
     public function next(): void;
 
     /**
      * @return null|K
      *
      * @ignore-nullable-return
+     * @tentative-return-type
      */
     public function key(): mixed;
 
+    /** @tentative-return-type */
     public function valid(): bool;
 
+    /** @tentative-return-type */
     public function rewind(): void;
 }
 
@@ -75,6 +81,7 @@ interface ArrayAccess
      * @param K $offset
      *
      * @no-named-arguments
+     * @tentative-return-type
      */
     public function offsetExists(mixed $offset): bool;
 
@@ -84,6 +91,7 @@ interface ArrayAccess
      * @return V
      *
      * @no-named-arguments
+     * @tentative-return-type
      */
     public function offsetGet(mixed $offset): mixed;
 
@@ -92,6 +100,7 @@ interface ArrayAccess
      * @param V $value
      *
      * @no-named-arguments
+     * @tentative-return-type
      */
     public function offsetSet(mixed $offset, mixed $value): void;
 
@@ -99,6 +108,7 @@ interface ArrayAccess
      * @param K $offset
      *
      * @no-named-arguments
+     * @tentative-return-type
      */
     public function offsetUnset(mixed $offset): void;
 }
@@ -145,10 +155,13 @@ interface Throwable extends Stringable
     public function __toString();
 }
 
+#[Mago\NotCloneable]
 class Exception implements Throwable
 {
     /** @var string */
     protected $message;
+
+    private string $string = '';
 
     /** @var int */
     protected $code;
@@ -156,6 +169,10 @@ class Exception implements Throwable
     protected string $file;
 
     protected int $line;
+
+    private array $trace = [];
+
+    private ?Throwable $previous = null;
 
     /**
      * @pure
@@ -203,13 +220,17 @@ class Exception implements Throwable
 
     private function __clone(): void {}
 
+    /** @tentative-return-type */
     public function __wakeup(): void {}
 }
 
+#[Mago\NotCloneable]
 class Error implements Throwable
 {
     /** @var string */
     protected $message;
+
+    private string $string = '';
 
     /** @var int */
     protected $code;
@@ -217,6 +238,10 @@ class Error implements Throwable
     protected string $file;
 
     protected int $line;
+
+    private array $trace = [];
+
+    private ?Throwable $previous = null;
 
     /**
      * @param string $message
@@ -270,6 +295,7 @@ class Error implements Throwable
 
     private function __clone(): void {}
 
+    /** @tentative-return-type */
     public function __wakeup(): void {}
 }
 
@@ -376,12 +402,14 @@ final class Closure
 
 interface Countable
 {
+    /** @tentative-return-type */
     public function count(): int;
 }
 
 /**
  * @template-covariant T of object
  */
+#[Mago\NotCloneable]
 final class WeakReference
 {
     private function __construct() {}
@@ -466,22 +494,51 @@ interface Stringable
 #[Attribute(Attribute::TARGET_CLASS)]
 final class Attribute
 {
-    public const TARGET_CLASS = 1;
-    public const TARGET_FUNCTION = 2;
-    public const TARGET_METHOD = 4;
-    public const TARGET_PROPERTY = 8;
-    public const TARGET_CLASS_CONSTANT = 16;
-    public const TARGET_PARAMETER = 32;
+    public const int TARGET_CLASS = 1;
+    public const int TARGET_FUNCTION = 2;
+    public const int TARGET_METHOD = 4;
+    public const int TARGET_PROPERTY = 8;
+    public const int TARGET_CLASS_CONSTANT = 16;
+    public const int TARGET_PARAMETER = 32;
+
     #[Mago\AvailableSince(80500)]
-    public const TARGET_CONSTANT = 64;
-    public const TARGET_ALL = 127;
-    public const IS_REPEATABLE = 128;
+    public const int TARGET_CONSTANT = 64;
+
+    #[Mago\AvailableUntil(80499)]
+    public const int TARGET_ALL = 63;
+
+    #[Mago\AvailableSince(80500)]
+    public const int TARGET_ALL = 127;
+
+    #[Mago\AvailableUntil(80499)]
+    public const int IS_REPEATABLE = 64;
+
+    #[Mago\AvailableSince(80500)]
+    public const int IS_REPEATABLE = 128;
 
     public int $flags;
 
     public function __construct(int $flags = self::TARGET_ALL) {}
 }
 
+#[Mago\AvailableUntil(80199)]
+final class InternalIterator implements Iterator
+{
+    private function __construct() {}
+
+    public function current(): mixed {}
+
+    public function next(): void {}
+
+    public function key(): mixed {}
+
+    public function valid(): bool {}
+
+    public function rewind(): void {}
+}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\NotCloneable]
 final class InternalIterator implements Iterator
 {
     private function __construct() {}
@@ -581,6 +638,7 @@ interface __INTERNAL_DO_NOT_USE__StringBackedEnum extends BackedEnum
  * @template TReturn
  * @template TSuspend
  */
+#[Mago\NotCloneable]
 #[Mago\AvailableSince(80100)]
 final class Fiber
 {
@@ -647,7 +705,7 @@ final class Fiber
 #[Mago\AvailableSince(80100)]
 final class FiberError extends Error
 {
-    public function __construct() {}
+    private function __construct() {}
 }
 
 #[Attribute(Attribute::TARGET_METHOD)]
@@ -814,6 +872,10 @@ function str_increment(string $string): string {}
 
 function error_reporting(?int $error_level = null): int {}
 
+#[Mago\AvailableUntil(80099)]
+function define(string $constant_name, $value, bool $case_insensitive = false): bool {}
+
+#[Mago\AvailableSince(80100)]
 function define(string $constant_name, mixed $value, bool $case_insensitive = false): bool {}
 
 /**
@@ -957,8 +1019,16 @@ function get_object_vars(object $object): array {}
  */
 function get_class_methods(object|string $object_or_class): array {}
 
+#[Mago\AvailableUntil(80399)]
+function trigger_error(string $message, int $error_level = E_USER_NOTICE): bool {}
+
+#[Mago\AvailableSince(80400)]
 function trigger_error(string $message, int $error_level = E_USER_NOTICE): true {}
 
+#[Mago\AvailableUntil(80399)]
+function user_error(string $message, int $error_level = E_USER_NOTICE): bool {}
+
+#[Mago\AvailableSince(80400)]
 function user_error(string $message, int $error_level = E_USER_NOTICE): true {}
 
 /**
@@ -974,6 +1044,10 @@ function set_error_handler(?callable $callback, int $error_levels = E_ALL) {}
 #[Mago\AvailableSince(80500)]
 function get_error_handler(): ?callable {}
 
+#[Mago\AvailableUntil(80199)]
+function restore_error_handler(): bool {}
+
+#[Mago\AvailableSince(80200)]
 function restore_error_handler(): true {}
 
 /**
@@ -989,6 +1063,10 @@ function set_exception_handler(?callable $callback) {}
 #[Mago\AvailableSince(80500)]
 function get_exception_handler(): ?callable {}
 
+#[Mago\AvailableUntil(80199)]
+function restore_exception_handler(): bool {}
+
+#[Mago\AvailableSince(80200)]
 function restore_exception_handler(): true {}
 
 /**
@@ -1104,13 +1182,13 @@ function get_resources(?string $type = null): array {}
 #[Mago\AvailableSince(80500)]
 function clone(object $object, array $withProperties = []): object {}
 
+#[Mago\AvailableSince(80400)]
 function exit(string|int $status = 0): never {}
 
+#[Mago\AvailableSince(80400)]
 function die(string|int $status = 0): never {}
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.4')]
 const E_STRICT = 2048;
 
 const E_ERROR = 1;
@@ -1141,6 +1219,10 @@ const E_USER_NOTICE = 1024;
 
 const E_USER_DEPRECATED = 16384;
 
+#[Mago\AvailableUntil(80399)]
+const E_ALL = 32767;
+
+#[Mago\AvailableSince(80400)]
 const E_ALL = 30719;
 
 const DEBUG_BACKTRACE_PROVIDE_OBJECT = 1;
@@ -1250,7 +1332,7 @@ const PHP_MAXPATHLEN = 4096;
 
 const PHP_INT_MAX = 9223372036854775807;
 
-const PHP_INT_MIN = -9223372036854775808;
+const PHP_INT_MIN = -9223372036854775807 - 1;
 
 const PHP_INT_SIZE = 8;
 
