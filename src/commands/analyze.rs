@@ -312,7 +312,7 @@ impl AnalyzeCommand {
             orchestrator.set_external_analyzer_handle(external_analyzer);
         }
 
-        let loading = (!self.no_stubs).then(crate::prelude::Loading::new);
+        let loading = (!self.no_stubs).then(|| crate::prelude::Loading::new(configuration.php_version));
         let (prelude, database) = rayon::join(
             || {
                 let start = trace_enabled.then(Instant::now);
@@ -417,7 +417,7 @@ impl AnalyzeCommand {
             }
 
             let Prelude { database, metadata, symbol_references } =
-                if self.no_stubs { Prelude::default() } else { crate::prelude::load() };
+                if self.no_stubs { Prelude::default() } else { crate::prelude::load(configuration.php_version) };
 
             let mut orchestrator = create_orchestrator(&configuration, color_choice, false, false, true);
             orchestrator.add_exclude_patterns(configuration.analyzer.excludes.iter());

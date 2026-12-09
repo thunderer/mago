@@ -1,13 +1,16 @@
 use std::borrow::Cow;
+use std::sync::Arc;
 
-use mago_allocator::Arena;
 use mago_allocator::LocalArena;
+use mago_php_version::PHPVersion;
 use rust_embed::RustEmbed;
 
 use mago_codex::metadata::CodebaseMetadata;
 use mago_codex::populator::populate_codebase;
 use mago_codex::reference::SymbolReferences;
-use mago_codex::scanner::scan_program;
+use mago_codex::scanner::scan_program_with_selection;
+use mago_codex::scanner::selection::DeclarationSelection;
+use mago_codex::scanner::selection::SelectionInput;
 use mago_database::DatabaseReader;
 use mago_database::ReadDatabase;
 use mago_database::file::File;
@@ -23,11 +26,16 @@ use crate::Prelude;
 #[include = "*.php"]
 struct PHPAssets;
 
-pub(crate) fn build_prelude_internal() -> Prelude {
-    let mut arena = LocalArena::new();
+pub(crate) fn build_prelude_internal(version: PHPVersion) -> Prelude {
+    build_prelude_with_overlaps(version).0
+}
+
+/// Builds the prelude for `version` and lists every symbol that more than one declaration claims
+/// for that version, as `key: file:line, file:line`.
+pub(crate) fn build_prelude_with_overlaps(version: PHPVersion) -> (Prelude, Vec<String>) {
     let database = get_prelude_database();
     let read_db = database.read_only();
-    let mut metadata = get_prelude_metadata(&mut arena, &read_db);
+    let (mut metadata, overlaps) = get_prelude_metadata(&read_db, version);
     let mut symbol_references = SymbolReferences::default();
 
     #[allow(clippy::default_trait_access)]
@@ -43,7 +51,7 @@ pub(crate) fn build_prelude_internal() -> Prelude {
     safe_symbols.extend(metadata.constants.keys().copied());
     metadata.safe_symbols = safe_symbols;
 
-    Prelude { database, metadata, symbol_references }
+    (Prelude { database, metadata, symbol_references }, overlaps)
 }
 
 fn get_prelude_database() -> mago_database::Database<'static> {
@@ -83,33 +91,56 @@ fn get_prelude_database() -> mago_database::Database<'static> {
     db
 }
 
-fn get_prelude_metadata(arena: &mut LocalArena, database: &ReadDatabase) -> CodebaseMetadata {
+fn get_prelude_metadata(database: &ReadDatabase, version: PHPVersion) -> (CodebaseMetadata, Vec<String>) {
+    let arena = LocalArena::new();
+    let files: Vec<Arc<File>> = database.files().collect();
+
+    let mut parsed = Vec::with_capacity(files.len());
+    for file in &files {
+        let program = parse_file(&arena, file);
+        if program.has_errors() {
+            panic!(
+                "Prelude file '{}' has parse errors, which is not allowed.",
+                String::from_utf8_lossy(file.name.as_ref())
+            );
+        }
+
+        let resolved_names = NameResolver::new(&arena).resolve(program);
+        parsed.push((program, resolved_names));
+    }
+
+    let inputs: Vec<SelectionInput<'_, '_, LocalArena>> = files
+        .iter()
+        .zip(&parsed)
+        .map(|(file, (program, resolved_names))| SelectionInput { arena: &arena, file, program, resolved_names })
+        .collect();
+    let selection = DeclarationSelection::select(&inputs, version);
+
     let mut metadata = CodebaseMetadata::default();
-    for file in database.files() {
-        arena.reset();
-
-        let file_metadata = scan_file_for_metadata(&file, arena);
-
-        metadata.extend(file_metadata);
+    for (file, (program, resolved_names)) in files.iter().zip(&parsed) {
+        metadata.extend(scan_program_with_selection(&arena, file, program, resolved_names, version, Some(&selection)));
     }
 
-    metadata
-}
+    let overlaps = selection
+        .overlaps()
+        .iter()
+        .map(|overlap| {
+            let places: Vec<String> = overlap
+                .spans
+                .iter()
+                .map(|span| match database.get(&span.file_id) {
+                    Ok(file) => format!(
+                        "{}:{}",
+                        String::from_utf8_lossy(file.name.as_ref()).trim_start_matches("mago_prelude_"),
+                        file.line_number(span.start.offset) + 1
+                    ),
+                    Err(_) => String::from("?"),
+                })
+                .collect();
 
-fn scan_file_for_metadata<A>(source_file: &File, arena: &A) -> CodebaseMetadata
-where
-    A: Arena,
-{
-    let program = parse_file(arena, source_file);
-    if program.has_errors() {
-        panic!(
-            "Prelude file '{}' has parse errors, which is not allowed.",
-            String::from_utf8_lossy(source_file.name.as_ref())
-        );
-    }
+            format!("{}: {}", overlap.key, places.join(", "))
+        })
+        .collect();
 
-    let resolver = NameResolver::new(arena);
-    let resolved_names = resolver.resolve(program);
-
-    scan_program(arena, source_file, program, &resolved_names, mago_php_version::PHPVersion::LATEST)
+    (metadata, overlaps)
 }

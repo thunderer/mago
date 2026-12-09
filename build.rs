@@ -2,9 +2,12 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use mago_php_version::PHPVersion;
 use mago_prelude::Prelude;
 
 const PRELUDE_FRAMES: usize = 4;
+const PRELUDE_COMPRESSION_LEVEL: i32 = 19;
+const PRELUDE_STACK_SIZE: usize = 36 * 1024 * 1024;
 
 pub fn main() -> io::Result<()> {
     println!("cargo:rustc-env=TARGET={}", std::env::var("TARGET").unwrap());
@@ -26,39 +29,102 @@ pub fn main() -> io::Result<()> {
     let out_dir = std::env::var("OUT_DIR").expect("OUT_DIR environment variable not set");
     let out_dir = Path::new(&out_dir);
 
-    let prelude = std::thread::Builder::new()
-        .stack_size(36 * 1024 * 1024)
-        .name("prelude_builder".into())
-        .spawn(Prelude::build)?
-        .join()
-        .expect("Failed to join prelude thread");
+    let versions: Vec<PHPVersion> = (0..=4)
+        .map(|minor| PHPVersion::new(7, minor, 0))
+        .chain((0..=6).map(|minor| PHPVersion::new(8, minor, 0)))
+        .collect();
+    let preludes: Vec<Prelude> = std::thread::scope(|scope| {
+        let handles: Vec<_> = versions
+            .iter()
+            .map(|&version| {
+                std::thread::Builder::new()
+                    .stack_size(PRELUDE_STACK_SIZE)
+                    .name("prelude_builder".into())
+                    .spawn_scoped(scope, move || Prelude::build_for(version))
+            })
+            .collect::<io::Result<_>>()?;
 
-    let encoded = prelude.encode().expect("Failed to encode the prelude");
-    let chunks: Vec<&[u8]> = encoded.chunks(encoded.len().div_ceil(PRELUDE_FRAMES)).collect();
-    let compressed: Vec<io::Result<Vec<u8>>> = std::thread::scope(|scope| {
-        let handles: Vec<_> = chunks.iter().map(|chunk| scope.spawn(|| zstd::bulk::compress(chunk, 19))).collect();
-        handles.into_iter().map(|handle| handle.join().expect("Failed to join compression thread")).collect()
-    });
+        Ok::<_, io::Error>(
+            handles.into_iter().map(|handle| handle.join().expect("Failed to join prelude thread")).collect(),
+        )
+    })?;
+
+    let latest = versions
+        .iter()
+        .position(|version| *version == PHPVersion::LATEST)
+        .expect("No prelude for PHP's latest version");
+    fs::write(out_dir.join("builtin_symbols.rs"), builtin_symbols(&preludes[latest]))?;
+
+    let mut distinct = vec![latest];
+    let mut table = Vec::with_capacity(versions.len());
+    for (index, version) in versions.iter().enumerate() {
+        let stream = match distinct.iter().position(|&kept| same(&preludes[kept], &preludes[index])) {
+            Some(stream) => stream,
+            None => {
+                distinct.push(index);
+                distinct.len() - 1
+            }
+        };
+        table.push(format!("({}, {}, {stream})", version.major(), version.minor()));
+    }
+
+    let encoded: Vec<Vec<u8>> =
+        distinct.iter().map(|&index| preludes[index].encode().expect("Failed to encode the prelude")).collect();
+    let base = &encoded[0];
+    assert!(!base.starts_with(&0xEC30_A437_u32.to_le_bytes()), "The prelude must not read as a zstd dictionary header");
 
     let mut stream = Vec::new();
-    let mut frames = Vec::with_capacity(chunks.len());
-    for (chunk, frame) in chunks.iter().zip(compressed) {
-        let frame = frame?;
-        frames.push(format!("({}, {})", frame.len(), chunk.len()));
-        stream.extend(frame);
+    let mut streams = Vec::with_capacity(encoded.len());
+    for (index, plain) in encoded.iter().enumerate() {
+        let dictionary: &[u8] = if index == 0 { &[] } else { base };
+        let mut frames = Vec::with_capacity(PRELUDE_FRAMES);
+        for (frame, size) in compress(plain, dictionary)? {
+            frames.push(format!("({}, {size})", frame.len()));
+            stream.extend(frame);
+        }
+        streams.push(format!("&[{}]", frames.join(", ")));
     }
+
     fs::write(out_dir.join("prelude.zst"), stream)?;
     fs::write(
         out_dir.join("prelude_frames.rs"),
-        format!("const FRAMES: [(usize, usize); {}] = [{}];\n", frames.len(), frames.join(", ")),
+        format!(
+            "const STREAMS: [&[(usize, usize)]; {}] = [{}];\nconst VERSIONS: [(u32, u32, usize); {}] = [{}];\n",
+            streams.len(),
+            streams.join(", "),
+            table.len(),
+            table.join(", ")
+        ),
     )?;
 
-    let plain =
-        bincode::serde::encode_to_vec(&prelude, bincode::config::standard()).expect("Failed to encode the prelude");
-    fs::write(out_dir.join("prelude.bin"), plain)?;
-    fs::write(out_dir.join("builtin_symbols.rs"), builtin_symbols(&prelude))?;
-
     Ok(())
+}
+
+/// Whether two preludes hold the same metadata and symbol references.
+fn same(a: &Prelude, b: &Prelude) -> bool {
+    a.metadata == b.metadata && a.symbol_references == b.symbol_references
+}
+
+/// Compress `plain` in independent frames, each against `dictionary` when it is not empty.
+fn compress(plain: &[u8], dictionary: &[u8]) -> io::Result<Vec<(Vec<u8>, usize)>> {
+    let chunks: Vec<&[u8]> = plain.chunks(plain.len().div_ceil(PRELUDE_FRAMES)).collect();
+    let compressed: Vec<io::Result<Vec<u8>>> = std::thread::scope(|scope| {
+        let handles: Vec<_> = chunks
+            .iter()
+            .map(|chunk| {
+                scope.spawn(move || {
+                    if dictionary.is_empty() {
+                        zstd::bulk::compress(chunk, PRELUDE_COMPRESSION_LEVEL)
+                    } else {
+                        zstd::bulk::Compressor::with_dictionary(PRELUDE_COMPRESSION_LEVEL, dictionary)?.compress(chunk)
+                    }
+                })
+            })
+            .collect();
+        handles.into_iter().map(|handle| handle.join().expect("Failed to join compression thread")).collect()
+    });
+
+    chunks.iter().zip(compressed).map(|(chunk, frame)| Ok((frame?, chunk.len()))).collect()
 }
 
 /// Sorted tables of the prelude's symbol names, keyed as the codebase keys them.

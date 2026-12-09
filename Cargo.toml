@@ -280,7 +280,7 @@ mago-twig-formatter = { workspace = true, features = ["serde"] }
 mago-text-edit = { workspace = true }
 mago-php-version = { workspace = true }
 mago-composer = { workspace = true }
-mago-prelude = { workspace = true, features = ["serde"] }
+mago-prelude = { workspace = true, features = ["build"] }
 mago-analyzer = { workspace = true }
 mago-algebra = { workspace = true }
 mago-codex = { workspace = true }
@@ -330,7 +330,7 @@ serde_json = { workspace = true }
 
 [build-dependencies]
 mago-prelude = { workspace = true, features = ["build"] }
-bincode = { workspace = true }
+mago-php-version = { workspace = true }
 zstd = { workspace = true }
 
 [target.'cfg(any(target_os = "macos", target_os = "windows", target_env = "musl", target_env = "gnu"))'.dependencies]

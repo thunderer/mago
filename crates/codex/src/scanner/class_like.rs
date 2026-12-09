@@ -1235,6 +1235,10 @@ where
             continue;
         };
 
+        if context.is_skipped(constant.span()) {
+            continue;
+        }
+
         for constant_metadata in scan_class_like_constants(
             &mut class_like_metadata,
             constant,
@@ -1256,6 +1260,10 @@ where
         let ClassLikeMember::EnumCase(enum_case) = member else {
             continue;
         };
+
+        if context.is_skipped(enum_case.span()) {
+            continue;
+        }
 
         let case_metadata =
             scan_enum_case(name, enum_case, context, scope, Some(&codebase.constants), &class_like_metadata.constants);
@@ -1576,6 +1584,10 @@ where
                 }
             }
             ClassLikeMember::Property(property) => {
+                if context.is_skipped(property.span()) {
+                    continue;
+                }
+
                 let properties =
                     scan_properties(property, &mut class_like_metadata, name, &type_context, context, scope);
 

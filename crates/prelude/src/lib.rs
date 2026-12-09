@@ -69,15 +69,28 @@ impl Prelude {
         Ok(prelude)
     }
 
-    /// (Builder-only) Builds the prelude by parsing and analyzing all embedded PHP stub files.
-    ///
-    /// This is an expensive, one-time operation that should only be run at compile
-    /// time within a `build.rs` script. It is only available when the `build`
-    /// feature is enabled.
+    /// (Builder-only) Builds the prelude for the latest PHP version Mago knows.
     #[cfg(feature = "build")]
     #[must_use]
     pub fn build() -> Self {
-        build::build_prelude_internal()
+        Self::build_for(mago_php_version::PHPVersion::LATEST)
+    }
+
+    /// (Builder-only) Builds the prelude for `version` by parsing and scanning all embedded PHP
+    /// stub files. Of the declarations of a symbol, only the one whose `Mago\AvailableSince` /
+    /// `Mago\AvailableUntil` range contains `version` is scanned.
+    #[cfg(feature = "build")]
+    #[must_use]
+    pub fn build_for(version: mago_php_version::PHPVersion) -> Self {
+        build::build_prelude_internal(version)
+    }
+
+    /// (Builder-only) Lists every symbol that more than one stub declaration claims for `version`,
+    /// as `key: file:line, file:line`. A correct prelude has none.
+    #[cfg(feature = "build")]
+    #[must_use]
+    pub fn overlapping_declarations(version: mago_php_version::PHPVersion) -> Vec<String> {
+        build::build_prelude_with_overlaps(version).1
     }
 
     /// (Builder-only) Encodes the prelude into a compact byte slice.

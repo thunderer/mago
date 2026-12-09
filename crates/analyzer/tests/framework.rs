@@ -2,8 +2,11 @@
 
 use std::borrow::Cow;
 use std::collections::BTreeMap;
+use std::collections::HashMap;
 use std::fmt::Write as _;
+use std::sync::Arc;
 use std::sync::LazyLock;
+use std::sync::Mutex;
 
 use foldhash::HashSet;
 
@@ -24,7 +27,13 @@ use mago_word::WordSet;
 use mago_word::ascii_lowercase_word;
 use mago_word::word;
 
-static PRELUDE: LazyLock<Prelude> = LazyLock::new(Prelude::build);
+static PRELUDES: LazyLock<Mutex<HashMap<mago_php_version::PHPVersion, Arc<Prelude>>>> = LazyLock::new(Mutex::default);
+
+fn prelude_for(version: mago_php_version::PHPVersion) -> Arc<Prelude> {
+    let mut preludes = PRELUDES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+
+    Arc::clone(preludes.entry(version).or_insert_with(|| Arc::new(Prelude::build_for(version))))
+}
 static PLUGIN_REGISTRY: LazyLock<PluginRegistry> = LazyLock::new(PluginRegistry::with_library_providers);
 
 #[derive(Debug, Clone)]
@@ -135,7 +144,8 @@ pub fn check_missing_type_hints_settings() -> Settings {
 }
 
 fn run_test_case_inner(config: TestCase) {
-    let Prelude { mut database, mut metadata, mut symbol_references } = PRELUDE.clone();
+    let settings = config.settings.clone().unwrap_or_else(default_test_settings);
+    let Prelude { mut database, mut metadata, mut symbol_references } = (*prelude_for(settings.version)).clone();
 
     let file = File::ephemeral(Cow::Owned(config.name.as_bytes().to_vec()), Cow::Owned(config.content.to_vec()));
     let file_id = database.add(file);
@@ -147,8 +157,6 @@ fn run_test_case_inner(config: TestCase) {
 
     let resolver = NameResolver::new(&arena);
     let resolved_names = resolver.resolve(program);
-
-    let settings = config.settings.unwrap_or_else(default_test_settings);
 
     metadata.extend(scan_program(&arena, source_file, program, &resolved_names, settings.version));
 

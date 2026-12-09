@@ -42,10 +42,6 @@ use crate::types::WasmSettings;
 
 mod types;
 
-/// Embedded prelude containing PHP built-in symbols.
-#[allow(clippy::large_include_file)]
-const PRELUDE_BYTES: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/prelude.bin"));
-
 /// Parses a PHP version string into a `PHPVersion`.
 ///
 /// Accepts formats like "8.4", "8.3", "8.2", etc.
@@ -73,12 +69,14 @@ fn parse_php_version(version: &str) -> PHPVersion {
     }
 }
 
-/// Load and decode the embedded prelude.
-fn load_prelude() -> Prelude {
-    match Prelude::decode(PRELUDE_BYTES) {
-        Ok(prelude) => prelude,
-        Err(e) => panic!("failed to decode embedded prelude (build artifact corrupted): {e}"),
-    }
+thread_local! {
+    /// The prelude of each PHP version analyzed so far, built from the embedded stubs.
+    static PRELUDES: std::cell::RefCell<HashMap<PHPVersion, Prelude>> = std::cell::RefCell::default();
+}
+
+/// The prelude of PHP built-in symbols for `version`.
+fn load_prelude(version: PHPVersion) -> Prelude {
+    PRELUDES.with_borrow_mut(|preludes| preludes.entry(version).or_insert_with(|| Prelude::build_for(version)).clone())
 }
 
 fn issue_key(issue: &WasmIssue) -> Option<(String, u32, u32)> {
@@ -148,7 +146,7 @@ pub fn build_analyzer_settings(settings: &WasmAnalyzerSettings, version: PHPVers
 ///
 /// # Panics
 ///
-/// Panics if the embedded prelude artifact cannot be decoded — that would mean the WASM bundle
+/// Panics if the embedded prelude stubs cannot be parsed — that would mean the WASM bundle
 /// was built incorrectly.
 #[wasm_bindgen]
 pub fn run(code: String, settings_js: JsValue) -> Result<JsValue, JsValue> {
@@ -196,7 +194,7 @@ pub fn run(code: String, settings_js: JsValue) -> Result<JsValue, JsValue> {
         }
     }
 
-    let mut prelude = load_prelude();
+    let mut prelude = load_prelude(version);
     prelude.database.add(file);
 
     let s = &settings.analyzer;
@@ -292,7 +290,7 @@ pub fn lint(code: String, php_version: &str) -> Result<JsValue, JsValue> {
 ///
 /// # Panics
 ///
-/// Panics if the embedded prelude artifact cannot be decoded — that would mean the WASM bundle
+/// Panics if the embedded prelude stubs cannot be parsed — that would mean the WASM bundle
 /// was built incorrectly.
 #[wasm_bindgen]
 pub fn analyze(code: String, php_version: &str) -> Result<JsValue, JsValue> {
@@ -301,7 +299,7 @@ pub fn analyze(code: String, php_version: &str) -> Result<JsValue, JsValue> {
     let file_id = file.id;
 
     // Load prelude and use orchestrator's analyze_file
-    let mut prelude = load_prelude();
+    let mut prelude = load_prelude(version);
     prelude.database.add(file);
 
     let settings = AnalyzerSettings {

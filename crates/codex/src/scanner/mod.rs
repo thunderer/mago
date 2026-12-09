@@ -9,6 +9,7 @@ use mago_php_version::PHPVersion;
 use mago_reporting::Annotation;
 use mago_reporting::Issue;
 use mago_span::HasSpan;
+use mago_span::Span;
 use mago_syntax::comments::docblock::get_docblock_before_position;
 use mago_syntax::cst::Access;
 use mago_syntax::cst::AnonymousClass;
@@ -68,6 +69,7 @@ use crate::scanner::function_like::scan_closure;
 use crate::scanner::function_like::scan_function;
 use crate::scanner::function_like::scan_method;
 use crate::scanner::property::scan_promoted_property;
+use crate::scanner::selection::DeclarationSelection;
 use crate::ttype::combine_union_types;
 use crate::ttype::combiner::CombinerOptions;
 use crate::ttype::resolution::TypeResolutionContext;
@@ -89,6 +91,7 @@ pub mod inference;
 
 mod parameter;
 mod property;
+pub mod selection;
 mod ttype;
 mod version_claim;
 
@@ -122,7 +125,24 @@ pub fn scan_program<'arena, 'ctx, A>(
 where
     A: Arena,
 {
+    scan_program_with_selection(arena, file, program, resolved_names, php_version, None)
+}
+
+/// Scans a parsed PHP program like [`scan_program`], ignoring the declarations that `selection`
+/// replaced with another declaration of the same symbol for `php_version`.
+pub fn scan_program_with_selection<'arena, 'ctx, A>(
+    arena: &'arena A,
+    file: &'ctx File,
+    program: &'arena Program<'arena>,
+    resolved_names: &'ctx ResolvedNames<'arena>,
+    php_version: PHPVersion,
+    selection: Option<&'ctx DeclarationSelection>,
+) -> CodebaseMetadata
+where
+    A: Arena,
+{
     let mut context = Context::new(arena, file, program, resolved_names, php_version);
+    context.selection = selection;
     let mut scanner = Scanner::new();
 
     scanner.walk_program(program, &mut context);
@@ -139,6 +159,8 @@ struct Context<'ctx, 'arena, A> {
     /// PHP version configured for this scan, used to evaluate `Mago\*`
     /// version-gating attributes inline.
     pub php_version: PHPVersion,
+    /// Declarations replaced by another declaration of the same symbol for `php_version`.
+    pub selection: Option<&'ctx DeclarationSelection>,
 }
 
 impl<'ctx, 'arena, A> Context<'ctx, 'arena, A>
@@ -152,7 +174,13 @@ where
         resolved_names: &'arena ResolvedNames<'arena>,
         php_version: PHPVersion,
     ) -> Self {
-        Self { arena, file, program, resolved_names, php_version }
+        Self { arena, file, program, resolved_names, php_version, selection: None }
+    }
+
+    /// Returns `true` when the declaration at `span` must not be scanned for this version.
+    #[inline]
+    pub fn is_skipped(&self, span: Span) -> bool {
+        self.selection.is_some_and(|selection| selection.is_skipped(span))
     }
 
     pub fn get_docblock(&self, node: impl HasSpan) -> Option<&'arena Trivia<'arena>> {
@@ -383,6 +411,13 @@ where
 
     #[inline]
     fn walk_in_function(&mut self, function: &'arena Function<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(function.span()) {
+            self.template_constraints.push(vec![]);
+            self.function_like_stack.push(None);
+
+            return;
+        }
+
         let type_context = self.get_current_type_resolution_context();
 
         let name = ascii_lowercase_word(context.resolved_names.get(&function.name));
@@ -497,6 +532,10 @@ where
 
     #[inline]
     fn walk_in_constant(&mut self, constant: &'arena Constant<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(constant.span()) {
+            return;
+        }
+
         let constants = scan_constant(
             constant,
             context,
@@ -671,6 +710,10 @@ where
 
     #[inline]
     fn walk_class(&mut self, class: &'arena Class<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(class.span()) {
+            return;
+        }
+
         if let Some((id, templates, type_aliases, imported_aliases)) =
             register_class(&mut self.codebase, class, context, &self.scope)
         {
@@ -687,6 +730,10 @@ where
 
     #[inline]
     fn walk_trait(&mut self, r#trait: &'arena Trait<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(r#trait.span()) {
+            return;
+        }
+
         if let Some((id, templates, type_aliases, imported_aliases)) =
             register_trait(&mut self.codebase, r#trait, context, &self.scope)
         {
@@ -703,6 +750,10 @@ where
 
     #[inline]
     fn walk_enum(&mut self, r#enum: &'arena Enum<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(r#enum.span()) {
+            return;
+        }
+
         if let Some((id, templates, type_aliases, imported_aliases)) =
             register_enum(&mut self.codebase, r#enum, context, &self.scope)
         {
@@ -719,6 +770,10 @@ where
 
     #[inline]
     fn walk_interface(&mut self, interface: &'arena Interface<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(interface.span()) {
+            return;
+        }
+
         if let Some((id, templates, type_aliases, imported_aliases)) =
             register_interface(&mut self.codebase, interface, context, &self.scope)
         {
@@ -735,6 +790,13 @@ where
 
     #[inline]
     fn walk_in_method(&mut self, method: &'arena Method<'arena>, context: &mut Context<'ctx, 'arena, A>) {
+        if context.is_skipped(method.span()) {
+            self.template_constraints.push(vec![]);
+            self.function_like_stack.push(None);
+
+            return;
+        }
+
         let current_class = self.stack.last().copied().expect("Expected class-like stack to be non-empty");
         let mut class_like_metadata =
             self.codebase.class_likes.remove(&current_class).expect("Expected class-like metadata to be present");

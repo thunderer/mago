@@ -20,7 +20,7 @@ mago-database = { workspace = true }
 mago-word = { workspace = true }
 
 mago-allocator = { workspace = true, optional = true }
-rust-embed = { workspace = true, optional = true }
+rust-embed = { workspace = true, optional = true, features = ["debug-embed"] }
 mago-syntax = { workspace = true, optional = true }
 mago-names = { workspace = true, optional = true }
 mago-php-version = { workspace = true, optional = true }
