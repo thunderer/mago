@@ -29,18 +29,40 @@ function bzclose($bz): bool {}
 /**
  * @param resource $bz
  */
+#[Mago\AvailableUntil(80099)]
+function bzerrno($bz): int|false {}
+
+/**
+ * @param resource $bz
+ */
+#[Mago\AvailableSince(80100)]
 function bzerrno($bz): int {}
 
 /**
  * @param resource $bz
  */
+#[Mago\AvailableUntil(80099)]
+function bzerrstr($bz): string|false {}
+
+/**
+ * @param resource $bz
+ */
+#[Mago\AvailableSince(80100)]
 function bzerrstr($bz): string {}
+
+/**
+ * @param resource $bz
+ *
+ */
+#[Mago\AvailableUntil(80099)]
+function bzerror($bz): array|false {}
 
 /**
  * @param resource $bz
  *
  * @return array<string, int|string>
  */
+#[Mago\AvailableSince(80100)]
 function bzerror($bz): array {}
 
 function bzcompress(string $data, int $block_size = 4, int $work_factor = 0): string|int {}
