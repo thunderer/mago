@@ -20,14 +20,19 @@ class CURLFile
 
     public function __construct(string $filename, ?string $mime_type = null, ?string $posted_filename = null) {}
 
+    /** @tentative-return-type */
     public function getFilename(): string {}
 
+    /** @tentative-return-type */
     public function getMimeType(): string {}
 
+    /** @tentative-return-type */
     public function getPostFilename(): string {}
 
+    /** @tentative-return-type */
     public function setMimeType(string $mime_type): void {}
 
+    /** @tentative-return-type */
     public function setPostFilename(string $posted_filename): void {}
 }
 
@@ -147,16 +152,19 @@ final class CurlHandle
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 final class CurlMultiHandle
 {
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 final class CurlShareHandle
 {
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 #[Mago\AvailableSince(80500)]
 final class CurlSharePersistentHandle
 {
@@ -368,6 +376,7 @@ const CURLOPT_COOKIEJAR = 10082;
 
 const CURLOPT_SSL_CIPHER_LIST = 10083;
 
+#[Deprecated(since: '8.4', message: 'as it has no effect since 5.1.2')]
 const CURLOPT_BINARYTRANSFER = 19914;
 
 const CURLOPT_NOSIGNAL = 99;
