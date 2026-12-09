@@ -4344,6 +4344,20 @@ test_case!(closure_in_argument_branch_gets_parameter_types);
 test_case!(closure_in_array_argument_gets_element_signature);
 test_case!(issue_3084);
 
+test_case!(builtin_constant_type_override_php82, {
+    let mut settings = default_test_settings();
+    settings.version = mago_php_version::PHPVersion::PHP82;
+    settings
+});
+test_case!(
+    builtin_constant_type_override_php84,
+    {
+        let mut settings = default_test_settings();
+        settings.version = mago_php_version::PHPVersion::PHP84;
+        settings
+    },
+    expected_issue_counts = [("incompatible-constant-type", 1)]
+);
 test_case!(clone_not_cloneable_attribute, expected_issue_counts = [("invalid-clone", 2)]);
 test_case!(
     tentative_return_type_override,

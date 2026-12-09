@@ -4491,7 +4491,10 @@ fn check_class_like_constants<'ctx, 'arena, A>(
                     );
                 }
 
-                let Some(parent_type) = &parent_constant.type_declaration else {
+                let Some(parent_type) = parent_constant.type_declaration.as_ref().filter(|_| {
+                    context.settings.version >= mago_php_version::PHPVersion::PHP83
+                        || !parent_constant.flags.is_built_in()
+                }) else {
                     continue;
                 };
 
@@ -4618,7 +4621,10 @@ fn check_class_like_constants<'ctx, 'arena, A>(
                 }
 
                 if child_constant.type_declaration.is_none()
-                    && let Some(interface_type) = &interface_constant.type_declaration
+                    && let Some(interface_type) = interface_constant.type_declaration.as_ref().filter(|_| {
+                        context.settings.version >= mago_php_version::PHPVersion::PHP83
+                            || !interface_constant.flags.is_built_in()
+                    })
                 {
                     report_untyped_constant_override(
                         context,
@@ -4630,9 +4636,13 @@ fn check_class_like_constants<'ctx, 'arena, A>(
                     );
                 }
 
-                if let (Some(child_type), Some(interface_type)) =
-                    (&child_constant.type_declaration, &interface_constant.type_declaration)
-                    && !is_type_compatible(context.codebase, &child_type.type_union, &interface_type.type_union)
+                if let (Some(child_type), Some(interface_type)) = (
+                    &child_constant.type_declaration,
+                    interface_constant.type_declaration.as_ref().filter(|_| {
+                        context.settings.version >= mago_php_version::PHPVersion::PHP83
+                            || !interface_constant.flags.is_built_in()
+                    }),
+                ) && !is_type_compatible(context.codebase, &child_type.type_union, &interface_type.type_union)
                 {
                     let child_type_id = child_type.type_union.get_id();
                     let interface_type_id = interface_type.type_union.get_id();
