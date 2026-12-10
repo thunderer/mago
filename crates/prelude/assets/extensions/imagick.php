@@ -838,8 +838,6 @@ class Imagick implements Iterator, Countable
 
     public function count(int $mode = 0): int {}
 
-    public function count(): int {}
-
     public function getPixelIterator(): ImagickPixelIterator {}
 
     public function getPixelRegionIterator(int $x, int $y, int $columns, int $rows): ImagickPixelIterator {}
@@ -1152,8 +1150,6 @@ class Imagick implements Iterator, Countable
 
     public function convolveImage(ImagickKernel $kernel, int $channel = Imagick::CHANNEL_DEFAULT): bool {}
 
-    public function convolveImage(array $kernel, int $channel = Imagick::CHANNEL_DEFAULT): bool {}
-
     public function cycleColormapImage(int $displace): bool {}
 
     public function deconstructImages(): Imagick {}
@@ -1378,8 +1374,6 @@ class Imagick implements Iterator, Countable
 
     public function setImageBluePrimary(float $x, float $y, float $z): bool {}
 
-    public function setImageBluePrimary(float $x, float $y): bool {}
-
     /* {{{ proto bool Imagick::setImageBluePrimary(float x,float y)
      * For IM7 the prototype is
      * proto bool Imagick::setImageBluePrimary(float x, float y, float z) */
@@ -1398,23 +1392,17 @@ class Imagick implements Iterator, Countable
 
     public function setImageGreenPrimary(float $x, float $y, float $z): bool {}
 
-    public function setImageGreenPrimary(float $x, float $y): bool {}
-
     public function setImageInterlaceScheme(int $interlace): bool {}
 
     public function setImageProfile(string $name, string $profile): bool {}
 
     public function setImageRedPrimary(float $x, float $y, float $z): bool {}
 
-    public function setImageRedPrimary(float $x, float $y): bool {}
-
     public function setImageRenderingIntent(int $rendering_intent): bool {}
 
     public function setImageVirtualPixelMethod(int $method): bool {}
 
     public function setImageWhitePoint(float $x, float $y, float $z): bool {}
-
-    public function setImageWhitePoint(float $x, float $y): bool {}
 
     public function sigmoidalContrastImage(
         bool $sharpen,
