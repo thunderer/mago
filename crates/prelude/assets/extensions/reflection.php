@@ -10,6 +10,7 @@ class Reflection
 {
     /**
      * @return list<string>
+     * @tentative-return-type
      */
     public static function getModifierNames(int $modifiers): array {}
 }
@@ -17,6 +18,7 @@ class Reflection
 /**
  * @template T of Fiber
  */
+#[Mago\NotCloneable]
 #[Mago\AvailableSince(80100)]
 final class ReflectionFiber
 {
@@ -55,40 +57,91 @@ final class ReflectionFiber
     public function getTrace(int $options = DEBUG_BACKTRACE_PROVIDE_OBJECT): array {}
 }
 
+#[Mago\NotCloneable]
 final class ReflectionGenerator
 {
     public function __construct(Generator $generator) {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
+    #[Mago\AvailableUntil(80499)]
     public function getExecutingLine(): int {}
 
     /**
      * @pure
      */
+    #[Mago\AvailableSince(80500)]
+    public function getExecutingLine(): int {}
+
+    /**
+     * @pure
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80499)]
+    public function getExecutingFile(): string {}
+
+    /**
+     * @pure
+     */
+    #[Mago\AvailableSince(80500)]
     public function getExecutingFile(): string {}
 
     /**
      * @return list<array<string, mixed>>
      *
      * @pure
+     * @tentative-return-type
      */
+    #[Mago\AvailableUntil(80499)]
+    public function getTrace(int $options = DEBUG_BACKTRACE_PROVIDE_OBJECT): array {}
+
+    /**
+     * @return list<array<string, mixed>>
+     *
+     * @pure
+     */
+    #[Mago\AvailableSince(80500)]
     public function getTrace(int $options = DEBUG_BACKTRACE_PROVIDE_OBJECT): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
+    #[Mago\AvailableUntil(80499)]
     public function getFunction(): ReflectionFunctionAbstract {}
 
     /**
      * @pure
      */
+    #[Mago\AvailableSince(80500)]
+    public function getFunction(): ReflectionFunctionAbstract {}
+
+    /**
+     * @pure
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80499)]
     public function getThis(): ?object {}
 
     /**
      * @pure
      */
+    #[Mago\AvailableSince(80500)]
+    public function getThis(): ?object {}
+
+    /**
+     * @pure
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80499)]
+    public function getExecutingGenerator(): Generator {}
+
+    /**
+     * @pure
+     */
+    #[Mago\AvailableSince(80500)]
     public function getExecutingGenerator(): Generator {}
 
     /**
@@ -98,6 +151,7 @@ final class ReflectionGenerator
     public function isClosed(): bool {}
 }
 
+#[Mago\NotCloneable]
 class ReflectionExtension implements Reflector
 {
     /**
@@ -114,11 +168,13 @@ class ReflectionExtension implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getVersion(): ?string {}
 
@@ -126,6 +182,7 @@ class ReflectionExtension implements Reflector
      * @return array<string, ReflectionFunction>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getFunctions(): array {}
 
@@ -133,6 +190,7 @@ class ReflectionExtension implements Reflector
      * @return array<string, mixed>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getConstants(): array {}
 
@@ -140,6 +198,7 @@ class ReflectionExtension implements Reflector
      * @return array<string, mixed>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getINIEntries(): array {}
 
@@ -147,6 +206,7 @@ class ReflectionExtension implements Reflector
      * @return array<class-string, ReflectionClass>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getClasses(): array {}
 
@@ -154,6 +214,7 @@ class ReflectionExtension implements Reflector
      * @return list<class-string>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getClassNames(): array {}
 
@@ -161,18 +222,22 @@ class ReflectionExtension implements Reflector
      * @return array<string, string>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getDependencies(): array {}
 
+    /** @tentative-return-type */
     public function info(): void {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPersistent(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isTemporary(): bool {}
 
@@ -183,6 +248,7 @@ abstract class ReflectionType implements Stringable
 {
     /**
      * @pure
+     * @tentative-return-type
      */
     public function allowsNull(): bool {}
 
@@ -191,19 +257,23 @@ abstract class ReflectionType implements Stringable
     private function __clone(): void {}
 }
 
+#[Mago\NotCloneable]
 class ReflectionNamedType extends ReflectionType
 {
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isBuiltin(): bool {}
 }
 
+#[Mago\NotCloneable]
 #[Mago\AvailableSince(80100)]
 class ReflectionIntersectionType extends ReflectionType
 {
@@ -215,6 +285,7 @@ class ReflectionIntersectionType extends ReflectionType
     public function getTypes(): array {}
 }
 
+#[Mago\NotCloneable]
 class ReflectionUnionType extends ReflectionType
 {
     /**
@@ -225,6 +296,7 @@ class ReflectionUnionType extends ReflectionType
     public function getTypes(): array {}
 }
 
+#[Mago\NotCloneable]
 class ReflectionZendExtension implements Reflector
 {
     /**
@@ -241,26 +313,31 @@ class ReflectionZendExtension implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getVersion(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getAuthor(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getURL(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getCopyright(): string {}
 
@@ -270,6 +347,80 @@ class ReflectionZendExtension implements Reflector
 /**
  * @template T of object
  */
+#[Mago\AvailableUntil(80099)]
+#[Mago\NotCloneable]
+class ReflectionAttribute
+{
+    /**
+     * @var class-string<T>
+     *
+     * @readonly
+     */
+    #[Mago\AvailableSince(80400)]
+    public string $name;
+
+    #[Mago\AvailableUntil(80399)]
+    public const IS_INSTANCEOF = 2;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_INSTANCEOF = 2;
+
+    private function __construct() {}
+
+    /**
+     * @return class-string<T>
+     *
+     * @pure
+     */
+    public function getName(): string {}
+
+    /**
+     * @pure
+     */
+    #[Mago\AvailableSince(80600)]
+    public function inNamespace(): bool {}
+
+    /**
+     * @pure
+     */
+    #[Mago\AvailableSince(80600)]
+    public function getNamespaceName(): string {}
+
+    /**
+     * @pure
+     */
+    #[Mago\AvailableSince(80600)]
+    public function getShortName(): string {}
+
+    /**
+     * @pure
+     */
+    public function getTarget(): int {}
+
+    /**
+     * @pure
+     */
+    public function isRepeated(): bool {}
+
+    /**
+     * @pure
+     */
+    public function getArguments(): array {}
+
+    /**
+     * @return T
+     */
+    public function newInstance(): object {}
+
+    private function __clone(): void {}
+
+}
+
+/**
+ * @template T of object
+ */
+#[Mago\AvailableSince(80100)]
+#[Mago\NotCloneable]
 class ReflectionAttribute implements Reflector
 {
     /**
@@ -280,7 +431,11 @@ class ReflectionAttribute implements Reflector
     #[Mago\AvailableSince(80400)]
     public string $name;
 
+    #[Mago\AvailableUntil(80399)]
     public const IS_INSTANCEOF = 2;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_INSTANCEOF = 2;
 
     private function __construct() {}
 
@@ -339,6 +494,7 @@ class ReflectionAttribute implements Reflector
 /**
  * @template T of object = object
  */
+#[Mago\NotCloneable]
 class ReflectionClassConstant implements Reflector
 {
     /**
@@ -353,14 +509,30 @@ class ReflectionClassConstant implements Reflector
      */
     public string $class;
 
+    #[Mago\AvailableUntil(80399)]
     public const IS_PUBLIC = 1;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PUBLIC = 1;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PROTECTED = 2;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PROTECTED = 2;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PRIVATE = 4;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PRIVATE = 4;
+
     #[Mago\AvailableSince(80100)]
+    #[Mago\AvailableUntil(80399)]
     public const IS_FINAL = 32;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_FINAL = 32;
 
     /**
      * @param class-string<T>|T $class
@@ -371,41 +543,49 @@ class ReflectionClassConstant implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDeclaringClass(): ReflectionClass {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDocComment(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getModifiers(): int {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getValue(): mixed {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPrivate(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isProtected(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPublic(): bool {}
 
@@ -466,36 +646,57 @@ enum PropertyHookType: string
 /**
  * @template T of object = object
  */
+#[Mago\NotCloneable]
 class ReflectionProperty implements Reflector
 {
     #[Mago\AvailableSince(80500)]
     public function getMangledName(): string {}
 
     #[Mago\AvailableSince(80400)]
-    public const IS_ABSTRACT = 64;
+    public const int IS_ABSTRACT = 64;
 
     #[Mago\AvailableSince(80400)]
-    public const IS_VIRTUAL = 512;
+    public const int IS_VIRTUAL = 512;
 
+    #[Mago\AvailableUntil(80399)]
     public const IS_STATIC = 16;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_STATIC = 16;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PUBLIC = 1;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PUBLIC = 1;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PROTECTED = 2;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PROTECTED = 2;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PRIVATE = 4;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PRIVATE = 4;
+
     #[Mago\AvailableSince(80100)]
+    #[Mago\AvailableUntil(80399)]
     public const IS_READONLY = 128;
 
     #[Mago\AvailableSince(80400)]
-    public const IS_PROTECTED_SET = 2048;
+    public const int IS_READONLY = 128;
 
     #[Mago\AvailableSince(80400)]
-    public const IS_PRIVATE_SET = 4096;
+    public const int IS_PROTECTED_SET = 2048;
 
     #[Mago\AvailableSince(80400)]
-    public const IS_FINAL = 32;
+    public const int IS_PRIVATE_SET = 4096;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_FINAL = 32;
 
     /**
      * @readonly
@@ -520,43 +721,52 @@ class ReflectionProperty implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getValue(?object $object = null): mixed {}
 
+    /** @tentative-return-type */
     public function setValue(mixed $objectOrValue, mixed $value = UNKNOWN): void {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPublic(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPrivate(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isProtected(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isStatic(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isDefault(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getModifiers(): int {}
 
@@ -564,27 +774,34 @@ class ReflectionProperty implements Reflector
      * @return ReflectionClass<T>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getDeclaringClass(): ReflectionClass {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDocComment(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[Deprecated(since: '8.5', message: 'as it has no effect')]
     public function setAccessible(bool $accessible): void {}
 
     /**
+     * @return ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null
+     *
      * @pure
+     * @tentative-return-type
      */
-    public function getType(): ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null {}
+    public function getType(): ?ReflectionType {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function hasType(): bool {}
 
@@ -592,6 +809,7 @@ class ReflectionProperty implements Reflector
      * @param ?T $object
      *
      * @pure
+     * @tentative-return-type
      */
     public function isInitialized(?object $object = null): bool {}
 
@@ -606,6 +824,7 @@ class ReflectionProperty implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDefaultValue(): mixed {}
 
@@ -694,6 +913,7 @@ class ReflectionProperty implements Reflector
     public function isWritable(?string $scope, ?object $object = null): bool {}
 }
 
+#[Mago\NotCloneable]
 final class ReflectionReference
 {
     private function __construct() {}
@@ -708,7 +928,51 @@ final class ReflectionReference
     private function __clone(): void {}
 }
 
+#[Mago\NotCloneable]
 #[Mago\AvailableSince(80400)]
+#[Mago\AvailableUntil(80499)]
+final class ReflectionConstant implements Reflector
+{
+    #[Mago\AvailableSince(80500)]
+    public function getFileName(): string|false {}
+
+    #[Mago\AvailableSince(80500)]
+    public function getExtension(): ?ReflectionExtension {}
+
+    #[Mago\AvailableSince(80500)]
+    public function getExtensionName(): string|false {}
+
+    /**
+     * @return list<ReflectionAttribute<object>>
+     */
+    #[Mago\AvailableSince(80500)]
+    public function getAttributes(?string $name = null, int $flags = 0): array {}
+
+    /**
+     * @readonly
+     */
+    public string $name;
+
+    public function __construct(string $name) {}
+
+    public function getName(): string {}
+
+    #[Mago\AvailableSince(80600)]
+    public function inNamespace(): bool {}
+
+    public function getNamespaceName(): string {}
+
+    public function getShortName(): string {}
+
+    public function getValue(): mixed {}
+
+    public function isDeprecated(): bool {}
+
+    public function __toString(): string {}
+}
+
+#[Mago\NotCloneable]
+#[Mago\AvailableSince(80500)]
 class ReflectionConstant implements Reflector
 {
     #[Mago\AvailableSince(80500)]
@@ -749,6 +1013,7 @@ class ReflectionConstant implements Reflector
     public function __toString(): string {}
 }
 
+#[Mago\NotCloneable]
 class ReflectionParameter implements Reflector
 {
     /**
@@ -773,31 +1038,37 @@ class ReflectionParameter implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPassedByReference(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function canBePassedByValue(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDeclaringFunction(): ReflectionFunctionAbstract {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDeclaringClass(): ?ReflectionClass {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[Deprecated(
         since: '8.0',
@@ -807,16 +1078,21 @@ class ReflectionParameter implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function hasType(): bool {}
 
     /**
+     * @return ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null
+     *
      * @pure
+     * @tentative-return-type
      */
-    public function getType(): ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null {}
+    public function getType(): ?ReflectionType {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[Deprecated(
         since: '8.0',
@@ -826,6 +1102,7 @@ class ReflectionParameter implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[Deprecated(
         since: '8.0',
@@ -835,21 +1112,25 @@ class ReflectionParameter implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function allowsNull(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getPosition(): int {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isOptional(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isDefaultValueAvailable(): bool {}
 
@@ -857,11 +1138,13 @@ class ReflectionParameter implements Reflector
      * @throws ReflectionException
      *
      * @pure
+     * @tentative-return-type
      */
     public function getDefaultValue(): mixed {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isDefaultValueConstant(): bool {}
 
@@ -869,11 +1152,13 @@ class ReflectionParameter implements Reflector
      * @throws ReflectionException
      *
      * @pure
+     * @tentative-return-type
      */
     public function getDefaultValueConstantName(): ?string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isVariadic(): bool {}
 
@@ -906,95 +1191,114 @@ abstract class ReflectionFunctionAbstract implements Reflector
 
     private function __clone(): void {}
 
+    /** @tentative-return-type */
     public function inNamespace(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isClosure(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isDeprecated(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isInternal(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isUserDefined(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isGenerator(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isVariadic(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getClosureThis(): ?object {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getClosureScopeClass(): ?ReflectionClass {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getClosureCalledClass(): ?ReflectionClass {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDocComment(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getEndLine(): int|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getExtension(): ?ReflectionExtension {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getExtensionName(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getFileName(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getNamespaceName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getNumberOfParameters(): int {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getNumberOfRequiredParameters(): int {}
 
@@ -1002,36 +1306,45 @@ abstract class ReflectionFunctionAbstract implements Reflector
      * @return ReflectionParameter[]
      *
      * @pure
+     * @tentative-return-type
      */
     public function getParameters(): array {}
 
     /**
+     * @return ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null
+     *
      * @pure
+     * @tentative-return-type
      */
-    public function getReturnType(): ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null {}
+    public function getReturnType(): ?ReflectionType {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getShortName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getStartLine(): int|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getStaticVariables(): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function returnsReference(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function hasReturnType(): bool {}
 
@@ -1066,21 +1379,20 @@ abstract class ReflectionFunctionAbstract implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[Mago\AvailableSince(80100)]
     public function isStatic(): bool {}
-
-    public function __toString(): string {}
 }
 
+#[Mago\NotCloneable]
 class ReflectionFunction extends ReflectionFunctionAbstract
 {
-    /**
-     * @readonly
-     */
-    public string $name;
-
+    #[Mago\AvailableUntil(80399)]
     public const IS_DEPRECATED = 2048;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_DEPRECATED = 2048;
 
     /**
      * @throws ReflectionException
@@ -1091,18 +1403,22 @@ class ReflectionFunction extends ReflectionFunctionAbstract
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[\Deprecated(since: '8.0', reason: 'ReflectionFunction can no longer be constructed for disabled functions.')]
     public function isDisabled(): bool {}
 
+    /** @tentative-return-type */
     public function invoke(mixed ...$args): mixed {}
 
+    /** @tentative-return-type */
     public function invokeArgs(array $args): mixed {}
 
     /**
      * @return Closure|null
      *
      * @pure
+     * @tentative-return-type
      */
     public function getClosure(): Closure {}
 
@@ -1116,13 +1432,9 @@ class ReflectionFunction extends ReflectionFunctionAbstract
 /**
  * @template T of object = object
  */
+#[Mago\NotCloneable]
 class ReflectionMethod extends ReflectionFunctionAbstract
 {
-    /**
-     * @readonly
-     */
-    public string $name;
-
     /**
      * @var class-string<T>
      *
@@ -1130,17 +1442,41 @@ class ReflectionMethod extends ReflectionFunctionAbstract
      */
     public string $class;
 
+    #[Mago\AvailableUntil(80399)]
     public const IS_STATIC = 16;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_STATIC = 16;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PUBLIC = 1;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PUBLIC = 1;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PROTECTED = 2;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PROTECTED = 2;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_PRIVATE = 4;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_PRIVATE = 4;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_ABSTRACT = 64;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_ABSTRACT = 64;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_FINAL = 32;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_FINAL = 32;
 
     /**
      * @param class-string<T>|T $objectOrMethod
@@ -1153,41 +1489,49 @@ class ReflectionMethod extends ReflectionFunctionAbstract
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPublic(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isPrivate(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isProtected(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isAbstract(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isFinal(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isStatic(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isConstructor(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isDestructor(): bool {}
 
@@ -1196,11 +1540,13 @@ class ReflectionMethod extends ReflectionFunctionAbstract
      *
      * @throws ValueError
      * @throws ReflectionException
+     * @tentative-return-type
      */
     public function getClosure(?object $object = null): Closure {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getModifiers(): int {}
 
@@ -1208,18 +1554,21 @@ class ReflectionMethod extends ReflectionFunctionAbstract
      * @param T|null $object
      *
      * @throws ReflectionException
+     * @tentative-return-type
      */
-    public function invoke($object, ...$args) {}
+    public function invoke(null|object $object, mixed ...$args): mixed {}
 
     /**
      * @param T|null $object
      *
      * @throws ReflectionException
+     * @tentative-return-type
      */
     public function invokeArgs(?object $object, array $args): mixed {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDeclaringClass(): ReflectionClass {}
 
@@ -1227,11 +1576,13 @@ class ReflectionMethod extends ReflectionFunctionAbstract
      * @throws ReflectionException
      *
      * @pure
+     * @tentative-return-type
      */
     public function getPrototype(): ReflectionMethod {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     #[Deprecated(since: '8.5', message: 'as it has no effect')]
     public function setAccessible(bool $accessible): void {}
@@ -1249,6 +1600,7 @@ class ReflectionMethod extends ReflectionFunctionAbstract
 /**
  * @template T of object = object
  */
+#[Mago\NotCloneable]
 class ReflectionClass implements Reflector
 {
     /**
@@ -1256,14 +1608,30 @@ class ReflectionClass implements Reflector
      */
     public string $name;
 
+    #[Mago\AvailableUntil(80399)]
     public const IS_IMPLICIT_ABSTRACT = 16;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_IMPLICIT_ABSTRACT = 16;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_EXPLICIT_ABSTRACT = 64;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_EXPLICIT_ABSTRACT = 64;
+
+    #[Mago\AvailableUntil(80399)]
     public const IS_FINAL = 32;
 
+    #[Mago\AvailableSince(80400)]
+    public const int IS_FINAL = 32;
+
     #[Mago\AvailableSince(80200)]
+    #[Mago\AvailableUntil(80399)]
     public const IS_READONLY = 65536;
+
+    #[Mago\AvailableSince(80400)]
+    public const int IS_READONLY = 65536;
 
     #[Mago\AvailableSince(80400)]
     public const int SKIP_INITIALIZATION_ON_SERIALIZE = 8;
@@ -1284,56 +1652,67 @@ class ReflectionClass implements Reflector
      * @pure
      *
      * @return class-string<T>
+     * @tentative-return-type
      */
     public function getName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isInternal(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isUserDefined(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isInstantiable(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isCloneable(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getFileName(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getStartLine(): int|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getEndLine(): int|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDocComment(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getConstructor(): ?ReflectionMethod {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function hasMethod(string $name): bool {}
 
@@ -1343,6 +1722,7 @@ class ReflectionClass implements Reflector
      * @return ReflectionMethod<T>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getMethod(string $name): ReflectionMethod {}
 
@@ -1350,11 +1730,13 @@ class ReflectionClass implements Reflector
      * @return list<ReflectionMethod<T>>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getMethods(?int $filter = null): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function hasProperty(string $name): bool {}
 
@@ -1364,6 +1746,7 @@ class ReflectionClass implements Reflector
      * @throws ReflectionException
      *
      * @pure
+     * @tentative-return-type
      */
     public function getProperty(string $name): ReflectionProperty {}
 
@@ -1371,6 +1754,7 @@ class ReflectionClass implements Reflector
      * @return list<ReflectionProperty<T>>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getProperties(?int $filter = null): array {}
 
@@ -1378,6 +1762,7 @@ class ReflectionClass implements Reflector
      * @return false|ReflectionClassConstant<T>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getReflectionConstant(string $name): ReflectionClassConstant|false {}
 
@@ -1385,11 +1770,13 @@ class ReflectionClass implements Reflector
      * @return list<ReflectionClassConstant<T>>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getReflectionConstants(?int $filter = null): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function hasConstant(string $name): bool {}
 
@@ -1397,11 +1784,13 @@ class ReflectionClass implements Reflector
      * @return array<string, mixed>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getConstants(?int $filter = null): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getConstant(string $name): mixed {}
 
@@ -1409,21 +1798,25 @@ class ReflectionClass implements Reflector
      * @return array<interface-string, ReflectionClass>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getInterfaces(): array {}
 
     /**
      * @return list<interface-string>
+     * @tentative-return-type
      */
     public function getInterfaceNames(): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isAnonymous(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isInterface(): bool {}
 
@@ -1431,6 +1824,7 @@ class ReflectionClass implements Reflector
      * @return array<trait-string, ReflectionClass>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getTraits(): array {}
 
@@ -1438,6 +1832,7 @@ class ReflectionClass implements Reflector
      * @return list<trait-string>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getTraitNames(): array {}
 
@@ -1445,21 +1840,25 @@ class ReflectionClass implements Reflector
      * @return array<string, string>
      *
      * @pure
+     * @tentative-return-type
      */
     public function getTraitAliases(): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isTrait(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isAbstract(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isFinal(): bool {}
 
@@ -1471,6 +1870,7 @@ class ReflectionClass implements Reflector
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getModifiers(): int {}
 
@@ -1478,6 +1878,7 @@ class ReflectionClass implements Reflector
      * @pure
      *
      * @assert-if-true =T $object
+     * @tentative-return-type
      */
     public function isInstance(object $object): bool {}
 
@@ -1485,13 +1886,15 @@ class ReflectionClass implements Reflector
      * @return T
      *
      * @throws ReflectionException
+     * @tentative-return-type
      */
-    public function newInstance(...$args) {}
+    public function newInstance(mixed ...$args): object {}
 
     /**
      * @return T
      *
      * @throws ReflectionException
+     * @tentative-return-type
      */
     public function newInstanceWithoutConstructor(): object {}
 
@@ -1499,73 +1902,97 @@ class ReflectionClass implements Reflector
      * @return T|null
      *
      * @throws ReflectionException
+     * @tentative-return-type
      */
     public function newInstanceArgs(array $args = []): ?object {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getParentClass(): ReflectionClass|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isSubclassOf(ReflectionClass|string $class): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
+     * @return array
      */
+    #[Mago\AvailableUntil(80299)]
+    public function getStaticProperties(): array|null {}
+
+    /**
+     * @pure
+     * @tentative-return-type
+     */
+    #[Mago\AvailableSince(80300)]
     public function getStaticProperties(): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getStaticPropertyValue(string $name, mixed $default = UNKNOWN): mixed {}
 
+    /** @tentative-return-type */
     public function setStaticPropertyValue(string $name, mixed $value): void {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getDefaultProperties(): array {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isIterateable(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function isIterable(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function implementsInterface(ReflectionClass|string $interface): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getExtension(): ?ReflectionExtension {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getExtensionName(): string|false {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function inNamespace(): bool {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getNamespaceName(): string {}
 
     /**
      * @pure
+     * @tentative-return-type
      */
     public function getShortName(): string {}
 
@@ -1678,8 +2105,17 @@ class ReflectionEnum extends ReflectionClass
     public function isBacked(): bool {}
 
     /**
+     * @return ReflectionNamedType|null
+     *
      * @pure
      */
+    #[Mago\AvailableUntil(80199)]
+    public function getBackingType(): ?ReflectionType {}
+
+    /**
+     * @pure
+     */
+    #[Mago\AvailableSince(80200)]
     public function getBackingType(): ?ReflectionNamedType {}
 }
 
