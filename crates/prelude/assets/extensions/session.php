@@ -2,48 +2,65 @@
 
 interface SessionHandlerInterface
 {
+    /** @tentative-return-type */
     public function close(): bool;
 
+    /** @tentative-return-type */
     public function destroy(string $id): bool;
 
+    /** @tentative-return-type */
     public function gc(int $max_lifetime): int|false;
 
+    /** @tentative-return-type */
     public function open(string $path, string $name): bool;
 
+    /** @tentative-return-type */
     public function read(string $id): string|false;
 
+    /** @tentative-return-type */
     public function write(string $id, string $data): bool;
 }
 
 interface SessionIdInterface
 {
+    /** @tentative-return-type */
     public function create_sid(): string;
 }
 
 interface SessionUpdateTimestampHandlerInterface
 {
+    /** @tentative-return-type */
     public function validateId(string $id): bool;
 
+    /** @tentative-return-type */
     public function updateTimestamp(string $id, string $data): bool;
 }
 
 class SessionHandler implements SessionHandlerInterface, SessionIdInterface
 {
+    /** @tentative-return-type */
     public function close(): bool {}
 
+    /** @tentative-return-type */
     public function create_sid(): string {}
 
+    /** @tentative-return-type */
     public function destroy(string $id): bool {}
 
+    /** @tentative-return-type */
     public function gc(int $max_lifetime): int|false {}
 
+    /** @tentative-return-type */
     public function open(string $path, string $name): bool {}
 
+    /** @tentative-return-type */
     public function read(string $id): string|false {}
 
+    /** @tentative-return-type */
     #[Mago\AvailableSince(80600)]
     public function validateId(string $id): bool {}
 
+    /** @tentative-return-type */
     public function write(string $id, string $data): bool {}
 }
 
@@ -73,9 +90,23 @@ function session_destroy(): bool {}
 
 function session_unset(): bool {}
 
+#[Mago\AvailableUntil(80299)]
 function session_set_save_handler(
-    object|callable $open,
-    callable|bool $close = UNKNOWN,
+    $open,
+    $close = UNKNOWN,
+    callable $read = UNKNOWN,
+    callable $write = UNKNOWN,
+    callable $destroy = UNKNOWN,
+    callable $gc = UNKNOWN,
+    callable $create_sid = UNKNOWN,
+    callable $validate_sid = UNKNOWN,
+    callable $update_timestamp = UNKNOWN,
+): bool {}
+
+#[Mago\AvailableSince(80300)]
+function session_set_save_handler(
+    $open,
+    $close = UNKNOWN,
     callable $read = UNKNOWN,
     callable $write = UNKNOWN,
     callable $destroy = UNKNOWN,
