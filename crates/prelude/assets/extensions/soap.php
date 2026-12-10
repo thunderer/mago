@@ -1,11 +1,15 @@
 <?php
 
 namespace Soap {
+    #[\Mago\AvailableSince(80400)]
+    #[\Mago\NotCloneable]
     final class Url
     {
         private function __construct() {}
     }
 
+    #[\Mago\AvailableSince(80400)]
+    #[\Mago\NotCloneable]
     final class Sdl
     {
         private function __construct() {}
@@ -13,15 +17,15 @@ namespace Soap {
 }
 
 namespace {
+    #[Mago\AvailableUntil(80099)]
     class SoapClient
     {
         public function __construct(?string $wsdl, array $options = []) {}
 
-        /**
-         * @deprecated
-         */
+        /** @tentative-return-type */
         public function __call(string $name, array $args): mixed {}
 
+        /** @tentative-return-type */
         public function __soapCall(
             string $name,
             array $args,
@@ -30,20 +34,28 @@ namespace {
             &$outputHeaders = null,
         ): mixed {}
 
+        /** @tentative-return-type */
         public function __getLastRequest(): ?string {}
 
+        /** @tentative-return-type */
         public function __getLastResponse(): ?string {}
 
+        /** @tentative-return-type */
         public function __getLastRequestHeaders(): ?string {}
 
+        /** @tentative-return-type */
         public function __getLastResponseHeaders(): ?string {}
 
+        /** @tentative-return-type */
         public function __getFunctions(): ?array {}
 
+        /** @tentative-return-type */
         public function __getTypes(): ?array {}
 
+        /** @tentative-return-type */
         public function __getCookies(): array {}
 
+        /** @tentative-return-type */
         public function __doRequest(
             string $request,
             string $location,
@@ -52,10 +64,287 @@ namespace {
             bool $oneWay = false,
         ): ?string {}
 
-        public function __setCookie(string $name, ?string $value): void {}
+        /** @tentative-return-type */
+        public function __setCookie(string $name, ?string $value = null): void {}
 
+        /** @tentative-return-type */
         public function __setLocation(?string $location = null): ?string {}
 
+        /** @tentative-return-type */
+        public function __setSoapHeaders($headers = null): bool {}
+    }
+
+    #[Mago\AvailableSince(80100)]
+    #[Mago\AvailableUntil(80599)]
+    class SoapClient
+    {
+        private ?string $uri = null;
+
+        private ?int $style = null;
+
+        private ?int $use = null;
+
+        private ?string $location = null;
+
+        private bool $trace = false;
+
+        private ?int $compression = null;
+
+        #[Mago\AvailableUntil(80399)]
+        private $sdl = null;
+
+        #[Mago\AvailableSince(80400)]
+        private ?Soap\Sdl $sdl = null;
+
+        #[Mago\AvailableUntil(80399)]
+        private $typemap = null;
+
+        #[Mago\AvailableSince(80400)]
+        private ?array $typemap = null;
+
+        private $httpsocket = null;
+
+        #[Mago\AvailableUntil(80399)]
+        private $httpurl = null;
+
+        #[Mago\AvailableSince(80400)]
+        private ?Soap\Url $httpurl = null;
+
+        private ?string $_login = null;
+
+        private ?string $_password = null;
+
+        private bool $_use_digest = false;
+
+        private ?string $_digest = null;
+
+        private ?string $_proxy_host = null;
+
+        private ?int $_proxy_port = null;
+
+        private ?string $_proxy_login = null;
+
+        private ?string $_proxy_password = null;
+
+        private bool $_exceptions = true;
+
+        private ?string $_encoding = null;
+
+        private ?array $_classmap = null;
+
+        private ?int $_features = null;
+
+        private int $_connection_timeout = 0;
+
+        private $_stream_context = null;
+
+        private ?string $_user_agent = null;
+
+        private bool $_keep_alive = true;
+
+        private ?int $_ssl_method = null;
+
+        private int $_soap_version;
+
+        private ?int $_use_proxy = null;
+
+        private array $_cookies = [];
+
+        private ?array $__default_headers = null;
+
+        private ?SoapFault $__soap_fault = null;
+
+        private ?string $__last_request = null;
+
+        private ?string $__last_response = null;
+
+        private ?string $__last_request_headers = null;
+
+        private ?string $__last_response_headers = null;
+
+        public function __construct(?string $wsdl, array $options = []) {}
+
+        /** @tentative-return-type */
+        public function __call(string $name, array $args): mixed {}
+
+        /** @tentative-return-type */
+        public function __soapCall(
+            string $name,
+            array $args,
+            ?array $options = null,
+            $inputHeaders = null,
+            &$outputHeaders = null,
+        ): mixed {}
+
+        /** @tentative-return-type */
+        public function __getLastRequest(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getLastResponse(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getLastRequestHeaders(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getLastResponseHeaders(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getFunctions(): ?array {}
+
+        /** @tentative-return-type */
+        public function __getTypes(): ?array {}
+
+        /** @tentative-return-type */
+        public function __getCookies(): array {}
+
+        /** @tentative-return-type */
+        public function __doRequest(
+            string $request,
+            string $location,
+            string $action,
+            int $version,
+            bool $oneWay = false,
+            #[Mago\AvailableSince(80500)] ?string $uriParserClass = null,
+        ): ?string {}
+
+        /** @tentative-return-type */
+        public function __setCookie(string $name, ?string $value = null): void {}
+
+        /** @tentative-return-type */
+        public function __setLocation(?string $location = null): ?string {}
+
+        /** @tentative-return-type */
+        public function __setSoapHeaders($headers = null): bool {}
+    }
+
+    #[Mago\AvailableSince(80600)]
+    #[Mago\NotCloneable]
+    class SoapClient
+    {
+        private ?string $uri = null;
+
+        private ?int $style = null;
+
+        private ?int $use = null;
+
+        private ?string $location = null;
+
+        private bool $trace = false;
+
+        private ?int $compression = null;
+
+        private ?Soap\Sdl $sdl = null;
+
+        private $httpsocket = null;
+
+        private ?Soap\Url $httpurl = null;
+
+        private ?string $_login = null;
+
+        private ?string $_password = null;
+
+        private bool $_use_digest = false;
+
+        private ?string $_digest = null;
+
+        private ?string $_proxy_host = null;
+
+        private ?int $_proxy_port = null;
+
+        private ?string $_proxy_login = null;
+
+        private ?string $_proxy_password = null;
+
+        private bool $_exceptions = true;
+
+        private ?string $_encoding = null;
+
+        private ?array $_classmap = null;
+
+        private ?int $_features = null;
+
+        private int $_connection_timeout = 0;
+
+        private $_stream_context = null;
+
+        private ?string $_user_agent = null;
+
+        private bool $_keep_alive = true;
+
+        private ?int $_ssl_method = null;
+
+        private int $_soap_version;
+
+        private ?int $_use_proxy = null;
+
+        private array $_cookies = [];
+
+        private ?array $__default_headers = null;
+
+        private ?SoapFault $__soap_fault = null;
+
+        private ?string $__last_request = null;
+
+        private ?string $__last_response = null;
+
+        private ?string $__last_request_headers = null;
+
+        private ?string $__last_response_headers = null;
+
+        private int $_keep_headers = 0;
+
+        public function __construct(?string $wsdl, array $options = []) {}
+
+        /** @tentative-return-type */
+        public function __call(string $name, array $args): mixed {}
+
+        /** @tentative-return-type */
+        public function __soapCall(
+            string $name,
+            array $args,
+            ?array $options = null,
+            $inputHeaders = null,
+            &$outputHeaders = null,
+        ): mixed {}
+
+        /** @tentative-return-type */
+        public function __getLastRequest(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getLastResponse(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getLastRequestHeaders(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getLastResponseHeaders(): ?string {}
+
+        /** @tentative-return-type */
+        public function __getFunctions(): ?array {}
+
+        /** @tentative-return-type */
+        public function __getTypes(): ?array {}
+
+        /** @tentative-return-type */
+        public function __getCookies(): array {}
+
+        /** @tentative-return-type */
+        public function __doRequest(
+            string $request,
+            string $location,
+            string $action,
+            int $version,
+            bool $oneWay = false,
+            ?string $uriParserClass = null,
+        ): ?string {}
+
+        /** @tentative-return-type */
+        public function __setCookie(string $name, ?string $value = null): void {}
+
+        /** @tentative-return-type */
+        public function __setLocation(?string $location = null): ?string {}
+
+        /** @tentative-return-type */
         public function __setSoapHeaders($headers = null): bool {}
     }
 
@@ -83,22 +372,30 @@ namespace {
         ) {}
     }
 
+    #[Mago\AvailableUntil(80099)]
     class SoapServer
     {
         public function __construct(?string $wsdl, array $options = []) {}
 
+        /** @tentative-return-type */
         public function setPersistence(int $mode): void {}
 
+        /** @tentative-return-type */
         public function setClass(string $class, mixed ...$args): void {}
 
+        /** @tentative-return-type */
         public function setObject(object $object): void {}
 
+        /** @tentative-return-type */
         public function addFunction($functions): void {}
 
+        /** @tentative-return-type */
         public function getFunctions(): array {}
 
+        /** @tentative-return-type */
         public function handle(?string $request = null): void {}
 
+        /** @tentative-return-type */
         public function fault(
             string $code,
             string $string,
@@ -108,8 +405,92 @@ namespace {
             #[Mago\AvailableSince(80500)] string $lang = '',
         ): void {}
 
+        /** @tentative-return-type */
+        public function addSoapHeader(SoapHeader $header): void {}
+    }
+
+    #[Mago\AvailableSince(80100)]
+    #[Mago\AvailableUntil(80199)]
+    class SoapServer
+    {
+        private $service;
+
+        private ?SoapFault $__soap_fault = null;
+
+        public function __construct(?string $wsdl, array $options = []) {}
+
+        /** @tentative-return-type */
+        public function setPersistence(int $mode): void {}
+
+        /** @tentative-return-type */
+        public function setClass(string $class, mixed ...$args): void {}
+
+        /** @tentative-return-type */
+        public function setObject(object $object): void {}
+
+        /** @tentative-return-type */
+        public function addFunction($functions): void {}
+
+        /** @tentative-return-type */
+        public function getFunctions(): array {}
+
+        /** @tentative-return-type */
+        public function handle(?string $request = null): void {}
+
+        /** @tentative-return-type */
+        public function fault(
+            string $code,
+            string $string,
+            string $actor = '',
+            mixed $details = null,
+            string $name = '',
+            #[Mago\AvailableSince(80500)] string $lang = '',
+        ): void {}
+
+        /** @tentative-return-type */
+        public function addSoapHeader(SoapHeader $header): void {}
+    }
+
+    #[Mago\AvailableSince(80200)]
+    #[Mago\NotCloneable]
+    class SoapServer
+    {
+        private ?SoapFault $__soap_fault = null;
+
+        public function __construct(?string $wsdl, array $options = []) {}
+
+        /** @tentative-return-type */
+        public function setPersistence(int $mode): void {}
+
+        /** @tentative-return-type */
+        public function setClass(string $class, mixed ...$args): void {}
+
+        /** @tentative-return-type */
+        public function setObject(object $object): void {}
+
+        /** @tentative-return-type */
+        public function addFunction($functions): void {}
+
+        /** @tentative-return-type */
+        public function getFunctions(): array {}
+
+        /** @tentative-return-type */
+        public function handle(?string $request = null): void {}
+
+        /** @tentative-return-type */
+        public function fault(
+            string $code,
+            string $string,
+            string $actor = '',
+            mixed $details = null,
+            string $name = '',
+            #[Mago\AvailableSince(80500)] string $lang = '',
+        ): void {}
+
+        /** @tentative-return-type */
         public function addSoapHeader(SoapHeader $header): void {}
 
+        #[Mago\AvailableSince(80400)]
         public function __getLastResponse(): ?string {}
     }
 
@@ -125,8 +506,6 @@ namespace {
         public ?string $faultactor;
 
         public mixed $detail;
-
-        public string $faultname;
 
         public mixed $headerfault;
 
@@ -208,9 +587,7 @@ namespace {
 
     const SOAP_PERSISTENCE_REQUEST = 2;
 
-    /**
-     * @deprecated
-     */
+    #[Deprecated(since: '8.4')]
     const SOAP_FUNCTIONS_ALL = 999;
 
     const SOAP_ENCODED = 1;
