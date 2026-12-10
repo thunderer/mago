@@ -272,7 +272,14 @@ function sodium_crypto_generichash_init(string $key = '', int $length = 32): str
 /**
  * @throws SodiumException
  */
+#[Mago\AvailableUntil(80199)]
 function sodium_crypto_generichash_update(string &$state, string $message): bool {}
+
+/**
+ * @throws SodiumException
+ */
+#[Mago\AvailableSince(80200)]
+function sodium_crypto_generichash_update(string &$state, string $message): true {}
 
 /**
  * @throws SodiumException
