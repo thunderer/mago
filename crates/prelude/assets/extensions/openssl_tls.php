@@ -8,8 +8,8 @@ class OpensslException extends \Exception {}
 #[\Mago\AvailableSince(80600)]
 final class Psk
 {
-    public const MAX_PSK_LEN = 256;
-    public const MAX_IDENTITY_LEN = 128;
+    public const int MAX_PSK_LEN = 256;
+    public const int MAX_IDENTITY_LEN = 128;
 
     public readonly string $psk;
     public readonly ?string $identity;
@@ -17,6 +17,7 @@ final class Psk
     public function __construct(string $psk, ?string $identity = null) {}
 }
 
+#[\Mago\NotCloneable]
 #[\Mago\AvailableSince(80600)]
 final class Session
 {
