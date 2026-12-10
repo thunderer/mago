@@ -8,7 +8,6 @@ const SNMP_OID_OUTPUT_SUFFIX = UNKNOWN;
 /**
  * @var int
  */
-#[Mago\AvailableSince(80100)]
 const SNMP_OID_OUTPUT_MODULE = UNKNOWN;
 
 /**
@@ -159,14 +158,30 @@ function snmpset(
 
 function snmp_get_quick_print(): bool {}
 
+#[Mago\AvailableUntil(80299)]
+function snmp_set_quick_print(bool $enable): bool {}
+
+#[Mago\AvailableSince(80300)]
 function snmp_set_quick_print(bool $enable): true {}
 
+#[Mago\AvailableUntil(80299)]
+function snmp_set_enum_print(bool $enable): bool {}
+
+#[Mago\AvailableSince(80300)]
 function snmp_set_enum_print(bool $enable): true {}
 
 #[Mago\AvailableSince(80600)]
 function snmp_set_mib_option(Snmp\Mib $option, bool $enable): void {}
 
+#[Mago\AvailableUntil(80299)]
+function snmp_set_oid_output_format(int $format): bool {}
+
+#[Mago\AvailableSince(80300)]
+#[Mago\AvailableUntil(80599)]
 function snmp_set_oid_output_format(int $format): true {}
+
+#[Mago\AvailableSince(80600)]
+function snmp_set_oid_output_format(int|Snmp\OidOutput $format): true {}
 
 #[Mago\AvailableSince(80600)]
 function snmp_set_output_option(Snmp\Output $option, bool $enable): void {}
@@ -175,7 +190,17 @@ function snmp_set_output_option(Snmp\Output $option, bool $enable): void {}
 function snmp_set_string_output_format(Snmp\StringOutput $format): void {}
 
 /** @alias snmp_set_oid_output_format */
+#[Mago\AvailableUntil(80299)]
+function snmp_set_oid_numeric_print(int $format): bool {}
+
+/** @alias snmp_set_oid_output_format */
+#[Mago\AvailableSince(80300)]
+#[Mago\AvailableUntil(80599)]
 function snmp_set_oid_numeric_print(int $format): true {}
+
+/** @alias snmp_set_oid_output_format */
+#[Mago\AvailableSince(80600)]
+function snmp_set_oid_numeric_print(int|Snmp\OidOutput $format): true {}
 
 function snmp2_get(
     string $hostname,
@@ -286,6 +311,10 @@ function snmp3_set(
     int $retries = -1,
 ): bool {}
 
+#[Mago\AvailableUntil(80299)]
+function snmp_set_valueretrieval(int $method): bool {}
+
+#[Mago\AvailableSince(80300)]
 function snmp_set_valueretrieval(int $method): true {}
 
 function snmp_get_valueretrieval(): int {}
@@ -295,6 +324,7 @@ function snmp_read_mib(string $filename): bool {}
 #[Mago\AvailableSince(80600)]
 function snmp_init_mib(?string $mibdirs): void {}
 
+#[Mago\NotCloneable]
 class SNMP
 {
     public const int VERSION_1 = 0;
@@ -316,16 +346,22 @@ class SNMP
     public int $valueretrieval;
     public bool $quick_print;
     public bool $enum_print;
+
     #[Mago\AvailableSince(80600)]
     public bool $numeric_index;
+
     #[Mago\AvailableSince(80600)]
     public bool $numeric_timeticks;
+
     #[Mago\AvailableSince(80600)]
     public bool $extended_index;
+
     #[Mago\AvailableSince(80600)]
     public bool $dont_print_units;
+
     #[Mago\AvailableSince(80600)]
     public bool $escape_quotes;
+
     #[Mago\AvailableSince(80600)]
     public bool $print_hex_text;
     public int $oid_output_format;
@@ -340,8 +376,10 @@ class SNMP
         int $retries = -1,
     ) {}
 
+    /** @tentative-return-type */
     public function close(): bool {}
 
+    /** @tentative-return-type */
     public function setSecurity(
         string $securityLevel,
         string $authProtocol = '',
@@ -352,16 +390,21 @@ class SNMP
         string $contextEngineId = '',
     ): bool {}
 
+    /** @tentative-return-type */
     #[Mago\AvailableSince(80600)]
     public function setOidOutputFormat(Snmp\OidOutput $format): bool {}
 
+    /** @tentative-return-type */
     #[Mago\AvailableSince(80600)]
     public function setStringOutputFormat(Snmp\StringOutput $format): bool {}
 
+    /** @tentative-return-type */
     public function get(array|string $objectId, bool $preserveKeys = false): mixed {}
 
+    /** @tentative-return-type */
     public function getnext(array|string $objectId): mixed {}
 
+    /** @tentative-return-type */
     public function walk(
         array|string $objectId,
         bool $suffixAsKey = false,
@@ -369,10 +412,13 @@ class SNMP
         int $nonRepeaters = -1,
     ): array|false {}
 
+    /** @tentative-return-type */
     public function set(array|string $objectId, array|string $type, array|string $value): bool {}
 
+    /** @tentative-return-type */
     public function getErrno(): int {}
 
+    /** @tentative-return-type */
     public function getError(): string {}
 }
 
