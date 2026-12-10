@@ -155,8 +155,21 @@ function openssl_pkcs12_read(string $pkcs12, &$certificates, string $passphrase)
 /**
  * @param-out OpenSSLAsymmetricKey $private_key
  *
+ */
+#[Mago\AvailableUntil(80199)]
+function openssl_csr_new(
+    array $distinguished_names,
+    &$private_key,
+    ?array $options = null,
+    ?array $extra_attributes = null,
+): OpenSSLCertificateSigningRequest|false {}
+
+/**
+ * @param-out OpenSSLAsymmetricKey $private_key
+ *
  * @return OpenSSLCertificateSigningRequest|resource|false the CSR.
  */
+#[Mago\AvailableSince(80200)]
 function openssl_csr_new(
     array $distinguished_names,
     &$private_key,
@@ -175,10 +188,21 @@ function openssl_csr_export_to_file(
     bool $no_text = true,
 ): bool {}
 
+#[Mago\AvailableUntil(80399)]
 function openssl_csr_sign(
     OpenSSLCertificateSigningRequest|string $csr,
     OpenSSLCertificate|string|null $ca_certificate,
-    OpenSSLAsymmetricKey|OpenSSLCertificate|array|string $private_key,
+    $private_key,
+    int $days,
+    ?array $options = null,
+    int $serial = 0,
+): OpenSSLCertificate|false {}
+
+#[Mago\AvailableSince(80400)]
+function openssl_csr_sign(
+    OpenSSLCertificateSigningRequest|string $csr,
+    OpenSSLCertificate|string|null $ca_certificate,
+    $private_key,
     int $days,
     ?array $options = null,
     int $serial = 0,
@@ -199,6 +223,7 @@ function openssl_digest(string $data, string $digest_algo, bool $binary = false)
  *
  * @return string|false the encrypted string on success or false on failure.
  */
+#[Mago\AvailableUntil(80599)]
 function openssl_encrypt(
     string $data,
     string $cipher_algo,
@@ -210,6 +235,36 @@ function openssl_encrypt(
     int $tag_length = 16,
 ): string|false {}
 
+/**
+ * @param-out string $tag
+ *
+ * @return string|false the encrypted string on success or false on failure.
+ */
+#[Mago\AvailableSince(80600)]
+function openssl_encrypt(
+    string $data,
+    string $cipher_algo,
+    string $passphrase,
+    int $options = 0,
+    string $iv = '',
+    &$tag = null,
+    string|null $aad = '',
+    int $tag_length = 16,
+): string|false {}
+
+#[Mago\AvailableUntil(80099)]
+function openssl_decrypt(
+    string $data,
+    string $cipher_algo,
+    string $passphrase,
+    int $options = 0,
+    string $iv = '',
+    string $tag = '',
+    string $aad = '',
+): string|false {}
+
+#[Mago\AvailableSince(80100)]
+#[Mago\AvailableUntil(80599)]
 function openssl_decrypt(
     string $data,
     string $cipher_algo,
@@ -218,6 +273,17 @@ function openssl_decrypt(
     string $iv = '',
     ?string $tag = null,
     string $aad = '',
+): string|false {}
+
+#[Mago\AvailableSince(80600)]
+function openssl_decrypt(
+    string $data,
+    string $cipher_algo,
+    string $passphrase,
+    int $options = 0,
+    string $iv = '',
+    ?string $tag = null,
+    string|null $aad = '',
 ): string|false {}
 
 function openssl_cipher_iv_length(string $cipher_algo): int|false {}
@@ -234,6 +300,7 @@ function openssl_sign(
     OpenSSLAsymmetricKey|OpenSSLCertificate|array|string $private_key,
     string|int $algorithm = OPENSSL_ALGO_SHA1,
     #[Mago\AvailableSince(80500)] int $padding = 0,
+    #[Mago\AvailableSince(80600)] int $salt_length = OPENSSL_RSA_PSS_SALTLEN_AUTO,
 ): bool {}
 
 function openssl_verify(
@@ -242,6 +309,7 @@ function openssl_verify(
     OpenSSLAsymmetricKey|OpenSSLCertificate|array|string $public_key,
     string|int $algorithm = OPENSSL_ALGO_SHA1,
     #[Mago\AvailableSince(80500)] int $padding = 0,
+    #[Mago\AvailableSince(80600)] int $salt_length = OPENSSL_RSA_PSS_SALTLEN_AUTO,
 ): int|false {}
 
 /**
@@ -418,6 +486,7 @@ function openssl_cms_verify(
  * @param resource|string|array $certificate
  */
 #[Mago\AvailableSince(80000)]
+#[Mago\AvailableUntil(80499)]
 function openssl_cms_encrypt(
     string $input_filename,
     string $output_filename,
@@ -426,6 +495,20 @@ function openssl_cms_encrypt(
     int $flags = 0,
     int $encoding = OPENSSL_ENCODING_SMIME,
     int $cipher_algo = OPENSSL_CIPHER_AES_128_CBC,
+): bool {}
+
+/**
+ * @param resource|string|array $certificate
+ */
+#[Mago\AvailableSince(80500)]
+function openssl_cms_encrypt(
+    string $input_filename,
+    string $output_filename,
+    $certificate,
+    ?array $headers,
+    int $flags = 0,
+    int $encoding = OPENSSL_ENCODING_SMIME,
+    int|string $cipher_algo = OPENSSL_CIPHER_AES_128_CBC,
 ): bool {}
 
 #[Mago\AvailableSince(80000)]
@@ -487,6 +570,7 @@ const OPENSSL_ALGO_MD4 = 3;
 
 const OPENSSL_ALGO_MD2 = 4;
 
+#[Mago\AvailableUntil(80499)]
 const OPENSSL_ALGO_DSS1 = 5;
 
 const OPENSSL_ALGO_SHA224 = 6;
@@ -643,16 +727,19 @@ const OPENSSL_DEFAULT_STREAM_CIPHERS =
     . 'DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:AES128-GCM-SHA256:'
     . 'AES256-GCM-SHA384:AES128:AES256:HIGH:!SSLv2:!aNULL:!eNULL:!EXPORT:!DES:!MD5:!RC4:!ADH';
 
+#[Mago\NotCloneable]
 final class OpenSSLCertificate
 {
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 final class OpenSSLCertificateSigningRequest
 {
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 final class OpenSSLAsymmetricKey
 {
     private function __construct() {}
