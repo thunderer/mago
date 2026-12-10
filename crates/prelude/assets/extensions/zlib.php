@@ -135,11 +135,13 @@ const ZLIB_BUF_ERROR = UNKNOWN;
  */
 const ZLIB_VERSION_ERROR = UNKNOWN;
 
+#[Mago\NotCloneable]
 final class InflateContext
 {
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 final class DeflateContext
 {
     private function __construct() {}
@@ -152,13 +154,31 @@ function zlib_get_coding_type(): string|false {}
 /**
  * @return array<int, string>|false
  */
+#[Mago\AvailableUntil(80499)]
+function gzfile(string $filename, int $use_include_path = false): array|false {}
+
+/**
+ * @return array<int, string>|false
+ */
+#[Mago\AvailableSince(80500)]
 function gzfile(string $filename, bool $use_include_path = false): array|false {}
 
 /**
  * @return resource|false
  */
+#[Mago\AvailableUntil(80499)]
+function gzopen(string $filename, string $mode, int $use_include_path = false) {}
+
+/**
+ * @return resource|false
+ */
+#[Mago\AvailableSince(80500)]
 function gzopen(string $filename, string $mode, bool $use_include_path = false) {}
 
+#[Mago\AvailableUntil(80499)]
+function readgzfile(string $filename, int $use_include_path = false): int|false {}
+
+#[Mago\AvailableSince(80500)]
 function readgzfile(string $filename, bool $use_include_path = false): int|false {}
 
 function zlib_encode(string $data, int $encoding, int $level = -1): string|false {}
@@ -232,10 +252,18 @@ function gzread($stream, int $length): string|false {}
  */
 function gzgets($stream, ?int $length = null): string|false {}
 
+#[Mago\AvailableUntil(80299)]
+function deflate_init(int $encoding, array $options = []): DeflateContext|false {}
+
+#[Mago\AvailableSince(80300)]
 function deflate_init(int $encoding, array|object $options = []): DeflateContext|false {}
 
 function deflate_add(DeflateContext $context, string $data, int $flush_mode = ZLIB_SYNC_FLUSH): string|false {}
 
+#[Mago\AvailableUntil(80299)]
+function inflate_init(int $encoding, array $options = []): InflateContext|false {}
+
+#[Mago\AvailableSince(80300)]
 function inflate_init(int $encoding, array|object $options = []): InflateContext|false {}
 
 function inflate_add(InflateContext $context, string $data, int $flush_mode = ZLIB_SYNC_FLUSH): string|false {}
