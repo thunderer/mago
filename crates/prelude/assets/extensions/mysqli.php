@@ -23,6 +23,7 @@ const MYSQLI_OPT_LOCAL_INFILE = UNKNOWN;
 /**
  * @var int
  */
+#[Mago\AvailableSince(80100)]
 const MYSQLI_OPT_LOAD_DATA_LOCAL_DIR = UNKNOWN;
 
 /**
@@ -175,6 +176,24 @@ const MYSQLI_CURSOR_TYPE_NO_CURSOR = UNKNOWN;
  * @var int
  */
 const MYSQLI_CURSOR_TYPE_READ_ONLY = UNKNOWN;
+
+/**
+ * @var int
+ */
+#[Mago\AvailableUntil(80399)]
+const MYSQLI_CURSOR_TYPE_FOR_UPDATE = UNKNOWN;
+
+/**
+ * @var int
+ */
+#[Mago\AvailableUntil(80399)]
+const MYSQLI_CURSOR_TYPE_SCROLLABLE = UNKNOWN;
+
+/**
+ * @var int
+ */
+#[Mago\AvailableUntil(80399)]
+const MYSQLI_STMT_ATTR_PREFETCH_ROWS = UNKNOWN;
 
 /* column information */
 /**
@@ -385,11 +404,18 @@ const MYSQLI_TYPE_CHAR = UNKNOWN;
 /**
  * @var int
  */
+#[Mago\AvailableUntil(80399)]
+const MYSQLI_TYPE_INTERVAL = UNKNOWN;
+
+/**
+ * @var int
+ */
 const MYSQLI_TYPE_GEOMETRY = UNKNOWN;
 
 /**
  * @var int
  */
+#[Mago\AvailableSince(80400)]
 const MYSQLI_TYPE_VECTOR = UNKNOWN;
 
 /**
@@ -411,6 +437,12 @@ const MYSQLI_TYPE_BIT = UNKNOWN;
  * @var int
  */
 const MYSQLI_SET_CHARSET_NAME = UNKNOWN;
+
+/**
+ * @var int
+ */
+#[Mago\AvailableUntil(80399)]
+const MYSQLI_SET_CHARSET_DIR = UNKNOWN;
 
 /* bind support */
 /**
@@ -527,7 +559,6 @@ const MYSQLI_REFRESH_REPLICA = UNKNOWN;
  * @var int
  */
 #[Deprecated(since: '8.4', message: 'as mysqli_refresh() is deprecated')]
-#[Mago\AvailableUntil(80399)]
 const MYSQLI_REFRESH_SLAVE = UNKNOWN;
 
 /**
@@ -580,9 +611,11 @@ const MYSQLI_TRANS_COR_NO_RELEASE = UNKNOWN;
 /**
  * @var bool
  */
+#[Mago\AvailableSince(80100)]
 #[Deprecated(since: '8.2', message: 'as it is always false')]
 const MYSQLI_IS_MARIADB = false;
 
+#[Mago\NotCloneable]
 final class mysqli_driver
 {
     /** @readonly */
@@ -595,8 +628,16 @@ final class mysqli_driver
     public int $driver_version;
 
     public int $report_mode = 0;
+
+    #[Mago\AvailableUntil(80099)]
+    public $reconnect = null;
+
+    #[Mago\AvailableSince(80100)]
+    #[Mago\AvailableUntil(80199)]
+    public bool $reconnect = false;
 }
 
+#[Mago\NotCloneable]
 class mysqli
 {
     /**
@@ -701,18 +742,30 @@ class mysqli
         ?string $socket = null,
     ) {}
 
+    /** @tentative-return-type */
     public function autocommit(bool $enable): bool {}
 
+    /** @tentative-return-type */
     public function begin_transaction(int $flags = 0, ?string $name = null): bool {}
 
+    /** @tentative-return-type */
     public function change_user(string $username, #[\SensitiveParameter] string $password, ?string $database): bool {}
 
+    /** @tentative-return-type */
     public function character_set_name(): string {}
 
+    /** @return true */
+    #[Mago\AvailableUntil(80399)]
+    public function close() {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80400)]
     public function close(): true {}
 
+    /** @tentative-return-type */
     public function commit(int $flags = 0, ?string $name = null): bool {}
 
+    /** @tentative-return-type */
     public function connect(
         ?string $hostname = null,
         ?string $username = null,
@@ -723,25 +776,38 @@ class mysqli
         ?string $socket = null,
     ): bool {}
 
+    /** @tentative-return-type */
     public function dump_debug_info(): bool {}
 
+    /** @return true */
+    #[Mago\AvailableUntil(80399)]
+    public function debug(string $options) {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80400)]
     public function debug(string $options): true {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.6', message: 'did you mean mysqli_character_set_name()?')]
     public function get_charset(): ?object {}
 
+    #[Mago\AvailableSince(80200)]
     public function execute_query(string $query, ?array $params = null): mysqli_result|bool {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.1', message: 'use mysqli_get_client_info() instead')]
     public function get_client_info(): string {}
 
     /**
      * @return array<string, mixed>
+     * @tentative-return-type
      */
     public function get_connection_stats(): array {}
 
+    /** @tentative-return-type */
     public function get_server_info(): string {}
 
+    /** @tentative-return-type */
     public function get_warnings(): mysqli_warning|false {}
 
     /**
@@ -750,21 +816,27 @@ class mysqli
     #[Deprecated(since: '8.1', message: 'replace calls to parent::init() with parent::__construct()')]
     public function init() {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.4', message: 'use KILL CONNECTION/QUERY SQL statement instead')]
     public function kill(int $process_id): bool {}
 
+    /** @tentative-return-type */
     public function multi_query(string $query): bool {}
 
+    /** @tentative-return-type */
     public function more_results(): bool {}
 
+    /** @tentative-return-type */
     public function next_result(): bool {}
 
+    /** @tentative-return-type */
     #[Deprecated(
         since: '8.4',
         message: 'because the reconnect feature has been removed in PHP 8.2 and this method is now redundant',
     )]
     public function ping(): bool {}
 
+    /** @tentative-return-type */
     public static function poll(
         ?array &$read,
         ?array &$error,
@@ -773,10 +845,13 @@ class mysqli
         int $microseconds = 0,
     ): int|false {}
 
+    /** @tentative-return-type */
     public function prepare(string $query): mysqli_stmt|false {}
 
+    /** @tentative-return-type */
     public function query(string $query, int $result_mode = MYSQLI_STORE_RESULT): mysqli_result|bool {}
 
+    /** @tentative-return-type */
     public function real_connect(
         ?string $hostname = null,
         ?string $username = null,
@@ -788,6 +863,7 @@ class mysqli
         int $flags = 0,
     ): bool {}
 
+    /** @tentative-return-type */
     public function real_escape_string(string $string): string {}
 
     /**
@@ -796,32 +872,54 @@ class mysqli
     #[Mago\AvailableSince(80600)]
     public function quote_string(string $string): string {}
 
+    /** @tentative-return-type */
     public function reap_async_query(): mysqli_result|bool {}
 
+    /** @tentative-return-type */
     public function escape_string(string $string): string {}
 
+    /** @tentative-return-type */
     public function real_query(string $query): bool {}
 
+    /** @tentative-return-type */
     public function release_savepoint(string $name): bool {}
 
+    /** @tentative-return-type */
     public function rollback(int $flags = 0, ?string $name = null): bool {}
 
+    /** @tentative-return-type */
     public function savepoint(string $name): bool {}
 
+    /** @tentative-return-type */
     public function select_db(string $database): bool {}
 
+    /** @tentative-return-type */
     public function set_charset(string $charset): bool {}
 
     /**
      * @param string|int $value
+     * @tentative-return-type
      */
     public function options(int $option, $value): bool {}
 
     /**
      * @param string|int $value
+     * @tentative-return-type
      */
     public function set_opt(int $option, $value): bool {}
 
+    /** @return true */
+    #[Mago\AvailableUntil(80399)]
+    public function ssl_set(
+        ?string $key,
+        ?string $certificate,
+        ?string $ca_certificate,
+        ?string $ca_path,
+        ?string $cipher_algos,
+    ) {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80400)]
     public function ssl_set(
         ?string $key,
         ?string $certificate,
@@ -830,21 +928,28 @@ class mysqli
         ?string $cipher_algos,
     ): true {}
 
+    /** @tentative-return-type */
     public function stat(): string|false {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.6', message: 'use mysqli::prepare() instead')]
     public function stmt_init(): mysqli_stmt|false {}
 
+    /** @tentative-return-type */
     public function store_result(int $mode = 0): mysqli_result|false {}
 
+    /** @tentative-return-type */
     public function thread_safe(): bool {}
 
+    /** @tentative-return-type */
     public function use_result(): mysqli_result|false {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.4', message: 'use FLUSH SQL statement instead')]
     public function refresh(int $flags): bool {}
 }
 
+#[Mago\NotCloneable]
 class mysqli_result implements IteratorAggregate
 {
     /**
@@ -873,52 +978,75 @@ class mysqli_result implements IteratorAggregate
 
     public function __construct(mysqli $mysql, int $result_mode = MYSQLI_STORE_RESULT) {}
 
+    /** @tentative-return-type */
     public function close(): void {}
 
+    /** @tentative-return-type */
     public function free(): void {}
 
+    /** @tentative-return-type */
     public function data_seek(int $offset): bool {}
 
+    /** @tentative-return-type */
     public function fetch_field(): object|false {}
 
     /**
      * @return array<int, object>
+     * @tentative-return-type
      */
     public function fetch_fields(): array {}
 
+    /** @tentative-return-type */
     public function fetch_field_direct(int $index): object|false {}
 
     /**
      * @return list<array<int|string, mixed>>
+     * @tentative-return-type
      */
     public function fetch_all(int $mode = MYSQLI_NUM): array {}
 
     /**
      * @return array<int|string, mixed>|null|false
+     * @tentative-return-type
      */
     public function fetch_array(int $mode = MYSQLI_BOTH): array|null|false {}
 
     /**
      * @return array<int|string, mixed>|null|false
+     * @tentative-return-type
      */
     public function fetch_assoc(): array|null|false {}
 
+    /** @tentative-return-type */
     public function fetch_object(string $class = 'stdClass', array $constructor_args = []): object|null|false {}
 
     /**
      * @return list<mixed>|null|false
+     * @tentative-return-type
      */
     public function fetch_row(): array|null|false {}
 
+    #[Mago\AvailableSince(80100)]
     public function fetch_column(int $column = 0): null|int|float|string|false {}
 
+    /**
+     * @tentative-return-type
+     * @return true
+     */
+    #[Mago\AvailableUntil(80299)]
+    public function field_seek(int $index): bool {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80300)]
     public function field_seek(int $index): true {}
 
+    /** @tentative-return-type */
     public function free_result(): void {}
 
     public function getIterator(): Iterator {}
 }
 
+#[Mago\NotCloneable]
 class mysqli_stmt
 {
     /**
@@ -976,45 +1104,75 @@ class mysqli_stmt
 
     public function __construct(mysqli $mysql, ?string $query = null) {}
 
+    /** @tentative-return-type */
     public function attr_get(int $attribute): int {}
 
+    /** @tentative-return-type */
     public function attr_set(int $attribute, int $value): bool {}
 
+    /** @tentative-return-type */
     public function bind_param(string $types, mixed &...$vars): bool {}
 
+    /** @tentative-return-type */
     public function bind_result(mixed &...$vars): bool {}
 
+    /** @return true */
+    #[Mago\AvailableUntil(80399)]
+    public function close() {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80400)]
     public function close(): true {}
 
+    /** @tentative-return-type */
     public function data_seek(int $offset): void {}
 
+    /** @tentative-return-type */
+    #[Mago\AvailableUntil(80099)]
+    public function execute(): bool {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80100)]
     public function execute(?array $params = null): bool {}
 
+    /** @tentative-return-type */
     public function fetch(): ?bool {}
 
+    /** @tentative-return-type */
     public function get_warnings(): mysqli_warning|false {}
 
+    /** @tentative-return-type */
     public function result_metadata(): mysqli_result|false {}
 
+    /** @tentative-return-type */
     public function more_results(): bool {}
 
+    /** @tentative-return-type */
     public function next_result(): bool {}
 
+    /** @tentative-return-type */
     public function num_rows(): int|string {}
 
+    /** @tentative-return-type */
     public function send_long_data(int $param_num, string $data): bool {}
 
+    /** @tentative-return-type */
     public function free_result(): void {}
 
+    /** @tentative-return-type */
     public function reset(): bool {}
 
+    /** @tentative-return-type */
     public function prepare(string $query): bool {}
 
+    /** @tentative-return-type */
     public function store_result(): bool {}
 
+    /** @tentative-return-type */
     public function get_result(): mysqli_result|false {}
 }
 
+#[Mago\NotCloneable]
 final class mysqli_warning
 {
     public string $message;
@@ -1032,6 +1190,7 @@ final class mysqli_sql_exception extends RuntimeException
 {
     protected string $sqlstate = '00000';
 
+    #[Mago\AvailableSince(80100)]
     public function getSqlState(): string {}
 }
 
@@ -1051,6 +1210,10 @@ function mysqli_change_user(
 
 function mysqli_character_set_name(mysqli $mysql): string {}
 
+#[Mago\AvailableUntil(80199)]
+function mysqli_close(mysqli $mysql): bool {}
+
+#[Mago\AvailableSince(80200)]
 function mysqli_close(mysqli $mysql): true {}
 
 function mysqli_commit(mysqli $mysql, int $flags = 0, ?string $name = null): bool {}
@@ -1075,6 +1238,10 @@ function mysqli_data_seek(mysqli_result $result, int $offset): bool {}
 
 function mysqli_dump_debug_info(mysqli $mysql): bool {}
 
+#[Mago\AvailableUntil(80199)]
+function mysqli_debug(string $options): bool {}
+
+#[Mago\AvailableSince(80200)]
 function mysqli_debug(string $options): true {}
 
 function mysqli_errno(mysqli $mysql): int {}
@@ -1086,8 +1253,17 @@ function mysqli_error(mysqli $mysql): string {}
  */
 function mysqli_error_list(mysqli $mysql): array {}
 
+#[Mago\AvailableUntil(80099)]
+function mysqli_stmt_execute(mysqli_stmt $statement): bool {}
+
+#[Mago\AvailableSince(80100)]
 function mysqli_stmt_execute(mysqli_stmt $statement, ?array $params = null): bool {}
 
+#[Mago\AvailableUntil(80099)]
+#[Deprecated(since: '8.5', message: 'use mysqli_stmt_execute() instead')]
+function mysqli_execute(mysqli_stmt $statement): bool {}
+
+#[Mago\AvailableSince(80100)]
 #[Deprecated(since: '8.5', message: 'use mysqli_stmt_execute() instead')]
 function mysqli_execute(mysqli_stmt $statement, ?array $params = null): bool {}
 
@@ -1139,6 +1315,10 @@ function mysqli_fetch_column(mysqli_result $result, int $column = 0): null|int|f
 
 function mysqli_field_count(mysqli $mysql): int {}
 
+#[Mago\AvailableUntil(80299)]
+function mysqli_field_seek(mysqli_result $result, int $index): bool {}
+
+#[Mago\AvailableSince(80300)]
 function mysqli_field_seek(mysqli_result $result, int $index): true {}
 
 function mysqli_field_tell(mysqli_result $result): int {}
@@ -1214,6 +1394,10 @@ function mysqli_poll(?array &$read, ?array &$error, array &$reject, int $seconds
 
 function mysqli_prepare(mysqli $mysql, string $query): mysqli_stmt|false {}
 
+#[Mago\AvailableUntil(80399)]
+function mysqli_report(int $flags): bool {}
+
+#[Mago\AvailableSince(80400)]
 function mysqli_report(int $flags): true {}
 
 function mysqli_query(mysqli $mysql, string $query, int $result_mode = MYSQLI_STORE_RESULT): mysqli_result|bool {}
@@ -1264,6 +1448,10 @@ function mysqli_stmt_bind_param(mysqli_stmt $statement, string $types, mixed &..
 
 function mysqli_stmt_bind_result(mysqli_stmt $statement, mixed &...$vars): bool {}
 
+#[Mago\AvailableUntil(80199)]
+function mysqli_stmt_close(mysqli_stmt $statement): bool {}
+
+#[Mago\AvailableSince(80200)]
 function mysqli_stmt_close(mysqli_stmt $statement): true {}
 
 function mysqli_stmt_data_seek(mysqli_stmt $statement, int $offset): void {}
@@ -1314,6 +1502,17 @@ function mysqli_stmt_sqlstate(mysqli_stmt $statement): string {}
 
 function mysqli_sqlstate(mysqli $mysql): string {}
 
+#[Mago\AvailableUntil(80199)]
+function mysqli_ssl_set(
+    mysqli $mysql,
+    ?string $key,
+    ?string $certificate,
+    ?string $ca_certificate,
+    ?string $ca_path,
+    ?string $cipher_algos,
+): bool {}
+
+#[Mago\AvailableSince(80200)]
 function mysqli_ssl_set(
     mysqli $mysql,
     ?string $key,
