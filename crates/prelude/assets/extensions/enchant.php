@@ -25,8 +25,10 @@ const ENCHANT_ISPELL = UNKNOWN;
  */
 const LIBENCHANT_VERSION = UNKNOWN;
 
+#[Mago\NotCloneable]
 final class EnchantBroker {}
 
+#[Mago\NotCloneable]
 final class EnchantDictionary {}
 
 function enchant_broker_init(): EnchantBroker|false {}
@@ -75,6 +77,7 @@ function enchant_dict_suggest(EnchantDictionary $dictionary, string $word): arra
 
 function enchant_dict_add(EnchantDictionary $dictionary, string $word): void {}
 
+#[Mago\AvailableSince(80500)]
 function enchant_dict_remove(EnchantDictionary $dictionary, string $word): void {}
 
 #[Deprecated(since: '8.0', message: 'use enchant_dict_add() instead')]
@@ -82,6 +85,7 @@ function enchant_dict_add_to_personal(EnchantDictionary $dictionary, string $wor
 
 function enchant_dict_add_to_session(EnchantDictionary $dictionary, string $word): void {}
 
+#[Mago\AvailableSince(80500)]
 function enchant_dict_remove_from_session(EnchantDictionary $dictionary, string $word): void {}
 
 function enchant_dict_is_added(EnchantDictionary $dictionary, string $word): bool {}
