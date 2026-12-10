@@ -262,9 +262,7 @@ const FILE_APPEND = 8;
 
 const FILE_NO_DEFAULT_CONTEXT = 16;
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 const FILE_TEXT = 0;
 
 #[Deprecated(since: '8.1', message: 'as the constant has no effect')]
@@ -422,21 +420,49 @@ const DIRECTORY_SEPARATOR = DIRECTORY_SEPARATOR;
 
 const PATH_SEPARATOR = PATH_SEPARATOR;
 
+#[Mago\AvailableUntil(80499)]
 const GLOB_BRACE = 1024;
 
+#[Mago\AvailableSince(80500)]
+const GLOB_BRACE = 128;
+
+#[Mago\AvailableUntil(80499)]
 const GLOB_MARK = 2;
 
+#[Mago\AvailableSince(80500)]
+const GLOB_MARK = 8;
+
+#[Mago\AvailableUntil(80499)]
 const GLOB_NOSORT = 4;
+
+#[Mago\AvailableSince(80500)]
+const GLOB_NOSORT = 32;
 
 const GLOB_NOCHECK = 16;
 
+#[Mago\AvailableUntil(80499)]
 const GLOB_NOESCAPE = 64;
 
+#[Mago\AvailableSince(80500)]
+const GLOB_NOESCAPE = 4096;
+
+#[Mago\AvailableUntil(80499)]
 const GLOB_ERR = 1;
 
+#[Mago\AvailableSince(80500)]
+const GLOB_ERR = 4;
+
+#[Mago\AvailableUntil(80499)]
+const GLOB_ONLYDIR = 8192;
+
+#[Mago\AvailableSince(80500)]
 const GLOB_ONLYDIR = 1073741824;
 
-const GLOB_AVAILABLE_FLAGS = 1073741911;
+#[Mago\AvailableUntil(80499)]
+const GLOB_AVAILABLE_FLAGS = 9303;
+
+#[Mago\AvailableSince(80500)]
+const GLOB_AVAILABLE_FLAGS = 1073746108;
 
 const EXTR_OVERWRITE = 0;
 
@@ -564,7 +590,15 @@ const IMAGETYPE_WEBP = 18;
 
 const IMAGETYPE_UNKNOWN = 0;
 
+#[Mago\AvailableUntil(80099)]
+const IMAGETYPE_COUNT = 19;
+
+#[Mago\AvailableSince(80100)]
+#[Mago\AvailableUntil(80499)]
 const IMAGETYPE_COUNT = 20;
+
+#[Mago\AvailableSince(80500)]
+const IMAGETYPE_COUNT = 22;
 
 #[Mago\AvailableSince(80100)]
 const IMAGETYPE_AVIF = 19;
@@ -836,6 +870,10 @@ const N_SIGN_POSN = 262158;
 
 const PASSWORD_DEFAULT = '2y';
 
+#[Mago\AvailableUntil(80399)]
+const PASSWORD_BCRYPT_DEFAULT_COST = 10;
+
+#[Mago\AvailableSince(80400)]
 const PASSWORD_BCRYPT_DEFAULT_COST = 12;
 
 const PASSWORD_BCRYPT = '2y';
@@ -901,15 +939,15 @@ function cli_set_process_title(string $title): bool {}
 function cli_get_process_title(): ?string {}
 
 /**
- * @deprecated
  * @pure
  */
+#[Deprecated(since: '8.2')]
 function utf8_encode(string $string): string {}
 
 /**
  * @pure
- * @deprecated
  */
+#[Deprecated(since: '8.2')]
 function utf8_decode(string $string): string {}
 
 function error_clear_last(): void {}
@@ -939,6 +977,7 @@ function sapi_windows_generate_ctrl_event(int $event, int $pid = 0): bool {}
  *
  * @template-implements Iterator<TKey, TValue>
  */
+#[Mago\NotCloneable]
 final class Generator implements Iterator
 {
     private function __construct() {}
@@ -948,32 +987,32 @@ final class Generator implements Iterator
      *
      * @psalm-ignore-nullable-return
      */
-    public function current() {}
+    public function current(): mixed {}
 
     /**
      * @return void
      */
-    public function next() {}
+    public function next(): void {}
 
     /**
      * @return TKey
      */
-    public function key() {}
+    public function key(): mixed {}
 
     /**
      * @return bool
      */
-    public function valid() {}
+    public function valid(): bool {}
 
     /**
      * @return void
      */
-    public function rewind() {}
+    public function rewind(): void {}
 
     /**
      * @return TReturn
      */
-    public function getReturn() {}
+    public function getReturn(): mixed {}
 
     /**
      * @param TSend $value
@@ -982,14 +1021,14 @@ final class Generator implements Iterator
      *
      * @psalm-ignore-nullable-return
      */
-    public function send($value) {}
+    public function send(mixed $value): mixed {}
 
     /**
      * @return ?TValue
      *
      * @psalm-ignore-nullable-return
      */
-    public function throw(Throwable $exception) {}
+    public function throw(Throwable $exception): mixed {}
 
     #[Mago\AvailableSince(80400)]
     public function __debugInfo(): array {}
@@ -1001,10 +1040,6 @@ function http_response_code(int $response_code = 0): int|bool {}
 
 final class __PHP_Incomplete_Class
 {
-    /**
-     * @var string
-     */
-    public $__PHP_Incomplete_Class_Name;
 }
 
 class php_user_filter
@@ -1017,14 +1052,18 @@ class php_user_filter
      * @param resource $in
      * @param resource $out
      * @param int &$consumed
+     * @tentative-return-type
      */
     public function filter($in, $out, &$consumed, bool $closing): int {}
 
+    /** @tentative-return-type */
     #[Mago\AvailableSince(80600)]
     public function seek(int $offset, int $whence, int $chain): bool {}
 
+    /** @tentative-return-type */
     public function onCreate(): bool {}
 
+    /** @tentative-return-type */
     public function onClose(): void {}
 }
 
@@ -1037,8 +1076,32 @@ final class StreamBucket
     public int $dataLength;
 }
 
+#[Mago\AvailableUntil(80499)]
 class Directory
 {
+    public readonly string $path;
+
+    /**
+     * @var resource
+     */
+    public readonly mixed $handle;
+
+    /** @tentative-return-type */
+    public function close(): void {}
+
+    /** @tentative-return-type */
+    public function rewind(): void {}
+
+    /** @tentative-return-type */
+    public function read(): string|false {}
+}
+
+#[Mago\AvailableSince(80500)]
+#[Mago\NotCloneable]
+final class Directory
+{
+    private function __construct() {}
+
     public readonly string $path;
 
     /**
@@ -1196,6 +1259,10 @@ function image_type_to_mime_type(int $image_type): string {}
  */
 function image_type_to_extension(int $image_type, bool $include_dot = true): string|false {}
 
+#[Mago\AvailableUntil(80199)]
+function phpinfo(int $flags = INFO_ALL): bool {}
+
+#[Mago\AvailableSince(80200)]
 function phpinfo(int $flags = INFO_ALL): true {}
 
 /**
@@ -1205,6 +1272,10 @@ function phpinfo(int $flags = INFO_ALL): true {}
  */
 function phpversion(?string $extension = null): string|false {}
 
+#[Mago\AvailableUntil(80199)]
+function phpcredits(int $flags = CREDITS_ALL): bool {}
+
+#[Mago\AvailableSince(80200)]
 function phpcredits(int $flags = CREDITS_ALL): true {}
 
 /**
@@ -1361,6 +1432,13 @@ function stristr(string $haystack, string $needle, bool $before_needle = false):
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80299)]
+function strrchr(string $haystack, string $needle): string|false {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80300)]
 function strrchr(string $haystack, string $needle, bool $before_needle = false): string|false {}
 
 /**
@@ -1477,6 +1555,15 @@ function ucwords(string $string, string $separators = " \t\r\n\f\v"): string {}
  *
  * @pure
  */
+#[Mago\AvailableUntil(80399)]
+function strtr(string $string, string|array $from, ?string $to = null): string {}
+
+/**
+ * @param string|array<array-key, scalar|Stringable|null> $from
+ *
+ * @pure
+ */
+#[Mago\AvailableSince(80400)]
 function strtr(string $string, string|array $from, string $to = ''): string {}
 
 /**
@@ -1946,6 +2033,13 @@ function escapeshellarg(string $arg): string {}
 /**
  * @param-out int $result_code
  */
+#[Mago\AvailableUntil(80199)]
+function passthru(string $command, &$result_code = null): bool|null {}
+
+/**
+ * @param-out int $result_code
+ */
+#[Mago\AvailableSince(80200)]
 function passthru(string $command, &$result_code = null): ?false {}
 
 function shell_exec(string $command): string|false|null {}
@@ -2095,6 +2189,13 @@ function floor(int|float $num): float {}
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80399)]
+function round(int|float $num, int $precision = 0, int $mode = PHP_ROUND_HALF_UP): float {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80400)]
 function round(int|float $num, int $precision = 0, RoundingMode|int $mode = PHP_ROUND_HALF_UP): float {}
 
 /**
@@ -2314,6 +2415,13 @@ function ip2long(string $ip): int|false {}
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80399)]
+function long2ip(int $ip): string|false {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80400)]
 function long2ip(int $ip): string {}
 
 /**
@@ -2852,7 +2960,14 @@ function debug_zval_dump(mixed $value, mixed ...$values): void {}
 /**
  * @return ($return is true ? non-empty-string : bool)
  */
+#[Mago\AvailableUntil(80399)]
 function print_r(mixed $value, bool $return = false): string|bool {}
+
+/**
+ * @return ($return is true ? non-empty-string : bool)
+ */
+#[Mago\AvailableSince(80400)]
+function print_r(mixed $value, bool $return = false): string|true {}
 
 function memory_get_usage(bool $real_usage = false): int {}
 
@@ -2864,11 +2979,25 @@ function memory_reset_peak_usage(): void {}
 /**
  * @param (callable(mixed...)) $callback
  */
+#[Mago\AvailableUntil(80199)]
+function register_shutdown_function(callable $callback, mixed ...$args): bool|null {}
+
+/**
+ * @param (callable(mixed...)) $callback
+ */
+#[Mago\AvailableSince(80200)]
 function register_shutdown_function(callable $callback, mixed ...$args): void {}
 
 /**
  * @param (callable(mixed...)) $callback
  */
+#[Mago\AvailableUntil(80599)]
+function register_tick_function(callable $callback, mixed ...$args): bool {}
+
+/**
+ * @param (callable(mixed...)) $callback
+ */
+#[Mago\AvailableSince(80600)]
 function register_tick_function(callable $callback, mixed ...$args): true {}
 
 function unregister_tick_function(callable $callback): void {}
@@ -2886,7 +3015,14 @@ function show_source(string $filename, bool $return = false): string|bool {}
 /**
  * @return ($return is true ? string : true)
  */
+#[Mago\AvailableUntil(80399)]
 function highlight_string(string $string, bool $return = false): string|bool {}
+
+/**
+ * @return ($return is true ? string : true)
+ */
+#[Mago\AvailableSince(80400)]
+function highlight_string(string $string, bool $return = false): string|true {}
 
 /**
  * @return ($as_number is true ? int|float|false : list{int, int}|false)
@@ -2909,8 +3045,16 @@ function ini_get(string $option): string|false {}
  */
 function ini_get_all(?string $extension = null, bool $details = true): array|false {}
 
+#[Mago\AvailableUntil(80099)]
+function ini_set(string $option, string $value): string|false {}
+
+#[Mago\AvailableSince(80100)]
 function ini_set(string $option, string|int|float|bool|null $value): string|false {}
 
+#[Mago\AvailableUntil(80099)]
+function ini_alter(string $option, string $value): string|false {}
+
+#[Mago\AvailableSince(80100)]
 function ini_alter(string $option, string|int|float|bool|null $value): string|false {}
 
 function ini_restore(string $option): void {}
@@ -3066,12 +3210,40 @@ function dns_get_record(
  *
  * @return false|int<0, max>
  */
+#[Mago\AvailableUntil(80099)]
+function stream_select(
+    ?array &$read,
+    ?array &$write,
+    ?array &$except,
+    ?int $seconds,
+    int $microseconds = 0,
+): int|false {}
+
+/**
+ * @template R of null|array<array-key, resource>
+ * @template W of null|array<array-key, resource>
+ * @template E of null|array<array-key, resource>
+ *
+ * @param R $read
+ * @param W $write
+ * @param E $except
+ *
+ * @param-out (R is null ? null : array<array-key, resource>) $read
+ * @param-out (W is null ? null : array<array-key, resource>) $write
+ * @param-out (E is null ? null : array<array-key, resource>) $except
+ *
+ * @param null|resource $context
+ *
+ * @return false|int<0, max>
+ */
+#[Mago\AvailableSince(80100)]
 function stream_select(
     ?array &$read,
     ?array &$write,
     ?array &$except,
     ?int $seconds,
     ?int $microseconds = null,
+    #[Mago\AvailableSince(80600)] $context = null,
 ): int|false {}
 
 /**
@@ -3082,6 +3254,13 @@ function stream_context_create(?array $options = null, ?array $params = null): m
 /**
  * @param resource $context
  */
+#[Mago\AvailableUntil(80399)]
+function stream_context_set_params($context, array $params): bool {}
+
+/**
+ * @param resource $context
+ */
+#[Mago\AvailableSince(80400)]
 function stream_context_set_params($context, array $params): true {}
 
 /**
@@ -3094,6 +3273,18 @@ function stream_context_get_params($context): array {}
 /**
  * @param resource $context
  */
+#[Mago\AvailableUntil(80399)]
+function stream_context_set_option(
+    $context,
+    array|string $wrapper_or_options,
+    ?string $option_name = null,
+    mixed $value = UNKNOWN,
+): bool {}
+
+/**
+ * @param resource $context
+ */
+#[Mago\AvailableSince(80400)]
 function stream_context_set_option(
     $context,
     array|string $wrapper_or_options,
@@ -3105,6 +3296,13 @@ function stream_context_set_option(
  * @param resource $context
  */
 #[Mago\AvailableSince(80300)]
+#[Mago\AvailableUntil(80399)]
+function stream_context_set_options($context, array $options): bool {}
+
+/**
+ * @param resource $context
+ */
+#[Mago\AvailableSince(80400)]
 function stream_context_set_options($context, array $options): true {}
 
 /**
@@ -3225,15 +3423,29 @@ function stream_socket_get_crypto_status($stream): int {}
 function stream_socket_shutdown($stream, int $mode): bool {}
 
 /**
+ * @param null|resource $context
+ *
  * @return list{resource, resource}|false
  */
-function stream_socket_pair(int $domain, int $type, int $protocol): array|false {}
+function stream_socket_pair(
+    int $domain,
+    int $type,
+    int $protocol,
+    #[Mago\AvailableSince(80600)] $context = null,
+): array|false {}
 
 /**
  * @param resource $from
  * @param resource $to
+ * @param null|resource $context
  */
-function stream_copy_to_stream($from, $to, ?int $length = null, int $offset = 0): int|false {}
+function stream_copy_to_stream(
+    $from,
+    $to,
+    ?int $length = null,
+    int $offset = 0,
+    #[Mago\AvailableSince(80600)] $context = null,
+): int|false {}
 
 /**
  * @param resource $stream
@@ -3259,6 +3471,19 @@ function fgetcsv(
 /**
  * @param resource $stream
  */
+#[Mago\AvailableUntil(80099)]
+function fputcsv(
+    $stream,
+    array $fields,
+    string $separator = ',',
+    string $enclosure = '"',
+    string $escape = "\\",
+): int|false {}
+
+/**
+ * @param resource $stream
+ */
+#[Mago\AvailableSince(80100)]
 function fputcsv(
     $stream,
     array $fields,
@@ -3355,8 +3580,9 @@ function stream_get_transports(): array {}
 
 /**
  * @param string|resource $stream
+ * @param null|resource $context
  */
-function stream_is_local($stream): bool {}
+function stream_is_local($stream, #[Mago\AvailableSince(80600)] $context = null): bool {}
 
 /**
  * @param null|resource $context
@@ -3697,7 +3923,11 @@ function mail(
     string $additional_params = '',
 ): bool {}
 
+#[Mago\AvailableUntil(80199)]
 function openlog(string $prefix, int $flags, int $facility): bool {}
+
+#[Mago\AvailableSince(80200)]
+function openlog(string $prefix, int $flags, int $facility): true {}
 
 #[Mago\AvailableSince(80600)]
 const ARRAY_FILTER_USE_VALUE = 0;
@@ -3717,7 +3947,7 @@ const ARRAY_FILTER_USE_KEY = 2;
  * @no-named-arguments
  * @pure
  */
-function array_merge_recursive(array ...$arrays) {}
+function array_merge_recursive(array ...$arrays): array {}
 
 /**
  * @template K of array-key
@@ -4116,9 +4346,7 @@ function assert(mixed $assertion, Throwable|string|null $description = null): bo
 
 class AssertionError extends Error {}
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.3')]
 function assert_options(int $option, mixed $value = UNKNOWN): mixed {}
 
 /**
@@ -4155,21 +4383,49 @@ function stream_filter_register(string $filter_name, string $class): bool {}
 /**
  * @param resource $brigade
  */
+#[Mago\AvailableUntil(80399)]
+function stream_bucket_make_writeable($brigade): object|null {}
+
+/**
+ * @param resource $brigade
+ */
+#[Mago\AvailableSince(80400)]
 function stream_bucket_make_writeable($brigade): ?StreamBucket {}
 
 /**
  * @param resource $brigade
  */
+#[Mago\AvailableUntil(80399)]
+function stream_bucket_prepend($brigade, object $bucket): void {}
+
+/**
+ * @param resource $brigade
+ */
+#[Mago\AvailableSince(80400)]
 function stream_bucket_prepend($brigade, StreamBucket $bucket): void {}
 
 /**
  * @param resource $brigade
  */
+#[Mago\AvailableUntil(80399)]
+function stream_bucket_append($brigade, object $bucket): void {}
+
+/**
+ * @param resource $brigade
+ */
+#[Mago\AvailableSince(80400)]
 function stream_bucket_append($brigade, StreamBucket $bucket): void {}
 
 /**
  * @param resource $stream
  */
+#[Mago\AvailableUntil(80399)]
+function stream_bucket_new($stream, string $buffer): object {}
+
+/**
+ * @param resource $stream
+ */
+#[Mago\AvailableSince(80400)]
 function stream_bucket_new($stream, string $buffer): StreamBucket {}
 
 function output_add_rewrite_var(string $name, string $value): bool {}
@@ -4330,6 +4586,18 @@ function array_uintersect(array $array, ...$rest): array {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function ksort(array &$array, int $flags = SORT_REGULAR): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function ksort(array &$array, int $flags = SORT_REGULAR): true {}
 
 /**
@@ -4340,6 +4608,18 @@ function ksort(array &$array, int $flags = SORT_REGULAR): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function krsort(array &$array, int $flags = SORT_REGULAR): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function krsort(array &$array, int $flags = SORT_REGULAR): true {}
 
 /**
@@ -4350,6 +4630,18 @@ function krsort(array &$array, int $flags = SORT_REGULAR): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80299)]
+function natsort(array &$array): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80300)]
 function natsort(array &$array): true {}
 
 /**
@@ -4360,6 +4652,18 @@ function natsort(array &$array): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80299)]
+function natcasesort(array &$array): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80300)]
 function natcasesort(array &$array): true {}
 
 /**
@@ -4370,6 +4674,18 @@ function natcasesort(array &$array): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function asort(array &$array, int $flags = SORT_REGULAR): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function asort(array &$array, int $flags = SORT_REGULAR): true {}
 
 /**
@@ -4380,6 +4696,18 @@ function asort(array &$array, int $flags = SORT_REGULAR): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function arsort(array &$array, int $flags = SORT_REGULAR): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function arsort(array &$array, int $flags = SORT_REGULAR): true {}
 
 /**
@@ -4389,6 +4717,17 @@ function arsort(array &$array, int $flags = SORT_REGULAR): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function sort(array &$array, int $flags = SORT_REGULAR): bool {}
+
+/**
+ * @template T
+ *
+ * @param array<T> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function sort(array &$array, int $flags = SORT_REGULAR): true {}
 
 /**
@@ -4398,6 +4737,17 @@ function sort(array &$array, int $flags = SORT_REGULAR): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
  */
+#[Mago\AvailableUntil(80299)]
+function rsort(array &$array, int $flags = SORT_REGULAR): bool {}
+
+/**
+ * @template T
+ *
+ * @param array<T> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
+ */
+#[Mago\AvailableSince(80300)]
 function rsort(array &$array, int $flags = SORT_REGULAR): true {}
 
 /**
@@ -4408,6 +4758,18 @@ function rsort(array &$array, int $flags = SORT_REGULAR): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function usort(array &$array, callable $callback): bool {}
+
+/**
+ * @template T
+ *
+ * @param array<T> $array
+ * @param (callable(T, T): int) $callback
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function usort(array &$array, callable $callback): true {}
 
 /**
@@ -4419,6 +4781,19 @@ function usort(array &$array, callable $callback): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function uasort(array &$array, callable $callback): bool {}
+
+/**
+ * @template K
+ * @template V
+ *
+ * @param array<K, V> $array
+ * @param (callable(V, V): int) $callback
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function uasort(array &$array, callable $callback): true {}
 
 /**
@@ -4430,6 +4805,19 @@ function uasort(array &$array, callable $callback): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function uksort(array &$array, callable $callback): bool {}
+
+/**
+ * @template K as array-key
+ * @template V
+ *
+ * @param array<K, V> $array
+ * @param (callable(K, K): int) $callback
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-array<K, V> : array<K, V>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function uksort(array &$array, callable $callback): true {}
 
 /**
@@ -4439,6 +4827,17 @@ function uksort(array &$array, callable $callback): true {}
  *
  * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
  */
+#[Mago\AvailableUntil(80199)]
+function shuffle(array &$array): bool {}
+
+/**
+ * @template T
+ *
+ * @param array<T> $array
+ *
+ * @param-out ($array is non-empty-array|non-empty-list ? non-empty-list<T> : list<T>) $array
+ */
+#[Mago\AvailableSince(80200)]
 function shuffle(array &$array): true {}
 
 /**
@@ -4715,13 +5114,28 @@ function ob_implicit_flush(bool $enable = true): void {}
  */
 function ob_list_handlers(): array {}
 
+#[Mago\AvailableUntil(80199)]
+function syslog(int $priority, string $message): bool {}
+
+#[Mago\AvailableSince(80200)]
 function syslog(int $priority, string $message): true {}
 
+#[Mago\AvailableUntil(80199)]
+function closelog(): bool {}
+
+#[Mago\AvailableSince(80200)]
 function closelog(): true {}
 
 /**
  * @param (callable(): void) $callback
  */
+#[Mago\AvailableUntil(80599)]
+function header_register_callback(callable $callback): bool {}
+
+/**
+ * @param (callable(): void) $callback
+ */
+#[Mago\AvailableSince(80600)]
 function header_register_callback(callable $callback): true {}
 
 /**
@@ -4859,6 +5273,11 @@ final readonly class StreamError
 class StreamException extends Exception
 {
     /**
+     * @var array<int, StreamError>
+     */
+    private array $errors = [];
+
+    /**
      * @return array<int, StreamError>
      */
     public function getErrors(): array {}
@@ -4896,6 +5315,27 @@ function metaphone(string $string, int $max_phonemes = 0): string {}
  *    )
  * )) $array
  */
+#[Mago\AvailableUntil(80199)]
+function array_walk(object|array &$array, callable $callback, mixed $arg = null): bool {}
+
+/**
+ * @template K
+ * @template V
+ * @template T
+ *
+ * @param object|array<K, V> $array
+ * @param (callable(V, K, T): mixed) $callback
+ * @param T|null $arg
+ *
+ * @param-out ($array is object ? object : (
+ *    $array is list<V> ? (
+ *      $array is non-empty-list<V> ? non-empty-list<V> : list<V>
+ *    ) : (
+ *      $array is non-empty-array<K, V> ? non-empty-array<K, V> : array<K, V>
+ *    )
+ * )) $array
+ */
+#[Mago\AvailableSince(80200)]
 function array_walk(object|array &$array, callable $callback, mixed $arg = null): true {}
 
 /**
@@ -4912,6 +5352,24 @@ function array_walk(object|array &$array, callable $callback, mixed $arg = null)
  *    )
  * )) $array
  */
+#[Mago\AvailableUntil(80199)]
+function array_walk_recursive(object|array &$array, callable $callback, mixed $arg = null): bool {}
+
+/**
+ * @template K
+ * @template V
+ *
+ * @param object|array<K, V> $array
+ *
+ * @param-out ($array is object ? object : (
+ *    $array is list<V> ? (
+ *      $array is non-empty-list<V> ? non-empty-list<V> : list<V>
+ *    ) : (
+ *      $array is non-empty-array<K, V> ? non-empty-array<K, V> : array<K, V>
+ *    )
+ * )) $array
+ */
+#[Mago\AvailableSince(80200)]
 function array_walk_recursive(object|array &$array, callable $callback, mixed $arg = null): true {}
 
 /**
@@ -4948,12 +5406,42 @@ function compact($var_name, ...$var_names): array {}
  *
  * @pure
  */
+#[Mago\AvailableUntil(80299)]
+function range($start, $end, int|float $step = 1): array {}
+
+/**
+ * @param positive-int|float $step
+ *
+ * @return (
+ *   $start is string
+ *   ? (
+ *     $end is string
+ *     ? ($step is int ? list<string> : list{float})
+ *     : ($end is float ? list<float> : ($step is float ? list<float> : list<int>))
+ *   )
+ *   : (
+ *     $start is float
+ *     ? list<float>
+ *     : ($end is float ? list<float> : ($step is float ? list<float> : list<int>))
+ *   )
+ * )
+ *
+ * @pure
+ */
+#[Mago\AvailableSince(80300)]
 function range(string|int|float $start, string|int|float $end, int|float $step = 1): array {}
 
 /**
  * @pure
  */
-function array_multisort(array &$array, array|int &...$rest): true {}
+#[Mago\AvailableUntil(80499)]
+function array_multisort(&$array, &...$rest): bool {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80500)]
+function array_multisort(&$array, &...$rest): true {}
 
 /**
  * @template K of array-key
