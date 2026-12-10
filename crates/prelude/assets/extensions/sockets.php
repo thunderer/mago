@@ -80,18 +80,23 @@ const SO_ERROR = 4;
 
 const SO_BINDTODEVICE = 25;
 
+#[Mago\AvailableSince(80300)]
 const SO_ATTACH_REUSEPORT_CBPF = 51;
 
+#[Mago\AvailableSince(80300)]
 const SO_DETACH_FILTER = 27;
 
+#[Mago\AvailableSince(80300)]
 const SO_DETACH_BPF = 27;
 
 const SOL_SOCKET = 1;
 
+#[Mago\AvailableSince(80300)]
 const SOL_UDPLITE = 136;
 
 const SOMAXCONN = 128;
 
+#[Mago\AvailableSince(80100)]
 const SO_MARK = 36;
 
 const TCP_NODELAY = 1;
@@ -126,20 +131,28 @@ const IPV6_MULTICAST_LOOP = 19;
 
 const IPV6_V6ONLY = 26;
 
+#[Mago\AvailableSince(80300)]
 const IP_BIND_ADDRESS_NO_PORT = 24;
 
+#[Mago\AvailableSince(80300)]
 const IP_MTU_DISCOVER = 10;
 
+#[Mago\AvailableSince(80300)]
 const IP_PMTUDISC_DO = 2;
 
+#[Mago\AvailableSince(80300)]
 const IP_PMTUDISC_DONT = 0;
 
+#[Mago\AvailableSince(80300)]
 const IP_PMTUDISC_WANT = 1;
 
+#[Mago\AvailableSince(80300)]
 const IP_PMTUDISC_PROBE = 3;
 
+#[Mago\AvailableSince(80300)]
 const IP_PMTUDISC_INTERFACE = 4;
 
+#[Mago\AvailableSince(80300)]
 const IP_PMTUDISC_OMIT = 5;
 
 const SOCKET_EPERM = 1;
@@ -346,16 +359,22 @@ const SOCKET_EMEDIUMTYPE = 124;
 
 const IPPROTO_IP = 0;
 
+#[Mago\AvailableSince(80500)]
 const IPPROTO_ICMP = 1;
 
+#[Mago\AvailableSince(80500)]
 const IPPROTO_ICMPV6 = 58;
 
+#[Mago\AvailableSince(80300)]
 const IP_DONTFRAG = 28;
 
+#[Mago\AvailableSince(80500)]
 const SHUT_RD = 0;
 
+#[Mago\AvailableSince(80500)]
 const SHUT_WR = 1;
 
+#[Mago\AvailableSince(80500)]
 const SHUT_RDWR = 2;
 
 const IPPROTO_IPV6 = 41;
@@ -384,6 +403,7 @@ const SCM_CREDENTIALS = 2;
 
 const SO_PASSCRED = 16;
 
+#[Mago\AvailableUntil(80199)]
 const SOCKET_EPROCLIM = 10067;
 
 const SOCKET_ESTALE = 10070;
@@ -420,83 +440,125 @@ const AI_V4MAPPED = 8;
 
 const AI_ALL = 16;
 
+const AI_IDN = 64;
+
+const AI_CANONIDN = 128;
+
+#[Mago\AvailableSince(80100)]
 const TCP_DEFER_ACCEPT = 9;
 
+#[Mago\AvailableSince(80200)]
 const SO_INCOMING_CPU = 49;
 
+#[Mago\AvailableSince(80200)]
 const SO_MEMINFO = 55;
 
+#[Mago\AvailableSince(80200)]
 const SO_BPF_EXTENSIONS = 48;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_OFF = -4096;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_PROTOCOL = 0;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_PKTTYPE = 4;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_IFINDEX = 8;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_NLATTR = 12;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_NLATTR_NEST = 16;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_MARK = 20;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_QUEUE = 24;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_HATYPE = 28;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_RXHASH = 32;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_CPU = 36;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_ALU_XOR_X = 40;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_VLAN_TAG = 44;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_VLAN_TAG_PRESENT = 48;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_PAY_OFFSET = 52;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_RANDOM = 56;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_VLAN_TPID = 60;
 
+#[Mago\AvailableSince(80200)]
 const SKF_AD_MAX = 64;
 
+#[Mago\AvailableSince(80200)]
 const TCP_CONGESTION = 13;
 
+#[Mago\AvailableSince(80200)]
 const TCP_NOTSENT_LOWAT = 25;
 
+#[Mago\AvailableSince(80200)]
 const TCP_KEEPIDLE = 4;
 
+#[Mago\AvailableSince(80200)]
 const TCP_KEEPINTVL = 5;
 
+#[Mago\AvailableSince(80200)]
 const TCP_KEEPCNT = 6;
 
+#[Mago\AvailableSince(80300)]
 const TCP_QUICKACK = 12;
 
+#[Mago\AvailableSince(80300)]
 const TCP_REPAIR = 19;
 
+#[Mago\AvailableSince(80200)]
 const SO_ZEROCOPY = 60;
 
+#[Mago\AvailableSince(80200)]
 const MSG_ZEROCOPY = 67108864;
 
+#[Mago\AvailableSince(80400)]
 const SOCK_DCCP = 6;
 
+#[Mago\AvailableSince(80400)]
 const TCP_SYNCNT = 7;
 
+#[Mago\AvailableSince(80400)]
 const SOCK_CLOEXEC = 524288;
 
+#[Mago\AvailableSince(80400)]
 const SOCK_NONBLOCK = 2048;
 
+#[Mago\AvailableSince(80400)]
 const SO_BINDTOIFINDEX = 62;
 
+#[Mago\NotCloneable]
 final class Socket
 {
     private function __construct() {}
 }
 
+#[Mago\NotCloneable]
 final class AddressInfo
 {
     private function __construct() {}
@@ -505,7 +567,16 @@ final class AddressInfo
 /**
  * @return AddressInfo[]|false
  */
+#[Mago\AvailableUntil(80599)]
 function socket_addrinfo_lookup(string $host, ?string $service = null, array $hints = []): array|false {}
+
+/**
+ * @return AddressInfo[]|false
+ *
+ * @param-out null|int $error_code
+ */
+#[Mago\AvailableSince(80600)]
+function socket_addrinfo_lookup(string $host, ?string $service = null, array $hints = [], &$error_code = null): array|false {}
 
 function socket_addrinfo_connect(AddressInfo $address): Socket|false {}
 
@@ -633,13 +704,17 @@ function socket_clear_error(?Socket $socket = null): void {}
  */
 function socket_import_stream($stream): Socket|false {}
 
+#[Mago\AvailableUntil(80599)]
 function socket_cmsg_space(int $level, int $type, int $num = 0): ?int {}
+
+#[Mago\AvailableSince(80600)]
+function socket_cmsg_space(int $level, int $type, int $num = 0): int {}
 
 function socket_getopt(Socket $socket, int $level, int $option): array|int|false {}
 
 function socket_setopt(Socket $socket, int $level, int $option, $value): bool {}
 
-function socket_wsaprotocol_info_export(Socket $socket, int $target_pid): string|false {}
+function socket_wsaprotocol_info_export(Socket $socket, int $process_id): string|false {}
 
 function socket_wsaprotocol_info_import(string $info_id): Socket|false {}
 
