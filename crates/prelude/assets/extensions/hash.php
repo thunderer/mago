@@ -17,6 +17,15 @@ final class HashContext
  *
  * @pure
  */
+#[Mago\AvailableUntil(80099)]
+function hash(string $algo, string $data, bool $binary = false): string {}
+
+/**
+ * @return non-empty-string
+ *
+ * @pure
+ */
+#[Mago\AvailableSince(80100)]
 function hash(string $algo, string $data, bool $binary = false, array $options = []): string {}
 
 /**
@@ -27,6 +36,13 @@ function hash_equals(string $known_string, string $user_string): bool {}
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80099)]
+function hash_file(string $algo, string $filename, bool $binary = false): string|false {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80100)]
 function hash_file(string $algo, string $filename, bool $binary = false, array $options = []): string|false {}
 
 /**
@@ -44,8 +60,19 @@ function hash_hmac_file(string $algo, string $filename, string $key, bool $binar
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80099)]
+function hash_init(string $algo, int $flags = 0, string $key = ''): HashContext {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80100)]
 function hash_init(string $algo, int $flags = 0, string $key = '', array $options = []): HashContext {}
 
+#[Mago\AvailableUntil(80399)]
+function hash_update(HashContext $context, string $data): bool {}
+
+#[Mago\AvailableSince(80400)]
 function hash_update(HashContext $context, string $data): true {}
 
 /**
@@ -94,6 +121,25 @@ function hash_hmac_algos(): array {}
  *
  * @pure
  */
+#[Mago\AvailableUntil(80099)]
+function hash_pbkdf2(
+    string $algo,
+    string $password,
+    string $salt,
+    int $iterations,
+    int $length = 0,
+    bool $binary = false,
+): string {}
+
+/**
+ * @param int<1, max> $iterations
+ * @param int<0, max> $length
+ *
+ * @return non-empty-string
+ *
+ * @pure
+ */
+#[Mago\AvailableSince(80100)]
 function hash_pbkdf2(
     string $algo,
     string $password,
@@ -107,37 +153,37 @@ function hash_pbkdf2(
 /**
  * @param int<0, max> $length
  *
- * @deprecated
  * @pure
  */
+#[Deprecated(since: '8.1')]
 function mhash_keygen_s2k(int $algo, string $password, string $salt, int $length): string|false {}
 
 /**
- * @deprecated
  * @pure
  */
+#[Deprecated(since: '8.1')]
 function mhash_get_block_size(int $algo): int|false {}
 
 /**
  * @return string|false
  *
- * @deprecated
  * @pure
  */
+#[Deprecated(since: '8.1')]
 function mhash_get_hash_name(int $algo): string|false {}
 
 /**
  * @return int<0, max>
  *
- * @deprecated
  * @pure
  */
+#[Deprecated(since: '8.1')]
 function mhash_count(): int {}
 
 /**
- * @deprecated
  * @pure
  */
+#[Deprecated(since: '8.1')]
 function mhash(int $algo, string $data, ?string $key = null): string|false {}
 
 const HASH_HMAC = 1;
