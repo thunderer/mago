@@ -1,5 +1,6 @@
 <?php
 
+#[Mago\NotCloneable]
 final class SysvSharedMemory
 {
     private function __construct() {}
@@ -9,7 +10,11 @@ function shm_attach(int $key, ?int $size = null, int $permissions = 0666): SysvS
 
 function shm_remove(SysvSharedMemory $shm): bool {}
 
+#[Mago\AvailableUntil(80499)]
 function shm_detach(SysvSharedMemory $shm): bool {}
+
+#[Mago\AvailableSince(80500)]
+function shm_detach(SysvSharedMemory $shm): true {}
 
 function shm_put_var(SysvSharedMemory $shm, int $key, mixed $value): bool {}
 
