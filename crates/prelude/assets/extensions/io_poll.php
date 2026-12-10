@@ -45,8 +45,9 @@ namespace Io\Poll {
     #[Mago\AvailableSince(80600)]
     interface Handle {}
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
-    final class Watcher
+final class Watcher
     {
         final private function __construct() {}
 
@@ -77,8 +78,9 @@ namespace Io\Poll {
         public function remove(): void {}
     }
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
-    final class Context
+final class Context
     {
         public function __construct(Backend $backend = Backend::Auto) {}
 
@@ -112,15 +114,19 @@ namespace Io\Poll {
         public const int ERROR_NOSUPPORT = 11;
     }
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
     class FailedContextInitializationException extends FailedPollOperationException {}
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
     class FailedHandleAddException extends FailedPollOperationException {}
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
     class FailedWatcherModificationException extends FailedPollOperationException {}
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
     class FailedPollWaitException extends FailedPollOperationException {}
 
@@ -138,8 +144,9 @@ namespace Io\Poll {
 }
 
 namespace {
+    #[Mago\NotCloneable]
     #[Mago\AvailableSince(80600)]
-    final class StreamPollHandle implements Io\Poll\Handle
+final class StreamPollHandle implements Io\Poll\Handle
     {
         /**
          * @param resource $stream
