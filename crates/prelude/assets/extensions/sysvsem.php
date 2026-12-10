@@ -13,6 +13,7 @@ function sem_release(SysvSemaphore $semaphore): bool {}
 
 function sem_remove(SysvSemaphore $semaphore): bool {}
 
+#[Mago\NotCloneable]
 final class SysvSemaphore
 {
     private function __construct() {}
