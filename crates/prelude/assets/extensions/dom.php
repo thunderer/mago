@@ -144,6 +144,7 @@ namespace {
     /**
      * @var int
      */
+    #[\Deprecated(since: '8.4', message: 'as it is no longer used since 8.4')]
     const DOM_PHP_ERR = UNKNOWN;
 
     /**
@@ -300,14 +301,19 @@ namespace {
     {
         #[Mago\AvailableSince(80400)]
         public const int DOCUMENT_POSITION_DISCONNECTED = 0x01;
+
         #[Mago\AvailableSince(80400)]
         public const int DOCUMENT_POSITION_PRECEDING = 0x02;
+
         #[Mago\AvailableSince(80400)]
         public const int DOCUMENT_POSITION_FOLLOWING = 0x04;
+
         #[Mago\AvailableSince(80400)]
         public const int DOCUMENT_POSITION_CONTAINS = 0x08;
+
         #[Mago\AvailableSince(80400)]
         public const int DOCUMENT_POSITION_CONTAINED_BY = 0x10;
+
         #[Mago\AvailableSince(80400)]
         public const int DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC = 0x20;
 
@@ -400,6 +406,7 @@ namespace {
         /** @return DOMNode|false */
         public function appendChild(DOMNode $node) {}
 
+        /** @tentative-return-type */
         public function C14N(
             bool $exclusive = false,
             bool $withComments = false,
@@ -407,6 +414,7 @@ namespace {
             ?array $nsPrefixes = null,
         ): string|false {}
 
+        /** @tentative-return-type */
         public function C14NFile(
             string $uri,
             bool $exclusive = false,
@@ -418,30 +426,40 @@ namespace {
         /** @return DOMNode|false */
         public function cloneNode(bool $deep = false) {}
 
+        /** @tentative-return-type */
         public function getLineNo(): int {}
 
+        /** @tentative-return-type */
         public function getNodePath(): ?string {}
 
+        /** @tentative-return-type */
         public function hasAttributes(): bool {}
 
+        /** @tentative-return-type */
         public function hasChildNodes(): bool {}
 
         /** @return DOMNode|false */
         public function insertBefore(DOMNode $node, ?DOMNode $child = null) {}
 
+        /** @tentative-return-type */
         public function isDefaultNamespace(string $namespace): bool {}
 
+        /** @tentative-return-type */
         public function isSameNode(DOMNode $otherNode): bool {}
 
         #[Mago\AvailableSince(80300)]
         public function isEqualNode(?DOMNode $otherNode): bool {}
 
+        /** @tentative-return-type */
         public function isSupported(string $feature, string $version): bool {}
 
+        /** @tentative-return-type */
         public function lookupNamespaceURI(?string $prefix): ?string {}
 
+        /** @tentative-return-type */
         public function lookupPrefix(string $namespace): ?string {}
 
+        /** @tentative-return-type */
         public function normalize(): void {}
 
         /** @return DOMNode|false */
@@ -529,14 +547,26 @@ namespace {
 
     class DOMImplementation
     {
+        /** @tentative-return-type */
         #[Mago\AvailableUntil(80399)]
         public function getFeature(string $feature, string $version): never {}
 
+        /** @tentative-return-type */
         public function hasFeature(string $feature, string $version): bool {}
 
         /** @return DOMDocumentType|false */
         public function createDocumentType(string $qualifiedName, string $publicId = '', string $systemId = '') {}
 
+        /** @return DOMDocument */
+        #[Mago\AvailableUntil(80399)]
+        public function createDocument(
+            ?string $namespace = null,
+            string $qualifiedName = '',
+            ?DOMDocumentType $doctype = null,
+        ) {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80400)]
         public function createDocument(
             ?string $namespace = null,
             string $qualifiedName = '',
@@ -563,6 +593,7 @@ namespace {
 
         public function __construct() {}
 
+        /** @tentative-return-type */
         public function appendXML(string $data): bool {}
 
         /**
@@ -588,6 +619,7 @@ namespace {
      * @template-implements IteratorAggregate<int, TNode>
      * @template-implements ArrayAccess<int, TNode>
      */
+    #[Mago\AvailableUntil(80499)]
     class DOMNodeList implements IteratorAggregate, Countable, ArrayAccess
     {
         /**
@@ -595,6 +627,65 @@ namespace {
          */
         public int $length;
 
+        /** @tentative-return-type */
+        public function count(): int {}
+
+        /**
+         * @return Iterator<int, TNode>
+         */
+        public function getIterator(): Iterator {}
+
+        /**
+         * @return TNode|null
+         */
+        public function item(int $index) {}
+
+        /**
+         * @param int $offset
+         *
+         * @return bool
+         */
+        public function offsetExists($offset) {}
+
+        /**
+         * @param int $offset
+         *
+         * @return TNode|null
+         */
+        public function offsetGet($offset) {}
+
+        /**
+         * @param int $offset
+         * @param TNode $value
+         *
+         * @return void
+         */
+        public function offsetSet($offset, $value) {}
+
+        /**
+         * @param int $offset
+         *
+         * @return void
+         */
+        public function offsetUnset($offset) {}
+    }
+
+    /**
+     * @template-covariant TNode of DOMNode|DOMNameSpaceNode
+     *
+     * @template-implements IteratorAggregate<int, TNode>
+     * @template-implements ArrayAccess<int, TNode>
+     */
+    #[Mago\AvailableSince(80500)]
+    #[Mago\NotCloneable]
+    class DOMNodeList implements IteratorAggregate, Countable, ArrayAccess
+    {
+        /**
+         * @readonly
+         */
+        public int $length;
+
+        /** @tentative-return-type */
         public function count(): int {}
 
         /**
@@ -656,15 +747,27 @@ namespace {
          */
         public ?DOMElement $nextElementSibling;
 
+        /**
+         * @tentative-return-type
+         * @return true
+         */
+        #[Mago\AvailableUntil(80299)]
+        public function appendData(string $data): bool {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80300)]
         public function appendData(string $data): true {}
 
         /** @return string|false */
         public function substringData(int $offset, int $count) {}
 
+        /** @tentative-return-type */
         public function insertData(int $offset, string $data): bool {}
 
+        /** @tentative-return-type */
         public function deleteData(int $offset, int $count): bool {}
 
+        /** @tentative-return-type */
         public function replaceData(int $offset, int $count, string $data): bool {}
 
         /**
@@ -711,6 +814,7 @@ namespace {
 
         public function __construct(string $name, string $value = '') {}
 
+        /** @tentative-return-type */
         public function isId(): bool {}
     }
 
@@ -759,11 +863,13 @@ namespace {
 
         public function __construct(string $qualifiedName, ?string $value = null, string $namespace = '') {}
 
+        /** @tentative-return-type */
         public function getAttribute(string $qualifiedName): string {}
 
         #[Mago\AvailableSince(80300)]
         public function getAttributeNames(): array {}
 
+        /** @tentative-return-type */
         public function getAttributeNS(?string $namespace, string $localName): string {}
 
         /** @return DOMAttr|DOMNameSpaceNode|false */
@@ -774,20 +880,26 @@ namespace {
 
         /**
          * @return DOMNodeList<DOMElement>
+         * @tentative-return-type
          */
         public function getElementsByTagName(string $qualifiedName): DOMNodeList {}
 
         /**
          * @return DOMNodeList<DOMElement>
+         * @tentative-return-type
          */
         public function getElementsByTagNameNS(?string $namespace, string $localName): DOMNodeList {}
 
+        /** @tentative-return-type */
         public function hasAttribute(string $qualifiedName): bool {}
 
+        /** @tentative-return-type */
         public function hasAttributeNS(?string $namespace, string $localName): bool {}
 
+        /** @tentative-return-type */
         public function removeAttribute(string $qualifiedName): bool {}
 
+        /** @tentative-return-type */
         public function removeAttributeNS(?string $namespace, string $localName): void {}
 
         /** @return DOMAttr|false */
@@ -796,6 +908,7 @@ namespace {
         /** @return DOMAttr|bool */
         public function setAttribute(string $qualifiedName, string $value) {}
 
+        /** @tentative-return-type */
         public function setAttributeNS(?string $namespace, string $qualifiedName, string $value): void {}
 
         /** @return DOMAttr|null|false */
@@ -804,10 +917,13 @@ namespace {
         /** @return DOMAttr|null|false */
         public function setAttributeNodeNS(DOMAttr $attr) {}
 
+        /** @tentative-return-type */
         public function setIdAttribute(string $qualifiedName, bool $isId): void {}
 
+        /** @tentative-return-type */
         public function setIdAttributeNS(string $namespace, string $qualifiedName, bool $isId): void {}
 
+        /** @tentative-return-type */
         public function setIdAttributeNode(DOMAttr $attr, bool $isId): void {}
 
         #[Mago\AvailableSince(80300)]
@@ -927,8 +1043,10 @@ namespace {
         /** @return DOMCdataSection|false */
         public function createCDATASection(string $data) {}
 
+        /** @tentative-return-type */
         public function createComment(string $data): DOMComment {}
 
+        /** @tentative-return-type */
         public function createDocumentFragment(): DOMDocumentFragment {}
 
         /** @return DOMElement|false */
@@ -943,55 +1061,109 @@ namespace {
         /** @return DOMProcessingInstruction|false */
         public function createProcessingInstruction(string $target, string $data = '') {}
 
+        /** @tentative-return-type */
         public function createTextNode(string $data): DOMText {}
 
+        /** @tentative-return-type */
         public function getElementById(string $elementId): ?DOMElement {}
 
         /**
          * @return DOMNodeList<DOMElement>
+         * @tentative-return-type
          */
         public function getElementsByTagName(string $qualifiedName): DOMNodeList {}
 
         /**
          * @return DOMNodeList<DOMElement>
+         * @tentative-return-type
          */
         public function getElementsByTagNameNS(?string $namespace, string $localName): DOMNodeList {}
 
         /** @return DOMNode|false */
         public function importNode(DOMNode $node, bool $deep = false) {}
 
+        /** @return bool */
+        #[Mago\AvailableUntil(80299)]
+        public function load(string $filename, int $options = 0) {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80300)]
         public function load(string $filename, int $options = 0): bool {}
 
+        /** @return bool */
+        #[Mago\AvailableUntil(80299)]
+        public function loadXML(string $source, int $options = 0) {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80300)]
         public function loadXML(string $source, int $options = 0): bool {}
 
+        /** @tentative-return-type */
         public function normalizeDocument(): void {}
 
+        /**
+         * @tentative-return-type
+         * @return true
+         */
+        #[Mago\AvailableUntil(80399)]
+        public function registerNodeClass(string $baseClass, ?string $extendedClass): bool {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80400)]
         public function registerNodeClass(string $baseClass, ?string $extendedClass): true {}
 
+        /** @tentative-return-type */
         public function save(string $filename, int $options = 0): int|false {}
 
+        /** @return bool */
+        #[Mago\AvailableUntil(80299)]
+        public function loadHTML(string $source, int $options = 0) {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80300)]
         public function loadHTML(string $source, int $options = 0): bool {}
 
+        /** @return bool */
+        #[Mago\AvailableUntil(80299)]
+        public function loadHTMLFile(string $filename, int $options = 0) {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80300)]
         public function loadHTMLFile(string $filename, int $options = 0): bool {}
 
+        /** @tentative-return-type */
         public function saveHTML(?DOMNode $node = null): string|false {}
 
+        /** @tentative-return-type */
         public function saveHTMLFile(string $filename): int|false {}
 
+        /** @tentative-return-type */
         public function saveXML(?DOMNode $node = null, int $options = 0): string|false {}
 
+        /** @tentative-return-type */
         public function schemaValidate(string $filename, int $flags = 0): bool {}
 
+        /** @tentative-return-type */
         public function schemaValidateSource(string $source, int $flags = 0): bool {}
 
+        /** @tentative-return-type */
         public function relaxNGValidate(string $filename): bool {}
 
+        /** @tentative-return-type */
         public function relaxNGValidateSource(string $source): bool {}
 
+        /** @tentative-return-type */
         public function validate(): bool {}
 
+        /** @tentative-return-type */
         public function xinclude(int $options = 0): int|false {}
 
+        /** @return DOMNode|false */
+        #[Mago\AvailableUntil(80299)]
+        public function adoptNode(DOMNode $node) {}
+
+        /** @tentative-return-type */
+        #[Mago\AvailableSince(80300)]
         public function adoptNode(DOMNode $node): DOMNode|false {}
 
         /**
@@ -1026,8 +1198,10 @@ namespace {
 
         public function __construct(string $data = '') {}
 
+        /** @tentative-return-type */
         public function isWhitespaceInElementContent(): bool {}
 
+        /** @tentative-return-type */
         public function isElementContentWhitespace(): bool {}
 
         /** @return DOMText|false */
@@ -1038,6 +1212,7 @@ namespace {
      * @template-covariant TNode of DOMNode
      * @implements IteratorAggregate<string, TNode>
      */
+    #[Mago\AvailableUntil(80499)]
     class DOMNamedNodeMap implements IteratorAggregate, Countable
     {
         /**
@@ -1045,15 +1220,65 @@ namespace {
          */
         public int $length;
 
-        /** @return null|TNode */
+        /**
+         * @return null|TNode
+         * @tentative-return-type
+         */
         public function getNamedItem(string $qualifiedName): ?DOMNode {}
 
-        /** @return null|TNode */
+        /**
+         * @return null|TNode
+         * @tentative-return-type
+         */
         public function getNamedItemNS(?string $namespace, string $localName): ?DOMNode {}
 
-        /** @return null|TNode */
+        /**
+         * @return null|TNode
+         * @tentative-return-type
+         */
         public function item(int $index): ?DOMNode {}
 
+        /** @tentative-return-type */
+        public function count(): int {}
+
+        /**
+         * @return Iterator<string, TNode>
+         */
+        public function getIterator(): Iterator {}
+    }
+
+    /**
+     * @template-covariant TNode of DOMNode
+     * @implements IteratorAggregate<string, TNode>
+     */
+    #[Mago\AvailableSince(80500)]
+    #[Mago\NotCloneable]
+    class DOMNamedNodeMap implements IteratorAggregate, Countable
+    {
+        /**
+         * @readonly
+         */
+        public int $length;
+
+        /**
+         * @return null|TNode
+         * @tentative-return-type
+         */
+        public function getNamedItem(string $qualifiedName): ?DOMNode {}
+
+        /**
+         * @return null|TNode
+         * @tentative-return-type
+         */
+        public function getNamedItemNS(?string $namespace, string $localName): ?DOMNode {}
+
+        /**
+         * @return null|TNode
+         * @tentative-return-type
+         */
+        public function item(int $index): ?DOMNode {}
+
+        /** @tentative-return-type */
         public function count(): int {}
 
         /**
@@ -1128,6 +1353,7 @@ namespace {
         public function __construct(string $name, string $value = '') {}
     }
 
+    #[Mago\AvailableUntil(80399)]
     class DOMXPath
     {
         /**
@@ -1139,6 +1365,7 @@ namespace {
 
         public function __construct(DOMDocument $document, bool $registerNodeNS = true) {}
 
+        /** @tentative-return-type */
         public function evaluate(
             string $expression,
             ?DOMNode $contextNode = null,
@@ -1147,11 +1374,14 @@ namespace {
 
         /**
          * @return DOMNodeList<DOMNode>|false
+         * @tentative-return-type
          */
         public function query(string $expression, ?DOMNode $contextNode = null, bool $registerNodeNS = true): mixed {}
 
+        /** @tentative-return-type */
         public function registerNamespace(string $prefix, string $namespace): bool {}
 
+        /** @tentative-return-type */
         public function registerPhpFunctions(string|array|null $restrict = null): void {}
 
         #[Mago\AvailableSince(80400)]
@@ -1161,6 +1391,49 @@ namespace {
         public static function quote(string $str): string {}
     }
 
+    #[Mago\AvailableSince(80400)]
+    #[Mago\NotCloneable]
+    class DOMXPath
+    {
+        /**
+         * @readonly
+         */
+        public DOMDocument $document;
+
+        public bool $registerNodeNamespaces;
+
+        public function __construct(DOMDocument $document, bool $registerNodeNS = true) {}
+
+        /** @tentative-return-type */
+        public function evaluate(
+            string $expression,
+            ?DOMNode $contextNode = null,
+            bool $registerNodeNS = true,
+        ): mixed {}
+
+        /**
+         * @return DOMNodeList<DOMNode>|false
+         * @tentative-return-type
+         */
+        public function query(string $expression, ?DOMNode $contextNode = null, bool $registerNodeNS = true): mixed {}
+
+        /** @tentative-return-type */
+        public function registerNamespace(string $prefix, string $namespace): bool {}
+
+        /** @tentative-return-type */
+        public function registerPhpFunctions(string|array|null $restrict = null): void {}
+
+        #[Mago\AvailableSince(80400)]
+        public function registerPhpFunctionNS(string $namespaceURI, string $name, callable $callable): void {}
+
+        #[Mago\AvailableSince(80400)]
+        public static function quote(string $str): string {}
+    }
+
+    #[Mago\AvailableUntil(80199)]
+    function dom_import_simplexml(object $node): DOMElement {}
+
+    #[Mago\AvailableSince(80200)]
     function dom_import_simplexml(object $node): DOMElement|DOMAttr {}
 }
 
@@ -1295,8 +1568,9 @@ namespace Dom {
     /**
      * @strict-properties
      */
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80400)]
-    class Implementation
+class Implementation
     {
         public function createDocumentType(string $qualifiedName, string $publicId, string $systemId): DocumentType {}
 
@@ -1446,6 +1720,34 @@ namespace Dom {
      * @template-implements IteratorAggregate<int, TNode>
      */
     #[Mago\AvailableSince(80400)]
+    #[\Mago\AvailableUntil(80499)]
+    class NodeList implements IteratorAggregate, Countable
+    {
+        /**
+         * @readonly
+         */
+        public int $length;
+
+        public function count(): int {}
+
+        /**
+         * @return iterable<int, TNode>
+         */
+        public function getIterator(): Iterator {}
+
+        /**
+         * @return TNode
+         */
+        public function item(int $index): ?Node {}
+    }
+
+    /**
+     * @template-covariant TNode as Node
+     *
+     * @template-implements IteratorAggregate<int, TNode>
+     */
+    #[\Mago\NotCloneable]
+    #[Mago\AvailableSince(80500)]
     class NodeList implements IteratorAggregate, Countable
     {
         /**
@@ -1470,6 +1772,33 @@ namespace Dom {
      * @implements IteratorAggregate<array-key, Attr>
      */
     #[Mago\AvailableSince(80400)]
+    #[\Mago\AvailableUntil(80499)]
+    class NamedNodeMap implements IteratorAggregate, Countable
+    {
+        /**
+         * @readonly
+         */
+        public int $length;
+
+        public function item(int $index): ?Attr {}
+
+        public function getNamedItem(string $qualifiedName): ?Attr {}
+
+        public function getNamedItemNS(?string $namespace, string $localName): ?Attr {}
+
+        public function count(): int {}
+
+        /**
+         * @return Iterator<array-key, Attr>
+         */
+        public function getIterator(): Iterator {}
+    }
+
+    /**
+     * @implements IteratorAggregate<array-key, Attr>
+     */
+    #[\Mago\NotCloneable]
+    #[Mago\AvailableSince(80500)]
     class NamedNodeMap implements IteratorAggregate, Countable
     {
         /**
@@ -1495,6 +1824,33 @@ namespace Dom {
      * @implements IteratorAggregate<string, Entity|Notation>
      */
     #[Mago\AvailableSince(80400)]
+    #[\Mago\AvailableUntil(80499)]
+    class DtdNamedNodeMap implements IteratorAggregate, Countable
+    {
+        /**
+         * @readonly
+         */
+        public int $length;
+
+        public function item(int $index): Entity|Notation|null {}
+
+        public function getNamedItem(string $qualifiedName): Entity|Notation|null {}
+
+        public function getNamedItemNS(?string $namespace, string $localName): Entity|Notation|null {}
+
+        public function count(): int {}
+
+        /**
+         * @return Iterator<string, Entity|Notation>
+         */
+        public function getIterator(): Iterator {}
+    }
+
+    /**
+     * @implements IteratorAggregate<string, Entity|Notation>
+     */
+    #[\Mago\NotCloneable]
+    #[Mago\AvailableSince(80500)]
     class DtdNamedNodeMap implements IteratorAggregate, Countable
     {
         /**
@@ -1520,6 +1876,31 @@ namespace Dom {
      * @implements IteratorAggregate<array-key, Element>
      */
     #[Mago\AvailableSince(80400)]
+    #[\Mago\AvailableUntil(80499)]
+    class HTMLCollection implements IteratorAggregate, Countable
+    {
+        /**
+         * @readonly
+         */
+        public int $length;
+
+        public function item(int $index): ?Element {}
+
+        public function namedItem(string $key): ?Element {}
+
+        public function count(): int {}
+
+        /**
+         * @return Iterator<array-key, Element>
+         */
+        public function getIterator(): Iterator {}
+    }
+
+    /**
+     * @implements IteratorAggregate<array-key, Element>
+     */
+    #[\Mago\NotCloneable]
+    #[Mago\AvailableSince(80500)]
     class HTMLCollection implements IteratorAggregate, Countable
     {
         /**
@@ -1706,7 +2087,8 @@ namespace Dom {
     }
 
     #[Mago\AvailableSince(80400)]
-    class HTMLElement extends Element {}
+    class HTMLElement extends Element {
+    }
 
     #[Mago\AvailableSince(80400)]
     class Attr extends Node
@@ -1799,7 +2181,8 @@ namespace Dom {
     }
 
     #[Mago\AvailableSince(80400)]
-    class CDATASection extends Text {}
+    class CDATASection extends Text {
+    }
 
     #[Mago\AvailableSince(80400)]
     class ProcessingInstruction extends CharacterData
@@ -1811,7 +2194,8 @@ namespace Dom {
     }
 
     #[Mago\AvailableSince(80400)]
-    class Comment extends CharacterData {}
+    class Comment extends CharacterData {
+    }
 
     #[Mago\AvailableSince(80400)]
     class DocumentType extends Node implements ChildNode
@@ -1912,7 +2296,8 @@ namespace Dom {
     }
 
     #[Mago\AvailableSince(80400)]
-    class EntityReference extends Node {}
+    class EntityReference extends Node {
+    }
 
     #[Mago\AvailableSince(80400)]
     class Notation extends Node
@@ -2106,8 +2491,9 @@ namespace Dom {
         public function saveXmlFile(string $filename, int $options = 0): int|false {}
     }
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80400)]
-    final class TokenList implements IteratorAggregate, Countable
+final class TokenList implements IteratorAggregate, Countable
     {
         private function __construct() {}
 
@@ -2147,8 +2533,9 @@ namespace Dom {
         private function __construct() {}
     }
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80400)]
-    final class XPath
+final class XPath
     {
         /**
          * @readonly
@@ -2178,5 +2565,5 @@ namespace Dom {
     }
 
     #[Mago\AvailableSince(80400)]
-    function import_simplexml(object $node): Element {}
+    function import_simplexml(object $node): Attr|Element {}
 }
