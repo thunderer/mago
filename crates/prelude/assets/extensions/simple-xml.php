@@ -22,44 +22,69 @@ class SimpleXMLElement implements Traversable, ArrayAccess, Countable, Iterator,
 
     public function __unset(string $name): void {}
 
+    /** @tentative-return-type */
     public function asXML(?string $filename = null): string|bool {}
 
+    /** @tentative-return-type */
     public function saveXML(?string $filename = null): string|bool {}
 
     /**
      * @return list<SimpleXMLElement>|false|null
+     * @tentative-return-type
      */
     public function xpath(string $expression): array|false|null {}
 
+    /** @tentative-return-type */
     public function registerXPathNamespace(string $prefix, string $namespace): bool {}
 
-    public function attributes(?string $namespaceOrPrefix = null, bool $isPrefix = false): ?static {}
+    /**
+     * @return static|null
+     * @tentative-return-type
+     */
+    public function attributes(?string $namespaceOrPrefix = null, bool $isPrefix = false): ?SimpleXMLElement {}
 
-    public function children(?string $namespaceOrPrefix = null, bool $isPrefix = false): ?static {}
+    /**
+     * @return static|null
+     * @tentative-return-type
+     */
+    public function children(?string $namespaceOrPrefix = null, bool $isPrefix = false): ?SimpleXMLElement {}
 
     /**
      * @return array<string, string>
+     * @tentative-return-type
      */
     public function getNamespaces(bool $recursive = false): array {}
 
     /**
      * @return array<string, string>|false
+     * @tentative-return-type
      */
     public function getDocNamespaces(bool $recursive = false, bool $fromRoot = true): array|false {}
 
+    /** @tentative-return-type */
     public function getName(): string {}
 
-    public function addChild(string $qualifiedName, ?string $value = null, ?string $namespace = null): ?static {}
+    /**
+     * @return static|null
+     * @tentative-return-type
+     */
+    public function addChild(string $qualifiedName, ?string $value = null, ?string $namespace = null): ?SimpleXMLElement {}
 
+    /** @tentative-return-type */
     public function addAttribute(string $qualifiedName, string $value, ?string $namespace = null): void {}
 
     public function __toString(): string {}
 
     #[Mago\AvailableSince(80300)]
+    #[Mago\AvailableUntil(80599)]
     public function __debugInfo(): ?array {}
+
+    #[Mago\AvailableSince(80600)]
+    public function __debugInfo(): array {}
 
     /**
      * @return int<0, max>
+     * @tentative-return-type
      */
     public function count(): int {}
 
@@ -91,18 +116,28 @@ class SimpleXMLElement implements Traversable, ArrayAccess, Countable, Iterator,
      */
     public function offsetUnset($offset) {}
 
+    /** @tentative-return-type */
     public function rewind(): void {}
 
+    /** @tentative-return-type */
     public function valid(): bool {}
 
-    public function current(): static {}
+    /**
+     * @return static
+     * @tentative-return-type
+     */
+    public function current(): SimpleXMLElement {}
 
+    /** @tentative-return-type */
     public function key(): string {}
 
+    /** @tentative-return-type */
     public function next(): void {}
 
+    /** @tentative-return-type */
     public function hasChildren(): bool {}
 
+    /** @tentative-return-type */
     public function getChildren(): ?SimpleXMLElement {}
 }
 
@@ -110,45 +145,53 @@ class SimpleXMLIterator extends SimpleXMLElement implements RecursiveIterator, C
 {
     /**
      * @return void
+     * @tentative-return-type
      */
-    public function rewind() {}
+    public function rewind(): void {}
 
     /**
      * @return bool
+     * @tentative-return-type
      */
-    public function valid() {}
+    public function valid(): bool {}
 
     /**
      * @return static|null
+     * @tentative-return-type
      */
-    public function current() {}
+    public function current(): SimpleXMLElement {}
 
     /**
      * @return string|false
+     * @tentative-return-type
      */
-    public function key() {}
+    public function key(): string {}
 
     /**
      * @return void
+     * @tentative-return-type
      */
-    public function next() {}
+    public function next(): void {}
 
     /**
      * @return bool
+     * @tentative-return-type
      */
-    public function hasChildren() {}
+    public function hasChildren(): bool {}
 
     /**
      * @return SimpleXMLIterator
+     * @tentative-return-type
      */
-    public function getChildren() {}
+    public function getChildren(): null|SimpleXMLElement {}
 
     /**
      * @return string
      */
     public function __toString() {}
 
-    public function count() {}
+    /** @tentative-return-type */
+    public function count(): int {}
 }
 
 /**
@@ -188,4 +231,15 @@ function simplexml_load_string(
  *
  * @return T|null
  */
+#[Mago\AvailableUntil(80399)]
+function simplexml_import_dom(DOMNode|SimpleXMLElement $node, ?string $class_name = SimpleXMLElement::class): ?SimpleXMLElement {}
+
+/**
+ * @template T of SimpleXMLElement
+ *
+ * @param class-string<T>|null $class_name
+ *
+ * @return T|null
+ */
+#[Mago\AvailableSince(80400)]
 function simplexml_import_dom(object $node, ?string $class_name = SimpleXMLElement::class): ?SimpleXMLElement {}
