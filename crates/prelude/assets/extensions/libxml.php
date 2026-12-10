@@ -31,7 +31,11 @@ function libxml_get_errors(): array {}
  */
 function libxml_disable_entity_loader(bool $disable = true): bool {}
 
+#[Mago\AvailableUntil(80499)]
 function libxml_set_external_entity_loader(?callable $resolver_function): bool {}
+
+#[Mago\AvailableSince(80500)]
+function libxml_set_external_entity_loader(?callable $resolver_function): true {}
 
 #[Mago\AvailableSince(80200)]
 function libxml_get_external_entity_loader(): ?callable {}
@@ -40,7 +44,7 @@ const LIBXML_VERSION = 20901;
 
 const LIBXML_DOTTED_VERSION = '2.9.1';
 
-const LIBXML_LOADED_VERSION = 20901;
+const LIBXML_LOADED_VERSION = '20901';
 
 const LIBXML_NOENT = 2;
 
@@ -93,4 +97,5 @@ const LIBXML_ERR_FATAL = 3;
 #[Mago\AvailableSince(80400)]
 const LIBXML_RECOVER = 1;
 
+#[Mago\AvailableSince(80400)]
 const LIBXML_NO_XXE = 8388608;
