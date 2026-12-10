@@ -120,13 +120,16 @@ function xmlwriter_output_memory(XMLWriter $writer, bool $flush = true): string 
 
 function xmlwriter_flush(XMLWriter $writer, bool $empty = true): string|int {}
 
+#[Mago\NotCloneable]
 class XMLWriter
 {
+    /** @tentative-return-type */
     public function openUri(string $uri): bool {}
 
     #[Mago\AvailableSince(80400)]
     public static function toUri(string $uri): static {}
 
+    /** @tentative-return-type */
     public function openMemory(): bool {}
 
     #[Mago\AvailableSince(80400)]
@@ -136,66 +139,95 @@ class XMLWriter
     #[Mago\AvailableSince(80400)]
     public static function toStream($stream): static {}
 
+    /** @tentative-return-type */
     public function setIndent(bool $enable): bool {}
 
+    /** @tentative-return-type */
     public function setIndentString(string $indentation): bool {}
 
+    /** @tentative-return-type */
     public function startComment(): bool {}
 
+    /** @tentative-return-type */
     public function endComment(): bool {}
 
+    /** @tentative-return-type */
     public function startAttribute(string $name): bool {}
 
+    /** @tentative-return-type */
     public function endAttribute(): bool {}
 
+    /** @tentative-return-type */
     public function writeAttribute(string $name, string $value): bool {}
 
+    /** @tentative-return-type */
     public function startAttributeNs(?string $prefix, string $name, ?string $namespace): bool {}
 
+    /** @tentative-return-type */
     public function writeAttributeNs(?string $prefix, string $name, ?string $namespace, string $value): bool {}
 
+    /** @tentative-return-type */
     public function startElement(string $name): bool {}
 
+    /** @tentative-return-type */
     public function endElement(): bool {}
 
+    /** @tentative-return-type */
     public function fullEndElement(): bool {}
 
+    /** @tentative-return-type */
     public function startElementNs(?string $prefix, string $name, ?string $namespace): bool {}
 
+    /** @tentative-return-type */
     public function writeElement(string $name, ?string $content = null): bool {}
 
+    /** @tentative-return-type */
     public function writeElementNs(?string $prefix, string $name, ?string $namespace, ?string $content = null): bool {}
 
+    /** @tentative-return-type */
     public function startPi(string $target): bool {}
 
+    /** @tentative-return-type */
     public function endPi(): bool {}
 
+    /** @tentative-return-type */
     public function writePi(string $target, string $content): bool {}
 
+    /** @tentative-return-type */
     public function startCdata(): bool {}
 
+    /** @tentative-return-type */
     public function endCdata(): bool {}
 
+    /** @tentative-return-type */
     public function writeCdata(string $content): bool {}
 
+    /** @tentative-return-type */
     public function text(string $content): bool {}
 
+    /** @tentative-return-type */
     public function writeRaw(string $content): bool {}
 
+    /** @tentative-return-type */
     public function startDocument(
         ?string $version = '1.0',
         ?string $encoding = null,
         ?string $standalone = null,
     ): bool {}
 
+    /** @tentative-return-type */
     public function endDocument(): bool {}
 
+    /** @tentative-return-type */
     public function writeComment(string $content): bool {}
 
+    /** @tentative-return-type */
     public function startDtd(string $qualifiedName, ?string $publicId = null, ?string $systemId = null): bool {}
 
+    /** @tentative-return-type */
     public function endDtd(): bool {}
 
+    /** @tentative-return-type */
     public function writeDtd(
         string $name,
         ?string $publicId = null,
@@ -203,22 +235,31 @@ class XMLWriter
         ?string $content = null,
     ): bool {}
 
+    /** @tentative-return-type */
     public function startDtdElement(string $qualifiedName): bool {}
 
+    /** @tentative-return-type */
     public function endDtdElement(): bool {}
 
+    /** @tentative-return-type */
     public function writeDtdElement(string $name, string $content): bool {}
 
+    /** @tentative-return-type */
     public function startDtdAttlist(string $name): bool {}
 
+    /** @tentative-return-type */
     public function endDtdAttlist(): bool {}
 
+    /** @tentative-return-type */
     public function writeDtdAttlist(string $name, string $content): bool {}
 
+    /** @tentative-return-type */
     public function startDtdEntity(string $name, bool $isParam): bool {}
 
+    /** @tentative-return-type */
     public function endDtdEntity(): bool {}
 
+    /** @tentative-return-type */
     public function writeDtdEntity(
         string $name,
         string $content,
@@ -228,7 +269,9 @@ class XMLWriter
         ?string $notationData = null,
     ): bool {}
 
+    /** @tentative-return-type */
     public function outputMemory(bool $flush = true): string {}
 
+    /** @tentative-return-type */
     public function flush(bool $empty = true): string|int {}
 }
