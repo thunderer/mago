@@ -252,13 +252,20 @@ function mb_encode_mimeheader(
 function mb_decode_mimeheader(string $string): string {}
 
 /**
+ * @template TVar
+ * @template TVars
+ *
  * @param string|string[] $from_encoding
+ * @param TVar $var
+ * @param-out (TVar is string ? string : (TVar is array ? array : TVar)) $var
+ * @param TVars ...$vars
+ * @param-out (TVars is string ? string : (TVars is array ? array : TVars)) $vars
  */
 function mb_convert_variables(
     string $to_encoding,
     array|string $from_encoding,
-    string|array|object &$var,
-    string|array|object &...$vars,
+    mixed &$var,
+    mixed &...$vars,
 ): string|false {}
 
 /**
@@ -284,6 +291,27 @@ function mb_send_mail(
 ): bool {}
 
 /**
+ *     internal_encoding: string,
+ *     http_input: string,
+ *     http_output: string,
+ *     http_output_conv_mimetypes: string,
+ *     mail_charset: string,
+ *     mail_header_encoding: string,
+ *     mail_body_encoding: string,
+ *     illegal_chars: string,
+ *     encoding_translation: string,
+ *     language: string,
+ *     detect_order: string,
+ *     substitute_character: string,
+ *     strict_detection: string
+ * }
+ *
+ * @pure
+ */
+#[Mago\AvailableUntil(80199)]
+function mb_get_info(string $type = 'all'): array|int|string|false {}
+
+/**
  * @return string|int|false|null|array{
  *     internal_encoding: string,
  *     http_input: string,
@@ -302,6 +330,7 @@ function mb_send_mail(
  *
  * @pure
  */
+#[Mago\AvailableSince(80200)]
 function mb_get_info(string $type = 'all'): array|string|int|false|null {}
 
 /**
