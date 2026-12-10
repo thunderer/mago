@@ -1,13 +1,19 @@
 <?php
 
 namespace {
-    /**
-     * @deprecated
-     */
+    #[Deprecated(since: '8.4')]
     function lcg_value(): float {}
 
+    #[Mago\AvailableUntil(80299)]
+    function mt_srand(int $seed = UNKNOWN, int $mode = MT_RAND_MT19937): void {}
+
+    #[Mago\AvailableSince(80300)]
     function mt_srand(?int $seed = null, int $mode = MT_RAND_MT19937): void {}
 
+    #[Mago\AvailableUntil(80299)]
+    function srand(int $seed = UNKNOWN, int $mode = MT_RAND_MT19937): void {}
+
+    #[Mago\AvailableSince(80300)]
     function srand(?int $seed = null, int $mode = MT_RAND_MT19937): void {}
 
     function rand(int $min = 0, int $max = 1): int {}
@@ -92,8 +98,9 @@ namespace Random\Engine {
         public function __debugInfo(): array {}
     }
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80200)]
-    final class Secure implements \Random\CryptoSafeEngine
+final class Secure implements \Random\CryptoSafeEngine
     {
         public function generate(): string {}
     }
@@ -113,8 +120,9 @@ namespace Random {
     #[Mago\AvailableSince(80200)]
     interface CryptoSafeEngine extends Engine {}
 
+    #[\Mago\NotCloneable]
     #[Mago\AvailableSince(80200)]
-    final class Randomizer
+final class Randomizer
     {
         public readonly Engine $engine;
 
@@ -162,8 +170,6 @@ namespace Random {
     #[Mago\AvailableSince(80300)]
     enum IntervalBoundary implements \UnitEnum
     {
-        public string $name;
-
         case ClosedOpen;
         case ClosedClosed;
         case OpenClosed;
