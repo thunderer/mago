@@ -68,7 +68,7 @@ function iconv_mime_decode_headers(string $headers, int $mode = 0, ?string $enco
 
 const ICONV_IMPL = 'libiconv';
 
-const ICONV_VERSION = 2.17;
+const ICONV_VERSION = '2.17';
 
 const ICONV_MIME_DECODE_STRICT = 1;
 
