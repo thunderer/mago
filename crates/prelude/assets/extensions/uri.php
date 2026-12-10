@@ -44,6 +44,14 @@ namespace Uri\Rfc3986 {
     #[Mago\AvailableSince(80600)]
     final class UriBuilder
     {
+        private ?string $scheme = null;
+        private ?string $userinfo = null;
+        private ?string $host = null;
+        private ?int $port = null;
+        private string $path = "";
+        private ?string $query = null;
+        private ?string $fragment = null;
+
         public function reset(): static {}
 
         public function setScheme(?string $scheme): static {}
@@ -216,6 +224,15 @@ namespace Uri\WhatWg {
     #[Mago\AvailableSince(80600)]
     final class UrlBuilder
     {
+        private string $scheme = "";
+        private ?string $username = null;
+        private ?string $password = null;
+        private ?string $host = null;
+        private ?int $port = null;
+        private string $path = "";
+        private ?string $query = null;
+        private ?string $fragment = null;
+
         public function reset(): static {}
 
         public function setScheme(string $scheme): static {}
