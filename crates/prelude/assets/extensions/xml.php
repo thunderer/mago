@@ -1,5 +1,6 @@
 <?php
 
+#[Mago\NotCloneable]
 final class XMLParser
 {
     private function __construct() {}
@@ -15,32 +16,114 @@ function xml_parser_create(?string $encoding = null): XMLParser {}
  */
 function xml_parser_create_ns(?string $encoding = null, string $separator = ':'): XMLParser {}
 
-/**
- * @deprecated
- */
+#[Mago\AvailableUntil(80199)]
 function xml_set_object(XMLParser $parser, object $object): bool {}
 
+#[Deprecated(since: '8.4')]
+#[Mago\AvailableSince(80200)]
+function xml_set_object(XMLParser $parser, object $object): true {}
+
+#[Mago\AvailableUntil(80199)]
+function xml_set_element_handler(
+    XMLParser $parser,
+    $start_handler,
+    $end_handler,
+): bool {}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_element_handler(
+    XMLParser $parser,
+    $start_handler,
+    $end_handler,
+): true {}
+
+#[Mago\AvailableSince(80400)]
 function xml_set_element_handler(
     XMLParser $parser,
     callable|string|null $start_handler,
     callable|string|null $end_handler,
-): bool {}
+): true {}
 
-function xml_set_character_data_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableUntil(80199)]
+function xml_set_character_data_handler(XMLParser $parser, $handler): bool {}
 
-function xml_set_processing_instruction_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_character_data_handler(XMLParser $parser, $handler): true {}
 
-function xml_set_default_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableSince(80400)]
+function xml_set_character_data_handler(XMLParser $parser, callable|string|null $handler): true {}
 
-function xml_set_unparsed_entity_decl_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableUntil(80199)]
+function xml_set_processing_instruction_handler(XMLParser $parser, $handler): bool {}
 
-function xml_set_notation_decl_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_processing_instruction_handler(XMLParser $parser, $handler): true {}
 
-function xml_set_external_entity_ref_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableSince(80400)]
+function xml_set_processing_instruction_handler(XMLParser $parser, callable|string|null $handler): true {}
 
-function xml_set_start_namespace_decl_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableUntil(80199)]
+function xml_set_default_handler(XMLParser $parser, $handler): bool {}
 
-function xml_set_end_namespace_decl_handler(XMLParser $parser, callable|string|null $handler): bool {}
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_default_handler(XMLParser $parser, $handler): true {}
+
+#[Mago\AvailableSince(80400)]
+function xml_set_default_handler(XMLParser $parser, callable|string|null $handler): true {}
+
+#[Mago\AvailableUntil(80199)]
+function xml_set_unparsed_entity_decl_handler(XMLParser $parser, $handler): bool {}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_unparsed_entity_decl_handler(XMLParser $parser, $handler): true {}
+
+#[Mago\AvailableSince(80400)]
+function xml_set_unparsed_entity_decl_handler(XMLParser $parser, callable|string|null $handler): true {}
+
+#[Mago\AvailableUntil(80199)]
+function xml_set_notation_decl_handler(XMLParser $parser, $handler): bool {}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_notation_decl_handler(XMLParser $parser, $handler): true {}
+
+#[Mago\AvailableSince(80400)]
+function xml_set_notation_decl_handler(XMLParser $parser, callable|string|null $handler): true {}
+
+#[Mago\AvailableUntil(80199)]
+function xml_set_external_entity_ref_handler(XMLParser $parser, $handler): bool {}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_external_entity_ref_handler(XMLParser $parser, $handler): true {}
+
+#[Mago\AvailableSince(80400)]
+function xml_set_external_entity_ref_handler(XMLParser $parser, callable|string|null $handler): true {}
+
+#[Mago\AvailableUntil(80199)]
+function xml_set_start_namespace_decl_handler(XMLParser $parser, $handler): bool {}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_start_namespace_decl_handler(XMLParser $parser, $handler): true {}
+
+#[Mago\AvailableSince(80400)]
+function xml_set_start_namespace_decl_handler(XMLParser $parser, callable|string|null $handler): true {}
+
+#[Mago\AvailableUntil(80199)]
+function xml_set_end_namespace_decl_handler(XMLParser $parser, $handler): bool {}
+
+#[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80399)]
+function xml_set_end_namespace_decl_handler(XMLParser $parser, $handler): true {}
+
+#[Mago\AvailableSince(80400)]
+function xml_set_end_namespace_decl_handler(XMLParser $parser, callable|string|null $handler): true {}
 
 function xml_parse(XMLParser $parser, string $data, bool $is_final = false): int {}
 
@@ -48,6 +131,14 @@ function xml_parse(XMLParser $parser, string $data, bool $is_final = false): int
  * @param-out array $values
  * @param-out array $index
  */
+#[Mago\AvailableUntil(80099)]
+function xml_parse_into_struct(XMLParser $parser, string $data, &$values, &$index = null): int {}
+
+/**
+ * @param-out array $values
+ * @param-out array $index
+ */
+#[Mago\AvailableSince(80100)]
 function xml_parse_into_struct(XMLParser $parser, string $data, &$values, &$index = null): int|false {}
 
 /**
@@ -83,6 +174,13 @@ function xml_parser_set_option(XMLParser $parser, int $option, mixed $value): bo
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80299)]
+function xml_parser_get_option(XMLParser $parser, int $option): int|string {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80300)]
 function xml_parser_get_option(XMLParser $parser, int $option): string|int|bool {}
 
 const XML_ERROR_NONE = 0;
