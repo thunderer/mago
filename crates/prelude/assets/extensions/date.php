@@ -70,20 +70,20 @@ const DATE_W3C = DATE_RFC3339;
 
 /**
  * @var int
- * @deprecated
  */
+#[Deprecated(since: '8.4')]
 const SUNFUNCS_RET_TIMESTAMP = 0;
 
 /**
  * @var int
- * @deprecated
  */
+#[Deprecated(since: '8.4')]
 const SUNFUNCS_RET_STRING = 1;
 
 /**
  * @var int
- * @deprecated
  */
+#[Deprecated(since: '8.4')]
 const SUNFUNCS_RET_DOUBLE = 2;
 
 function strtotime(string $datetime, ?int $baseTimestamp = null): int|false {}
@@ -114,14 +114,10 @@ function gmmktime(
 
 function checkdate(int $month, int $day, int $year): bool {}
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 function strftime(string $format, ?int $timestamp = null): string|false {}
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 function gmstrftime(string $format, ?int $timestamp = null): string|false {}
 
 function time(): int {}
@@ -258,9 +254,7 @@ function date_default_timezone_set(string $timezoneId): bool {}
 
 function date_default_timezone_get(): string {}
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 function date_sunrise(
     int $timestamp,
     int $returnFormat = SUNFUNCS_RET_STRING,
@@ -270,9 +264,7 @@ function date_sunrise(
     ?float $utcOffset = null,
 ): string|int|float|false {}
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 function date_sunset(
     int $timestamp,
     int $returnFormat = SUNFUNCS_RET_STRING,
@@ -303,47 +295,118 @@ function date_sun_info(int $timestamp, float $latitude, float $longitude): array
 interface DateTimeInterface
 {
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const ATOM = DATE_ATOM;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string ATOM = DATE_ATOM;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const COOKIE = DATE_COOKIE;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string COOKIE = DATE_COOKIE;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const ISO8601 = DATE_ISO8601;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string ISO8601 = DATE_ISO8601;
 
     /** @var non-empty-string */
     #[Mago\AvailableSince(80200)]
+    #[Mago\AvailableUntil(80399)]
+    public const ISO8601_EXPANDED = DATE_ISO8601_EXPANDED;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string ISO8601_EXPANDED = DATE_ISO8601_EXPANDED;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC822 = DATE_RFC822;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC822 = DATE_RFC822;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC850 = DATE_RFC850;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC850 = DATE_RFC850;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC1036 = DATE_RFC1036;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC1036 = DATE_RFC1036;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC1123 = DATE_RFC1123;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC1123 = DATE_RFC1123;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    #[Deprecated(since: '8.5', message: 'as this format ignores the associated timezone and always uses GMT')]
+    public const RFC7231 = DATE_RFC7231;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     #[Deprecated(since: '8.5', message: 'as this format ignores the associated timezone and always uses GMT')]
     public const string RFC7231 = DATE_RFC7231;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC2822 = DATE_RFC2822;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC2822 = DATE_RFC2822;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC3339 = DATE_RFC3339;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC3339 = DATE_RFC3339;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RFC3339_EXTENDED = DATE_RFC3339_EXTENDED;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RFC3339_EXTENDED = DATE_RFC3339_EXTENDED;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const RSS = DATE_RSS;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string RSS = DATE_RSS;
 
     /** @var non-empty-string */
+    #[Mago\AvailableUntil(80399)]
+    public const W3C = DATE_W3C;
+
+    /** @var non-empty-string */
+    #[Mago\AvailableSince(80400)]
     public const string W3C = DATE_W3C;
 
     /**
@@ -352,23 +415,29 @@ interface DateTimeInterface
      * @param string $format
      *
      * @return ($format is non-empty-string ? non-empty-string : string)
+     * @tentative-return-type
      */
     public function format(string $format): string;
 
     /**
      * @ignore-falsable-return
+     * @tentative-return-type
      */
     public function getTimezone(): DateTimeZone|false;
 
+    /** @tentative-return-type */
     public function getOffset(): int;
 
+    /** @tentative-return-type */
     public function getTimestamp(): int;
 
     #[Mago\AvailableSince(80400)]
     public function getMicrosecond(): int;
 
+    /** @tentative-return-type */
     public function diff(DateTimeInterface $targetObject, bool $absolute = false): DateInterval;
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.5', message: 'this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()')]
     public function __wakeup(): void;
 
@@ -389,19 +458,39 @@ class DateTime implements DateTimeInterface
     #[Mago\AvailableSince(80200)]
     public function __unserialize(array $data): void {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.5', message: 'this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()')]
     public function __wakeup(): void {}
 
+    /** @tentative-return-type */
     public static function __set_state(array $array): DateTime {}
 
+    /**
+     * @tentative-return-type
+     * @return static
+     */
+    #[Mago\AvailableUntil(80199)]
+    public static function createFromImmutable(DateTimeImmutable $object): DateTime {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80200)]
     public static function createFromImmutable(DateTimeImmutable $object): static {}
 
     /** @return static */
     #[Mago\AvailableSince(80000)]
-    public static function createFromInterface(DateTimeInterface $object): DateTime {} // TODO return type should be static
+    #[Mago\AvailableUntil(80599)]
+    public static function createFromInterface(DateTimeInterface $object): DateTime {}
+
+    /**
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableSince(80600)]
+    public static function createFromInterface(DateTimeInterface $object): static {} // TODO return type should be static
 
     /**
      * @return static|false
+     * @tentative-return-type
      */
     public static function createFromFormat(
         string $format,
@@ -409,6 +498,7 @@ class DateTime implements DateTimeInterface
         ?DateTimeZone $timezone = null,
     ): DateTime|false {}
 
+    /** @tentative-return-type */
     #[Mago\AvailableSince(80400)]
     public static function createFromTimestamp(int|float $timestamp): static {}
 
@@ -419,6 +509,7 @@ class DateTime implements DateTimeInterface
      *     error_count: non-negative-int,
      *     errors: array<non-negative-int, non-empty-string>,
      * }|false
+     * @tentative-return-type
      */
     public static function getLastErrors(): array|false {}
 
@@ -428,40 +519,61 @@ class DateTime implements DateTimeInterface
      * @param string $format
      *
      * @return ($format is non-empty-string ? non-empty-string : string)
+     * @tentative-return-type
      */
     public function format(string $format): string {}
 
+    /**
+     * @tentative-return-type
+     * @return DateTime
+     */
+    #[Mago\AvailableUntil(80399)]
+    public function modify(string $modifier): DateTime|false {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80400)]
     public function modify(string $modifier): DateTime {}
 
+    /** @tentative-return-type */
     public function add(DateInterval $interval): DateTime {}
 
+    /** @tentative-return-type */
     public function sub(DateInterval $interval): DateTime {}
 
     /**
      * @ignore-falsable-return
+     * @tentative-return-type
      */
     public function getTimezone(): DateTimeZone|false {}
 
+    /** @tentative-return-type */
     public function setTimezone(DateTimeZone $timezone): DateTime {}
 
+    /** @tentative-return-type */
     public function getOffset(): int {}
 
     #[Mago\AvailableSince(80400)]
     public function getMicrosecond(): int {}
 
+    /** @tentative-return-type */
     public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): DateTime {}
 
+    /** @tentative-return-type */
     public function setDate(int $year, int $month, int $day): DateTime {}
 
+    /** @tentative-return-type */
     public function setISODate(int $year, int $week, int $dayOfWeek = 1): DateTime {}
 
+    /** @tentative-return-type */
     public function setTimestamp(int $timestamp): DateTime {}
 
     #[Mago\AvailableSince(80400)]
     public function setMicrosecond(int $microsecond): static {}
 
+    /** @tentative-return-type */
     public function getTimestamp(): int {}
 
+    /** @tentative-return-type */
     public function diff(DateTimeInterface $targetObject, bool $absolute = false): DateInterval {}
 }
 
@@ -475,15 +587,26 @@ class DateTimeImmutable implements DateTimeInterface
     #[Mago\AvailableSince(80200)]
     public function __unserialize(array $data): void {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.5', message: 'this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()')]
     public function __wakeup(): void {}
 
+    /** @tentative-return-type */
+    #[Mago\AvailableUntil(80599)]
     public static function __set_state(array $array): DateTimeImmutable {}
+
+    /**
+     * @tentative-return-type
+     * @return DateTimeImmutable
+     */
+    #[Mago\AvailableSince(80600)]
+    public static function __set_state(array $array): static {}
 
     /**
      * @psalm-mutation-free
      *
      * @return static|false
+     * @tentative-return-type
      */
     public static function createFromFormat(
         string $format,
@@ -491,6 +614,7 @@ class DateTimeImmutable implements DateTimeInterface
         ?DateTimeZone $timezone = null,
     ): DateTimeImmutable|false {}
 
+    /** @tentative-return-type */
     #[Mago\AvailableSince(80400)]
     public static function createFromTimestamp(int|float $timestamp): static {}
 
@@ -501,6 +625,7 @@ class DateTimeImmutable implements DateTimeInterface
      *     error_count: non-negative-int,
      *     errors: array<non-negative-int, non-empty-string>,
      * }|false
+     * @tentative-return-type
      */
     public static function getLastErrors(): array|false {}
 
@@ -510,6 +635,7 @@ class DateTimeImmutable implements DateTimeInterface
      * @param string $format
      *
      * @return ($format is non-empty-string ? non-empty-string : string)
+     * @tentative-return-type
      */
     public function format(string $format): string {}
 
@@ -517,16 +643,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @ignore-falsable-return
+     * @tentative-return-type
      */
     public function getTimezone(): DateTimeZone|false {}
 
     /**
      * @psalm-mutation-free
+     * @tentative-return-type
      */
     public function getOffset(): int {}
 
     /**
      * @psalm-mutation-free
+     * @tentative-return-type
      */
     public function getTimestamp(): int {}
 
@@ -539,6 +668,7 @@ class DateTimeImmutable implements DateTimeInterface
      * @param bool $absolute
      *
      * @return DateInterval
+     * @tentative-return-type
      */
     public function diff(DateTimeInterface $targetObject, bool $absolute = false): DateInterval {}
 
@@ -546,7 +676,20 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableUntil(80399)]
+    #[NoDiscard(message: 'as DateTimeImmutable::modify() does not modify the object itself')]
+    public function modify(string $modifier): DateTimeImmutable|false {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableSince(80400)]
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::modify() does not modify the object itself')]
     public function modify(string $modifier): DateTimeImmutable {}
 
@@ -554,7 +697,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::modify() does not modify the object itself')]
+    public function modify(string $modifier): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::add() does not modify the object itself')]
     public function add(DateInterval $interval): DateTimeImmutable {}
 
@@ -562,7 +717,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::add() does not modify the object itself')]
+    public function add(DateInterval $interval): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::sub() does not modify the object itself')]
     public function sub(DateInterval $interval): DateTimeImmutable {}
 
@@ -570,7 +737,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::sub() does not modify the object itself')]
+    public function sub(DateInterval $interval): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::setTimezone() does not modify the object itself')]
     public function setTimezone(DateTimeZone $timezone): DateTimeImmutable {}
 
@@ -578,7 +757,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::setTimezone() does not modify the object itself')]
+    public function setTimezone(DateTimeZone $timezone): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::setTime() does not modify the object itself')]
     public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): DateTimeImmutable {}
 
@@ -586,7 +777,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::setTime() does not modify the object itself')]
+    public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::setDate() does not modify the object itself')]
     public function setDate(int $year, int $month, int $day): DateTimeImmutable {}
 
@@ -594,7 +797,19 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::setDate() does not modify the object itself')]
+    public function setDate(int $year, int $month, int $day): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::setISODate() does not modify the object itself')]
     public function setISODate(int $year, int $week, int $dayOfWeek = 1): DateTimeImmutable {}
 
@@ -602,9 +817,31 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::setISODate() does not modify the object itself')]
+    public function setISODate(int $year, int $week, int $dayOfWeek = 1): static {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableUntil(80599)]
     #[NoDiscard(message: 'as DateTimeImmutable::setTimestamp() does not modify the object itself')]
     public function setTimestamp(int $timestamp): DateTimeImmutable {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableSince(80600)]
+    #[NoDiscard(message: 'as DateTimeImmutable::setTimestamp() does not modify the object itself')]
+    public function setTimestamp(int $timestamp): static {}
 
     /**
      * @psalm-mutation-free
@@ -619,7 +856,18 @@ class DateTimeImmutable implements DateTimeInterface
      * @psalm-mutation-free
      *
      * @return static
+     * @tentative-return-type
      */
+    #[Mago\AvailableUntil(80199)]
+    public static function createFromMutable(DateTime $object): DateTimeImmutable {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableSince(80200)]
     public static function createFromMutable(DateTime $object): static {}
 
     /**
@@ -628,24 +876,103 @@ class DateTimeImmutable implements DateTimeInterface
      * @return static
      */
     #[Mago\AvailableSince(80000)]
+    #[Mago\AvailableUntil(80599)]
     public static function createFromInterface(DateTimeInterface $object): DateTimeImmutable {}
+
+    /**
+     * @psalm-mutation-free
+     *
+     * @return static
+     * @tentative-return-type
+     */
+    #[Mago\AvailableSince(80600)]
+    public static function createFromInterface(DateTimeInterface $object): static {}
 }
 
 class DateTimeZone
 {
+    #[Mago\AvailableUntil(80399)]
+    public const AFRICA = 1;
+
+    #[Mago\AvailableSince(80400)]
     public const int AFRICA = 1;
+
+    #[Mago\AvailableUntil(80399)]
+    public const AMERICA = 2;
+
+    #[Mago\AvailableSince(80400)]
     public const int AMERICA = 2;
+
+    #[Mago\AvailableUntil(80399)]
+    public const ANTARCTICA = 4;
+
+    #[Mago\AvailableSince(80400)]
     public const int ANTARCTICA = 4;
+
+    #[Mago\AvailableUntil(80399)]
+    public const ARCTIC = 8;
+
+    #[Mago\AvailableSince(80400)]
     public const int ARCTIC = 8;
+
+    #[Mago\AvailableUntil(80399)]
+    public const ASIA = 16;
+
+    #[Mago\AvailableSince(80400)]
     public const int ASIA = 16;
+
+    #[Mago\AvailableUntil(80399)]
+    public const ATLANTIC = 32;
+
+    #[Mago\AvailableSince(80400)]
     public const int ATLANTIC = 32;
+
+    #[Mago\AvailableUntil(80399)]
+    public const AUSTRALIA = 64;
+
+    #[Mago\AvailableSince(80400)]
     public const int AUSTRALIA = 64;
+
+    #[Mago\AvailableUntil(80399)]
+    public const EUROPE = 128;
+
+    #[Mago\AvailableSince(80400)]
     public const int EUROPE = 128;
+
+    #[Mago\AvailableUntil(80399)]
+    public const INDIAN = 256;
+
+    #[Mago\AvailableSince(80400)]
     public const int INDIAN = 256;
+
+    #[Mago\AvailableUntil(80399)]
+    public const PACIFIC = 512;
+
+    #[Mago\AvailableSince(80400)]
     public const int PACIFIC = 512;
+
+    #[Mago\AvailableUntil(80399)]
+    public const UTC = 1024;
+
+    #[Mago\AvailableSince(80400)]
     public const int UTC = 1024;
+
+    #[Mago\AvailableUntil(80399)]
+    public const ALL = 2047;
+
+    #[Mago\AvailableSince(80400)]
     public const int ALL = 2047;
+
+    #[Mago\AvailableUntil(80399)]
+    public const ALL_WITH_BC = 4095;
+
+    #[Mago\AvailableSince(80400)]
     public const int ALL_WITH_BC = 4095;
+
+    #[Mago\AvailableUntil(80399)]
+    public const PER_COUNTRY = 4096;
+
+    #[Mago\AvailableSince(80400)]
     public const int PER_COUNTRY = 4096;
 
     /**
@@ -655,11 +982,15 @@ class DateTimeZone
      */
     public function __construct(string $timezone) {}
 
-    /** @return non-empty-string */
+    /**
+     * @return non-empty-string
+     * @tentative-return-type
+     */
     public function getName(): string {}
 
     /**
      * @psalm-mutation-free
+     * @tentative-return-type
      */
     public function getOffset(DateTimeInterface $datetime): int {}
 
@@ -671,6 +1002,7 @@ class DateTimeZone
      *     isdst: bool,
      *     abbr: string,
      * }>|false
+     * @tentative-return-type
      */
     public function getTransitions(int $timestampBegin = PHP_INT_MIN, int $timestampEnd = 2147483647): array|false {}
 
@@ -681,6 +1013,7 @@ class DateTimeZone
      *     longitude: float,
      *     comments: string,
      * }|false
+     * @tentative-return-type
      */
     public function getLocation(): array|false {}
 
@@ -690,6 +1023,7 @@ class DateTimeZone
      *     offset: int,
      *     timezone_id: non-empty-string,
      * }>>
+     * @tentative-return-type
      */
     public static function listAbbreviations(): array {}
 
@@ -697,6 +1031,7 @@ class DateTimeZone
      * @param non-empty-string|null $countryCode
      *
      * @return list<non-empty-string>
+     * @tentative-return-type
      */
     public static function listIdentifiers(
         int $timezoneGroup = DateTimeZone::ALL,
@@ -709,10 +1044,20 @@ class DateTimeZone
     #[Mago\AvailableSince(80200)]
     public function __unserialize(array $data): void {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.5', message: 'this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()')]
     public function __wakeup(): void {}
 
+    /** @tentative-return-type */
+    #[Mago\AvailableUntil(80599)]
     public static function __set_state(array $array): DateTimeZone {}
+
+    /**
+     * @tentative-return-type
+     * @return DateTimeZone
+     */
+    #[Mago\AvailableSince(80600)]
+    public static function __set_state(array $array): static {}
 }
 
 class DateInterval
@@ -727,13 +1072,25 @@ class DateInterval
     /** @var int<0, 1> */
     public int $invert;
     public readonly int|false $days;
+    #[Mago\AvailableSince(80200)]
     public readonly bool $from_string;
+    #[Mago\AvailableSince(80200)]
     public readonly string $date_string;
 
     public function __construct(string $duration) {}
 
+    /**
+     * @tentative-return-type
+     * @return DateInterval
+     */
+    #[Mago\AvailableUntil(80399)]
+    public static function createFromDateString(string $datetime): DateInterval|false {}
+
+    /** @tentative-return-type */
+    #[Mago\AvailableSince(80400)]
     public static function createFromDateString(string $datetime): DateInterval {}
 
+    /** @tentative-return-type */
     public function format(string $format): string {}
 
     #[Mago\AvailableSince(80200)]
@@ -742,10 +1099,20 @@ class DateInterval
     #[Mago\AvailableSince(80200)]
     public function __unserialize(array $data): void {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.5', message: 'this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()')]
     public function __wakeup(): void {}
 
+    /** @tentative-return-type */
+    #[Mago\AvailableUntil(80599)]
     public static function __set_state(array $array): DateInterval {}
+
+    /**
+     * @tentative-return-type
+     * @return DateInterval
+     */
+    #[Mago\AvailableSince(80600)]
+    public static function __set_state(array $array): static {}
 }
 
 /**
@@ -753,8 +1120,17 @@ class DateInterval
  */
 class DatePeriod implements IteratorAggregate
 {
+    #[Mago\AvailableUntil(80399)]
+    public const EXCLUDE_START_DATE = 1;
+
+    #[Mago\AvailableSince(80400)]
     public const int EXCLUDE_START_DATE = 1;
+
     #[Mago\AvailableSince(80200)]
+    #[Mago\AvailableUntil(80399)]
+    public const INCLUDE_END_DATE = 2;
+
+    #[Mago\AvailableSince(80400)]
     public const int INCLUDE_END_DATE = 2;
 
     /**
@@ -804,12 +1180,16 @@ class DatePeriod implements IteratorAggregate
      */
     public function __construct($start, $interval = UNKNOWN, $end = UNKNOWN, $options = UNKNOWN) {}
 
+    /** @tentative-return-type */
     public function getStartDate(): DateTimeInterface {}
 
+    /** @tentative-return-type */
     public function getEndDate(): ?DateTimeInterface {}
 
+    /** @tentative-return-type */
     public function getDateInterval(): DateInterval {}
 
+    /** @tentative-return-type */
     public function getRecurrences(): ?int {}
 
     #[Mago\AvailableSince(80200)]
@@ -818,10 +1198,20 @@ class DatePeriod implements IteratorAggregate
     #[Mago\AvailableSince(80200)]
     public function __unserialize(array $data): void {}
 
+    /** @tentative-return-type */
     #[Deprecated(since: '8.5', message: 'this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()')]
     public function __wakeup(): void {}
 
+    /** @tentative-return-type */
+    #[Mago\AvailableUntil(80599)]
     public static function __set_state(array $array): DatePeriod {}
+
+    /**
+     * @tentative-return-type
+     * @return DatePeriod
+     */
+    #[Mago\AvailableSince(80600)]
+    public static function __set_state(array $array): static {}
 
     public function getIterator(): Iterator {}
 }
