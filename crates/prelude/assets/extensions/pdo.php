@@ -9,170 +9,495 @@ namespace {
         protected $code;
     }
 
+    #[Mago\NotCloneable]
     class PDO
     {
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_NULL = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_NULL = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_INT = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_INT = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_STR = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_STR = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_LOB = 3;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_LOB = 3;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_STMT = 4;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_STMT = 4;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_BOOL = 5;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_BOOL = 5;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_STR_NATL = 1073741824;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_STR_NATL = 1073741824;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_STR_CHAR = 536870912;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_STR_CHAR = 536870912;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_DEFAULT_STR_PARAM = 21;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_DEFAULT_STR_PARAM = 21;
+
+        #[Deprecated(since: '8.5')]
         public const SQLITE_DETERMINISTIC = 2048;
 
+        #[Deprecated(since: '8.5')]
         public const SQLITE_OPEN_READONLY = 1;
 
+        #[Deprecated(since: '8.5')]
         public const SQLITE_OPEN_READWRITE = 2;
 
+        #[Deprecated(since: '8.5')]
         public const SQLITE_OPEN_CREATE = 4;
 
+        #[Deprecated(since: '8.5')]
         public const SQLITE_ATTR_OPEN_FLAGS = 1000;
 
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_INPUT_OUTPUT = 2147483648;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_INPUT_OUTPUT = 2147483648;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_ALLOC = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_ALLOC = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_FREE = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_FREE = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_EXEC_PRE = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_EXEC_PRE = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_EXEC_POST = 3;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_EXEC_POST = 3;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_FETCH_PRE = 4;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_FETCH_PRE = 4;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_FETCH_POST = 5;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_FETCH_POST = 5;
+
+        #[Mago\AvailableUntil(80399)]
         public const PARAM_EVT_NORMALIZE = 6;
 
+        #[Mago\AvailableSince(80400)]
+        public const int PARAM_EVT_NORMALIZE = 6;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_LAZY = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_LAZY = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ASSOC = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ASSOC = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_NUM = 3;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_NUM = 3;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_BOTH = 4;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_BOTH = 4;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_OBJ = 5;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_OBJ = 5;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_BOUND = 6;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_BOUND = 6;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_COLUMN = 7;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_COLUMN = 7;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_CLASS = 8;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_CLASS = 8;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_INTO = 9;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_INTO = 9;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_FUNC = 10;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_FUNC = 10;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_GROUP = 65536;
 
+        #[Mago\AvailableSince(80400)]
+        #[Mago\AvailableUntil(80499)]
+        public const int FETCH_GROUP = 65536;
+
+        #[Mago\AvailableSince(80500)]
+        public const int FETCH_GROUP = 32;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_UNIQUE = 196608;
 
+        #[Mago\AvailableSince(80400)]
+        #[Mago\AvailableUntil(80499)]
+        public const int FETCH_UNIQUE = 196608;
+
+        #[Mago\AvailableSince(80500)]
+        public const int FETCH_UNIQUE = 64;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_KEY_PAIR = 12;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_KEY_PAIR = 12;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_CLASSTYPE = 262144;
 
+        #[Mago\AvailableSince(80400)]
+        #[Mago\AvailableUntil(80499)]
+        public const int FETCH_CLASSTYPE = 262144;
+
+        #[Mago\AvailableSince(80500)]
+        public const int FETCH_CLASSTYPE = 128;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_SERIALIZE = 524288;
 
+        #[Mago\AvailableSince(80400)]
+        #[Mago\AvailableUntil(80499)]
+        public const int FETCH_SERIALIZE = 524288;
+
+        #[Mago\AvailableSince(80500)]
+        public const int FETCH_SERIALIZE = 512;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_PROPS_LATE = 1048576;
 
+        #[Mago\AvailableSince(80400)]
+        #[Mago\AvailableUntil(80499)]
+        public const int FETCH_PROPS_LATE = 1048576;
+
+        #[Mago\AvailableSince(80500)]
+        public const int FETCH_PROPS_LATE = 256;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_NAMED = 11;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_NAMED = 11;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_AUTOCOMMIT = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_AUTOCOMMIT = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_PREFETCH = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_PREFETCH = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_TIMEOUT = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_TIMEOUT = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_ERRMODE = 3;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_ERRMODE = 3;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_SERVER_VERSION = 4;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_SERVER_VERSION = 4;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_CLIENT_VERSION = 5;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_CLIENT_VERSION = 5;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_SERVER_INFO = 6;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_SERVER_INFO = 6;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_CONNECTION_STATUS = 7;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_CONNECTION_STATUS = 7;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_CASE = 8;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_CASE = 8;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_CURSOR_NAME = 9;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_CURSOR_NAME = 9;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_CURSOR = 10;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_CURSOR = 10;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_ORACLE_NULLS = 11;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_ORACLE_NULLS = 11;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_PERSISTENT = 12;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_PERSISTENT = 12;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_STATEMENT_CLASS = 13;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_STATEMENT_CLASS = 13;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_FETCH_TABLE_NAMES = 14;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_FETCH_TABLE_NAMES = 14;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_FETCH_CATALOG_NAMES = 15;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_FETCH_CATALOG_NAMES = 15;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_DRIVER_NAME = 16;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_DRIVER_NAME = 16;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_STRINGIFY_FETCHES = 17;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_STRINGIFY_FETCHES = 17;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_MAX_COLUMN_LEN = 18;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_MAX_COLUMN_LEN = 18;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_EMULATE_PREPARES = 20;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_EMULATE_PREPARES = 20;
+
+        #[Mago\AvailableUntil(80399)]
         public const ATTR_DEFAULT_FETCH_MODE = 19;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ATTR_DEFAULT_FETCH_MODE = 19;
+
+        #[Mago\AvailableUntil(80399)]
         public const ERRMODE_SILENT = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ERRMODE_SILENT = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const ERRMODE_WARNING = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ERRMODE_WARNING = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const ERRMODE_EXCEPTION = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int ERRMODE_EXCEPTION = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const CASE_NATURAL = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int CASE_NATURAL = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const CASE_LOWER = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int CASE_LOWER = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const CASE_UPPER = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int CASE_UPPER = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const NULL_NATURAL = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int NULL_NATURAL = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const NULL_EMPTY_STRING = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int NULL_EMPTY_STRING = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const NULL_TO_STRING = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int NULL_TO_STRING = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const ERR_NONE = '00000';
 
+        #[Mago\AvailableSince(80400)]
+        public const string ERR_NONE = '00000';
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ORI_NEXT = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ORI_NEXT = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ORI_PRIOR = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ORI_PRIOR = 1;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ORI_FIRST = 2;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ORI_FIRST = 2;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ORI_LAST = 3;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ORI_LAST = 3;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ORI_ABS = 4;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ORI_ABS = 4;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_ORI_REL = 5;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_ORI_REL = 5;
+
+        #[Mago\AvailableUntil(80399)]
         public const FETCH_DEFAULT = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int FETCH_DEFAULT = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const CURSOR_FWDONLY = 0;
 
+        #[Mago\AvailableSince(80400)]
+        public const int CURSOR_FWDONLY = 0;
+
+        #[Mago\AvailableUntil(80399)]
         public const CURSOR_SCROLL = 1;
 
+        #[Mago\AvailableSince(80400)]
+        public const int CURSOR_SCROLL = 1;
+
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_USE_BUFFERED_QUERY = 1000;
 
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_LOCAL_INFILE = 1001;
 
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_INIT_COMMAND = 1002;
 
         public const MYSQL_ATTR_MAX_BUFFER_SIZE = 1005;
@@ -181,157 +506,123 @@ namespace {
 
         public const MYSQL_ATTR_READ_DEFAULT_GROUP = 1004;
 
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_COMPRESS = 1003;
 
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_DIRECT_QUERY = 1004;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_DIRECT_QUERY = 20;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_FOUND_ROWS = 1005;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_FOUND_ROWS = 1004;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_IGNORE_SPACE = 1006;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_IGNORE_SPACE = 1005;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SERVER_PUBLIC_KEY = 1012;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SERVER_PUBLIC_KEY = 1011;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SSL_KEY = 1007;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SSL_KEY = 1006;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SSL_CERT = 1008;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SSL_CERT = 1007;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SSL_CA = 1009;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SSL_CA = 1008;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SSL_CAPATH = 1010;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SSL_CAPATH = 1009;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SSL_CIPHER = 1011;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SSL_CIPHER = 1010;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_MULTI_STATEMENTS = 1013;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_MULTI_STATEMENTS = 1012;
+
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_SSL_VERIFY_SERVER_CERT = 1014;
 
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_SSL_VERIFY_SERVER_CERT = 1013;
+
+        #[Mago\AvailableSince(80100)]
+        #[Mago\AvailableUntil(80499)]
+        #[Deprecated(since: '8.5')]
         public const MYSQL_ATTR_LOCAL_INFILE_DIRECTORY = 1015;
 
-        public const PGSQL_ASSOC = 1;
+        #[Mago\AvailableSince(80500)]
+        #[Deprecated(since: '8.5')]
+        public const MYSQL_ATTR_LOCAL_INFILE_DIRECTORY = 1014;
 
+        #[Deprecated(since: '8.5')]
         public const PGSQL_ATTR_DISABLE_PREPARES = 1000;
 
-        public const PGSQL_BAD_RESPONSE = 5;
-
-        public const PGSQL_BOTH = 3;
-
+        #[Deprecated(since: '8.5')]
         public const PGSQL_TRANSACTION_IDLE = 0;
 
+        #[Deprecated(since: '8.5')]
         public const PGSQL_TRANSACTION_ACTIVE = 1;
 
+        #[Deprecated(since: '8.5')]
         public const PGSQL_TRANSACTION_INTRANS = 2;
 
+        #[Deprecated(since: '8.5')]
         public const PGSQL_TRANSACTION_INERROR = 3;
 
+        #[Deprecated(since: '8.5')]
         public const PGSQL_TRANSACTION_UNKNOWN = 4;
-
-        public const PGSQL_CONNECT_ASYNC = 4;
-
-        public const PGSQL_CONNECT_FORCE_NEW = 2;
-
-        public const PGSQL_CONNECTION_AUTH_OK = 5;
-
-        public const PGSQL_CONNECTION_AWAITING_RESPONSE = 4;
-
-        public const PGSQL_CONNECTION_BAD = 1;
-
-        public const PGSQL_CONNECTION_OK = 0;
-
-        public const PGSQL_CONNECTION_MADE = 3;
-
-        public const PGSQL_CONNECTION_SETENV = 6;
-
-        public const PGSQL_CONNECTION_SSL_STARTUP = 7;
-
-        public const PGSQL_CONNECTION_STARTED = 2;
-
-        public const PGSQL_COMMAND_OK = 1;
-
-        public const PGSQL_CONV_FORCE_NULL = 4;
-
-        public const PGSQL_CONV_IGNORE_DEFAULT = 2;
-
-        public const PGSQL_CONV_IGNORE_NOT_NULL = 8;
-
-        public const PGSQL_COPY_IN = 4;
-
-        public const PGSQL_COPY_OUT = 3;
-
-        public const PGSQL_DIAG_CONTEXT = 87;
-
-        public const PGSQL_DIAG_INTERNAL_POSITION = 112;
-
-        public const PGSQL_DIAG_INTERNAL_QUERY = 113;
-
-        public const PGSQL_DIAG_MESSAGE_DETAIL = 68;
-
-        public const PGSQL_DIAG_MESSAGE_HINT = 72;
-
-        public const PGSQL_DIAG_MESSAGE_PRIMARY = 77;
-
-        public const PGSQL_DIAG_SEVERITY = 83;
-
-        public const PGSQL_DIAG_SOURCE_FILE = 70;
-
-        public const PGSQL_DIAG_SOURCE_FUNCTION = 82;
-
-        public const PGSQL_DIAG_SOURCE_LINE = 76;
-
-        public const PGSQL_DIAG_SQLSTATE = 67;
-
-        public const PGSQL_DIAG_STATEMENT_POSITION = 80;
-
-        public const PGSQL_DML_ASYNC = 1024;
-
-        public const PGSQL_DML_EXEC = 512;
-
-        public const PGSQL_DML_NO_CONV = 256;
-
-        public const PGSQL_DML_STRING = 2048;
-
-        public const PGSQL_DML_ESCAPE = 4096;
-
-        public const PGSQL_EMPTY_QUERY = 0;
-
-        public const PGSQL_ERRORS_DEFAULT = 1;
-
-        public const PGSQL_ERRORS_TERSE = 0;
-
-        public const PGSQL_ERRORS_VERBOSE = 2;
-
-        public const PGSQL_FATAL_ERROR = 7;
-
-        public const PGSQL_NONFATAL_ERROR = 6;
-
-        public const PGSQL_NOTICE_ALL = 2;
-
-        public const PGSQL_NOTICE_CLEAR = 3;
-
-        public const PGSQL_NOTICE_LAST = 1;
-
-        public const PGSQL_NUM = 2;
-
-        public const PGSQL_POLLING_ACTIVE = 4;
-
-        public const PGSQL_POLLING_FAILED = 0;
-
-        public const PGSQL_POLLING_OK = 3;
-
-        public const PGSQL_POLLING_READING = 1;
-
-        public const PGSQL_POLLING_WRITING = 2;
-
-        public const PGSQL_SEEK_CUR = 1;
-
-        public const PGSQL_SEEK_END = 2;
-
-        public const PGSQL_SEEK_SET = 0;
-
-        public const PGSQL_STATUS_LONG = 1;
-
-        public const PGSQL_STATUS_STRING = 2;
-
-        public const PGSQL_TUPLES_OK = 2;
 
         public const SQLSRV_TXN_READ_UNCOMMITTED = 'READ_UNCOMMITTED';
 
@@ -381,8 +672,10 @@ namespace {
 
         public const SQLSRV_CURSOR_BUFFERED = 42;
 
+        #[Deprecated(since: '8.5')]
         public const SQLITE_ATTR_READONLY_STATEMENT = 1001;
 
+        #[Deprecated(since: '8.5')]
         public const SQLITE_ATTR_EXTENDED_RESULT_CODES = 1002;
 
         public const OCI_ATTR_ACTION = 1000;
@@ -401,6 +694,42 @@ namespace {
 
         public const FB_ATTR_TIMESTAMP_FORMAT = 1002;
 
+        #[Deprecated(since: '8.5')]
+        public const ODBC_ATTR_USE_CURSOR_LIBRARY = 1000;
+
+        #[Deprecated(since: '8.5')]
+        public const ODBC_ATTR_ASSUME_UTF8 = 1001;
+
+        #[Deprecated(since: '8.5')]
+        public const ODBC_SQL_USE_IF_NEEDED = 0;
+
+        #[Deprecated(since: '8.5')]
+        public const ODBC_SQL_USE_DRIVER = 2;
+
+        #[Deprecated(since: '8.5')]
+        public const ODBC_SQL_USE_ODBC = 1;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_CONNECTION_TIMEOUT = 1000;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_QUERY_TIMEOUT = 1001;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_STRINGIFY_UNIQUEIDENTIFIER = 1002;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_VERSION = 1003;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_TDS_VERSION = 1004;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_SKIP_EMPTY_ROWSETS = 1005;
+
+        #[Deprecated(since: '8.5')]
+        public const DBLIB_ATTR_DATETIME_CONVERT = 1006;
+
         /**
          * @throws PDOException
          */
@@ -415,35 +744,42 @@ namespace {
          * @ignore-falsable-return
          *
          * @throws PDOException
+         * @tentative-return-type
          */
         public function prepare(string $query, array $options = []): PDOStatement|false {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         public function beginTransaction(): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         public function commit(): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         public function rollBack(): bool {}
 
+        /** @tentative-return-type */
         #[TentativeType]
         public function inTransaction(): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function setAttribute(int $attribute, mixed $value): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         public function exec(string $statement): int|false {}
 
@@ -451,33 +787,40 @@ namespace {
          * @return PDOStatement|false
          *
          * @throws PDOException
+         * @tentative-return-type
          */
-        public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs) {}
+        public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): false|PDOStatement {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function lastInsertId(?string $name = null): string|false {}
 
+        /** @tentative-return-type */
         #[TentativeType]
         public function errorCode(): ?string {}
 
         /**
          * @return array{0: string, 1: int|null, 2: string|null}
+         * @tentative-return-type
          */
         #[TentativeType]
         public function errorInfo(): array {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function getAttribute(int $attribute): mixed {}
 
+        /** @tentative-return-type */
         #[TentativeType]
         public function quote(string $string, int $type = PDO::PARAM_STR): string|false {}
 
+        /** @tentative-return-type */
         #[TentativeType]
         public static function getAvailableDrivers(): array {}
 
@@ -609,18 +952,21 @@ namespace {
         ): static {}
     }
 
+    #[Mago\NotCloneable]
     class PDOStatement implements IteratorAggregate
     {
         public string $queryString;
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function execute(?array $params = null): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function fetch(
@@ -631,6 +977,7 @@ namespace {
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function bindParam(
@@ -643,6 +990,7 @@ namespace {
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function bindColumn(
@@ -655,24 +1003,28 @@ namespace {
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function bindValue(int|string $param, mixed $value, int $type = PDO::PARAM_STR): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function rowCount(): int {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function fetchColumn(int $column = 0): mixed {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function fetchAll(int $mode = PDO::FETCH_DEFAULT, mixed ...$args): array {}
@@ -685,30 +1037,36 @@ namespace {
          * @return T|null|false
          *
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function fetchObject(?string $class = 'stdClass', array $constructorArgs = []): object|false {}
 
+        /** @tentative-return-type */
         #[TentativeType]
         public function errorCode(): ?string {}
 
         /**
          * @return array{0: string, 1: int|null, 2: string|null}
+         * @tentative-return-type
          */
         #[TentativeType]
         public function errorInfo(): array {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function setAttribute(int $attribute, mixed $value): bool {}
 
+        /** @tentative-return-type */
         #[TentativeType]
         public function getAttribute(int $name): mixed {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         #[TentativeType]
         public function columnCount(): int {}
@@ -724,6 +1082,7 @@ namespace {
          *   'flags': array,
          *   'pdo_type': int,
          * }|false
+         * @tentative-return-type
          */
         #[TentativeType]
         public function getColumnMeta(int $column): array|false {}
@@ -736,25 +1095,44 @@ namespace {
          *
          * @throws PDOException
          */
-        public function setFetchMode($mode, ...$args) {}
+        #[Mago\AvailableUntil(80399)]
+        public function setFetchMode(int $mode, mixed ...$args) {}
+
+        /**
+         * @param int $mode
+         * @param mixed ...$args
+         *
+         * @return bool
+         *
+         * @throws PDOException
+         * @tentative-return-type
+         */
+        #[Mago\AvailableSince(80400)]
+        public function setFetchMode(int $mode, mixed ...$args): true {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         public function nextRowset(): bool {}
 
         /**
          * @throws PDOException
+         * @tentative-return-type
          */
         public function closeCursor(): bool {}
 
+        /** @tentative-return-type */
         public function debugDumpParams(): ?bool {}
 
         public function getIterator(): Iterator {}
     }
 
+    #[Mago\NotCloneable]
     final class PDORow
     {
+        private function __construct() {}
+
         public string $queryString;
     }
 
@@ -764,6 +1142,12 @@ namespace {
     function pdo_drivers(): array {}
 
     function confirm_pdo_ibm_compiled() {}
+
+    /**
+     * @var string
+     */
+    #[Mago\AvailableSince(80300)]
+    const PDO_ODBC_TYPE = UNKNOWN;
 }
 
 namespace Pdo {
@@ -780,28 +1164,40 @@ namespace Pdo {
         public const int ATTR_OPEN_FLAGS = 1000;
         public const int ATTR_READONLY_STATEMENT = 1001;
         public const int ATTR_EXTENDED_RESULT_CODES = 1002;
+
         #[Mago\AvailableSince(80500)]
         public const int ATTR_BUSY_STATEMENT = 1003;
+
         #[Mago\AvailableSince(80500)]
         public const int ATTR_EXPLAIN_STATEMENT = 1004;
+
         #[Mago\AvailableSince(80500)]
         public const int ATTR_TRANSACTION_MODE = 1005;
+
         #[Mago\AvailableSince(80500)]
         public const int TRANSACTION_MODE_DEFERRED = 0;
+
         #[Mago\AvailableSince(80500)]
         public const int TRANSACTION_MODE_IMMEDIATE = 1;
+
         #[Mago\AvailableSince(80500)]
         public const int TRANSACTION_MODE_EXCLUSIVE = 2;
+
         #[Mago\AvailableSince(80500)]
         public const int EXPLAIN_MODE_PREPARED = 0;
+
         #[Mago\AvailableSince(80500)]
         public const int EXPLAIN_MODE_EXPLAIN = 1;
+
         #[Mago\AvailableSince(80500)]
         public const int EXPLAIN_MODE_EXPLAIN_QUERY_PLAN = 2;
+
         #[Mago\AvailableSince(80500)]
         public const int OK = 0;
+
         #[Mago\AvailableSince(80500)]
         public const int DENY = 1;
+
         #[Mago\AvailableSince(80500)]
         public const int IGNORE = 2;
 
@@ -834,25 +1230,85 @@ namespace Pdo {
     #[Mago\AvailableSince(80400)]
     class Mysql extends PDO
     {
-        public const int ATTR_USE_BUFFERED_QUERY = 0;
-        public const int ATTR_LOCAL_INFILE = 0;
-        public const int ATTR_INIT_COMMAND = 0;
+        public const int ATTR_USE_BUFFERED_QUERY = 1000;
+        public const int ATTR_LOCAL_INFILE = 1001;
+        public const int ATTR_INIT_COMMAND = 1002;
         public const int ATTR_MAX_BUFFER_SIZE = 0;
         public const int ATTR_READ_DEFAULT_FILE = 0;
         public const int ATTR_READ_DEFAULT_GROUP = 0;
-        public const int ATTR_COMPRESS = 0;
-        public const int ATTR_DIRECT_QUERY = 0;
-        public const int ATTR_FOUND_ROWS = 0;
-        public const int ATTR_IGNORE_SPACE = 0;
-        public const int ATTR_SSL_KEY = 0;
-        public const int ATTR_SSL_CERT = 0;
-        public const int ATTR_SSL_CA = 0;
-        public const int ATTR_SSL_CAPATH = 0;
-        public const int ATTR_SSL_CIPHER = 0;
-        public const int ATTR_SERVER_PUBLIC_KEY = 0;
-        public const int ATTR_MULTI_STATEMENTS = 0;
-        public const int ATTR_SSL_VERIFY_SERVER_CERT = 0;
-        public const int ATTR_LOCAL_INFILE_DIRECTORY = 0;
+        public const int ATTR_COMPRESS = 1003;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_DIRECT_QUERY = 1004;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_DIRECT_QUERY = 20;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_FOUND_ROWS = 1005;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_FOUND_ROWS = 1004;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_IGNORE_SPACE = 1006;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_IGNORE_SPACE = 1005;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SSL_KEY = 1007;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SSL_KEY = 1006;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SSL_CERT = 1008;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SSL_CERT = 1007;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SSL_CA = 1009;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SSL_CA = 1008;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SSL_CAPATH = 1010;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SSL_CAPATH = 1009;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SSL_CIPHER = 1011;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SSL_CIPHER = 1010;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SERVER_PUBLIC_KEY = 1012;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SERVER_PUBLIC_KEY = 1011;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_MULTI_STATEMENTS = 1013;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_MULTI_STATEMENTS = 1012;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_SSL_VERIFY_SERVER_CERT = 1014;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_SSL_VERIFY_SERVER_CERT = 1013;
+
+        #[Mago\AvailableUntil(80499)]
+        public const int ATTR_LOCAL_INFILE_DIRECTORY = 1015;
+
+        #[Mago\AvailableSince(80500)]
+        public const int ATTR_LOCAL_INFILE_DIRECTORY = 1014;
 
         public function getWarningCount(): int {}
     }
@@ -862,12 +1318,18 @@ namespace Pdo {
     {
         public const int ATTR_DISABLE_PREPARES = 1000;
         public const int ATTR_RESULT_MEMORY_SIZE = 1001;
+
         #[Mago\AvailableSince(80600)]
         public const int ATTR_CHUNK_SIZE = 1002;
+        #[\Deprecated(since: '8.5')]
         public const int TRANSACTION_IDLE = 0;
+        #[\Deprecated(since: '8.5')]
         public const int TRANSACTION_ACTIVE = 1;
+        #[\Deprecated(since: '8.5')]
         public const int TRANSACTION_INTRANS = 2;
+        #[\Deprecated(since: '8.5')]
         public const int TRANSACTION_INERROR = 3;
+        #[\Deprecated(since: '8.5')]
         public const int TRANSACTION_UNKNOWN = 4;
 
         public function copyFromArray(
@@ -917,5 +1379,27 @@ namespace Pdo {
         public function lobUnlink(string $oid): bool {}
 
         public function setNoticeCallback(?callable $callback): void {}
+    }
+
+    #[Mago\AvailableSince(80400)]
+    class Dblib extends PDO
+    {
+        public const int ATTR_CONNECTION_TIMEOUT = 1000;
+        public const int ATTR_QUERY_TIMEOUT = 1001;
+        public const int ATTR_STRINGIFY_UNIQUEIDENTIFIER = 1002;
+        public const int ATTR_VERSION = 1003;
+        public const int ATTR_TDS_VERSION = 1004;
+        public const int ATTR_SKIP_EMPTY_ROWSETS = 1005;
+        public const int ATTR_DATETIME_CONVERT = 1006;
+    }
+
+    #[Mago\AvailableSince(80400)]
+    class Odbc extends PDO
+    {
+        public const int ATTR_USE_CURSOR_LIBRARY = 1000;
+        public const int ATTR_ASSUME_UTF8 = 1001;
+        public const int SQL_USE_IF_NEEDED = 0;
+        public const int SQL_USE_DRIVER = 2;
+        public const int SQL_USE_ODBC = 1;
     }
 }
