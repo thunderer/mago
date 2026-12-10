@@ -3702,7 +3702,7 @@ test_case!(simple_xml_element_child_properties);
 test_case!(explode_negative_limit_may_be_empty);
 test_case!(spl_array_sort_methods_return_true);
 test_case!(curl_share_init_persistent_signature);
-test_case!(native_return_type_disjoint_from_parent_docblock);
+test_case!(native_return_type_disjoint_from_parent_docblock, expected_issue_counts = [("deprecated-feature", 1)]);
 test_case!(property_hook_bodies_are_checked);
 test_case!(parent_property_hook_call);
 test_case!(int_cast_keeps_int_range);
@@ -4344,6 +4344,7 @@ test_case!(closure_in_argument_branch_gets_parameter_types);
 test_case!(closure_in_array_argument_gets_element_signature);
 test_case!(issue_3084);
 
+test_case!(builtin_parameter_type_narrowed_by_override, expected_issue_counts = [("incompatible-parameter-type", 1)]);
 test_case!(builtin_constant_type_override_php82, {
     let mut settings = default_test_settings();
     settings.version = mago_php_version::PHPVersion::PHP82;
@@ -4359,6 +4360,15 @@ test_case!(
     expected_issue_counts = [("incompatible-constant-type", 1)]
 );
 test_case!(clone_not_cloneable_attribute, expected_issue_counts = [("invalid-clone", 2)]);
+test_case!(
+    clone_not_cloneable_builtin,
+    {
+        let mut settings = default_test_settings();
+        settings.version = mago_php_version::PHPVersion::PHP84;
+        settings
+    },
+    expected_issue_counts = [("invalid-clone", 3)]
+);
 test_case!(
     tentative_return_type_override,
     {
