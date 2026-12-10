@@ -18,11 +18,22 @@ function filter_input_array(int $type, array|int $options = FILTER_DEFAULT, bool
 /**
  * @pure
  */
+#[Mago\AvailableUntil(80599)]
 function filter_var_array(
     array $array,
     array|int $options = FILTER_DEFAULT,
     bool $add_empty = true,
 ): array|false|null {}
+
+/**
+ * @pure
+ */
+#[Mago\AvailableSince(80600)]
+function filter_var_array(
+    array $array,
+    array|int $options = FILTER_DEFAULT,
+    bool $add_empty = true,
+): array|false {}
 
 /**
  * @return array<array-key, string>
@@ -92,14 +103,10 @@ const FILTER_SANITIZE_ADD_SLASHES = 523;
 
 const FILTER_UNSAFE_RAW = 516;
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 const FILTER_SANITIZE_STRING = 513;
 
-/**
- * @deprecated
- */
+#[Deprecated(since: '8.1')]
 const FILTER_SANITIZE_STRIPPED = 513;
 
 const FILTER_SANITIZE_ENCODED = 514;
@@ -161,4 +168,12 @@ const FILTER_FLAG_HOSTNAME = 1048576;
 const FILTER_FLAG_EMAIL_UNICODE = 1048576;
 
 #[Mago\AvailableSince(80200)]
+#[Mago\AvailableUntil(80499)]
+const FILTER_FLAG_GLOBAL_RANGE = 268435456;
+
+#[Mago\AvailableSince(80500)]
+#[Mago\AvailableUntil(80499)]
+const FILTER_FLAG_GLOBAL_RANGE = 268435456;
+
+#[Mago\AvailableSince(80500)]
 const FILTER_FLAG_GLOBAL_RANGE = 536870912;
