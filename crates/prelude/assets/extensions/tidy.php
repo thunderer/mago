@@ -863,6 +863,7 @@ function tidy_get_head(tidy $tidy): ?tidyNode {}
 
 function tidy_get_body(tidy $tidy): ?tidyNode {}
 
+#[Mago\NotCloneable]
 class tidy
 {
     public ?string $errorBuffer = null;
@@ -875,8 +876,10 @@ class tidy
         bool $useIncludePath = false,
     ) {}
 
+    /** @tentative-return-type */
     public function getOpt(string $option): string|int|bool {}
 
+    /** @tentative-return-type */
     public function cleanRepair(): bool {}
 
     /** @tentative-return-type */
@@ -890,12 +893,14 @@ class tidy
     /** @tentative-return-type */
     public function parseString(string $string, array|string|null $config = null, ?string $encoding = null): bool {}
 
+    /** @tentative-return-type */
     public static function repairString(
         string $string,
         array|string|null $config = null,
         ?string $encoding = null,
     ): string|false {}
 
+    /** @tentative-return-type */
     public static function repairFile(
         string $filename,
         array|string|null $config = null,
@@ -903,31 +908,44 @@ class tidy
         bool $useIncludePath = false,
     ): string|false {}
 
+    /** @tentative-return-type */
     public function diagnose(): bool {}
 
+    /** @tentative-return-type */
     public function getRelease(): string {}
 
+    /** @tentative-return-type */
     public function getConfig(): array {}
 
+    /** @tentative-return-type */
     public function getStatus(): int {}
 
+    /** @tentative-return-type */
     public function getHtmlVer(): int {}
 
+    /** @tentative-return-type */
     public function getOptDoc(string $option): string|false {}
 
+    /** @tentative-return-type */
     public function isXhtml(): bool {}
 
+    /** @tentative-return-type */
     public function isXml(): bool {}
 
+    /** @tentative-return-type */
     public function root(): ?tidyNode {}
 
+    /** @tentative-return-type */
     public function head(): ?tidyNode {}
 
+    /** @tentative-return-type */
     public function html(): ?tidyNode {}
 
+    /** @tentative-return-type */
     public function body(): ?tidyNode {}
 }
 
+#[Mago\NotCloneable]
 final class tidyNode
 {
     public readonly string $value;
@@ -960,7 +978,9 @@ final class tidyNode
 
     public function getParent(): ?tidyNode {}
 
+    #[Mago\AvailableSince(80400)]
     public function getPreviousSibling(): ?tidyNode {}
 
+    #[Mago\AvailableSince(80400)]
     public function getNextSibling(): ?tidyNode {}
 }
