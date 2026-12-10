@@ -54,6 +54,7 @@ const MSG_NOERROR = 2;
 
 const MSG_EXCEPT = 4;
 
+#[Mago\NotCloneable]
 final class SysvMessageQueue
 {
     private function __construct() {}
