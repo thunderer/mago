@@ -52,6 +52,20 @@ const GMP_BIG_ENDIAN = UNKNOWN;
  */
 const GMP_NATIVE_ENDIAN = UNKNOWN;
 
+#[Mago\AvailableUntil(80399)]
+class GMP
+{
+    #[Mago\AvailableSince(80200)]
+    public function __construct(int|string $num = 0, int $base = 0) {}
+
+    #[Mago\AvailableSince(80100)]
+    public function __serialize(): array {}
+
+    #[Mago\AvailableSince(80100)]
+    public function __unserialize(array $data): void {}
+}
+
+#[Mago\AvailableSince(80400)]
 final class GMP
 {
     #[Mago\AvailableSince(80200)]
