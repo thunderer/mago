@@ -266,10 +266,6 @@ class RLexer
 
     public function push(string $regex, int $id): void {}
 
-    public function push(string $state, string $regex, int $id, string $newState): void {}
-
-    public function push(string $state, string $regex, string $newState): void {}
-
     public function pushState(string $state): int {}
 
     public function reset(int $pos): void {}
