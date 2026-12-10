@@ -167,6 +167,10 @@ namespace {
 
     const FPE_FLTOVF = 4;
 
+    #[Mago\AvailableUntil(80199)]
+    const FPE_FLTUND = 7;
+
+    #[Mago\AvailableSince(80200)]
     const FPE_FLTUND = 5;
 
     const FPE_FLTRES = 6;
@@ -245,18 +249,25 @@ namespace {
 
     const CLONE_NEWCGROUP = 33554432;
 
+    #[Mago\AvailableSince(80400)]
     const P_ALL = 0;
 
+    #[Mago\AvailableSince(80400)]
     const WEXITED = 4;
 
+    #[Mago\AvailableSince(80400)]
     const WSTOPPED = 2;
 
+    #[Mago\AvailableSince(80400)]
     const WNOWAIT = 16777216;
 
+    #[Mago\AvailableSince(80400)]
     const P_PID = 1;
 
+    #[Mago\AvailableSince(80400)]
     const P_PGID = 2;
 
+    #[Mago\AvailableSince(80400)]
     const P_PIDFD = 3;
 
     function pcntl_fork(): int {}
@@ -264,7 +275,7 @@ namespace {
     #[Mago\AvailableSince(80100)]
     function pcntl_rfork(int $flags, int $signal = 0): int {}
 
-    #[Mago\AvailableSince(80100)]
+    #[Mago\AvailableSince(80200)]
     function pcntl_forkx(int $flags): int {}
 
     /**
@@ -282,7 +293,14 @@ namespace {
     /**
      * @param callable|int $handler
      */
+    #[Mago\AvailableUntil(80599)]
     function pcntl_signal(int $signal, $handler, bool $restart_syscalls = true): bool {}
+
+    /**
+     * @param callable|int $handler
+     */
+    #[Mago\AvailableSince(80600)]
+    function pcntl_signal(int $signal, $handler, bool|null $restart_syscalls = true): bool {}
 
     function pcntl_signal_dispatch(): bool {}
 
@@ -300,7 +318,11 @@ namespace {
 
     function pcntl_wstopsig(int $status): int|false {}
 
+    #[Mago\AvailableUntil(80499)]
     function pcntl_exec(string $path, array $args = [], array $env_vars = []): bool {}
+
+    #[Mago\AvailableSince(80500)]
+    function pcntl_exec(string $path, array $args = [], array $env_vars = []): false {}
 
     function pcntl_alarm(int $seconds): int {}
 
@@ -338,22 +360,38 @@ namespace {
     /**
      * @param-out array $info
      */
+    #[Mago\AvailableSince(80400)]
+    #[Mago\AvailableUntil(80499)]
     function pcntl_waitid(int $idtype = P_ALL, ?int $id = null, &$info = [], int $flags = WEXITED): bool {}
 
+    /**
+     * @param-out array $info
+     * @param-out array $resource_usage
+     */
+    #[Mago\AvailableSince(80500)]
+    function pcntl_waitid(int $idtype = P_ALL, ?int $id = null, &$info = [], int $flags = WEXITED, &$resource_usage = []): bool {}
+
+    #[Mago\AvailableSince(80400)]
     function pcntl_getcpuaffinity(?int $process_id = null): array|false {}
 
+    #[Mago\AvailableSince(80400)]
     function pcntl_setcpuaffinity(?int $process_id = null, array $cpu_ids = []): bool {}
 
+    #[Mago\AvailableSince(80400)]
+    function pcntl_setns(?int $process_id = null, int $nstype = CLONE_NEWNET): bool {}
+
+    #[Mago\AvailableSince(80400)]
     function pcntl_getcpu(): int {}
 
-    #[Mago\AvailableSince(80500)]
+    #[Mago\AvailableSince(80400)]
     function pcntl_getqos_class(): Pcntl\QosClass {}
 
-    #[Mago\AvailableSince(80500)]
+    #[Mago\AvailableSince(80400)]
     function pcntl_setqos_class(Pcntl\QosClass $qos_class = Pcntl\QosClass::Default): void {}
 }
 
 namespace Pcntl {
+    #[\Mago\AvailableSince(80400)]
     enum QosClass
     {
         case Background;
