@@ -114,6 +114,10 @@ function posix_getpwnam(string $username): array|false {}
  */
 function posix_getpwuid(int $user_id): array|false {}
 
+#[Mago\AvailableUntil(80299)]
+function posix_getrlimit(): array|false {}
+
+#[Mago\AvailableSince(80300)]
 function posix_getrlimit(?int $resource = null): array|false {}
 
 function posix_get_last_error(): int {}
