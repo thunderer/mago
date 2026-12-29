@@ -5,6 +5,7 @@
 #![allow(clippy::pub_use)]
 #![allow(clippy::match_wildcard_for_single_variants)]
 
+use std::cell::RefCell;
 use std::sync::Arc;
 
 use mago_allocator::Arena;
@@ -32,6 +33,9 @@ use crate::external::NodeAnalysisRequirements;
 use crate::plugin::PluginRegistry;
 use crate::plugin::context::HookContext;
 use crate::plugin::hook::HookAction;
+use crate::replay::FunctionAnalyses;
+use crate::replay::FunctionReuse;
+use crate::replay::SourceEdit;
 use crate::settings::Settings;
 use crate::statement::analyze_statements;
 
@@ -41,6 +45,7 @@ pub mod code;
 pub mod error;
 pub mod external;
 pub mod plugin;
+pub mod replay;
 pub mod settings;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod telemetry;
@@ -78,6 +83,7 @@ where
     defer_pragmas: bool,
     editor_artifacts: bool,
     ignore_set: Option<&'ctx CompiledIgnoreSet>,
+    function_reuse: Option<FunctionReuse<'ctx>>,
 }
 
 impl<'ctx, 'ast, 'arena, A> Analyzer<'ctx, 'ast, 'arena, A>
@@ -105,6 +111,7 @@ where
             defer_pragmas: false,
             editor_artifacts: false,
             ignore_set: None,
+            function_reuse: None,
         }
     }
 
@@ -145,6 +152,24 @@ where
     #[must_use]
     pub fn with_editor_artifacts(mut self) -> Self {
         self.editor_artifacts = true;
+        self
+    }
+
+    /// Keeps the analysis of each function in `analyses`, for [`Self::with_function_replay`].
+    #[must_use]
+    pub fn with_function_capture(mut self, analyses: &'ctx RefCell<FunctionAnalyses>) -> Self {
+        self.function_reuse = Some(FunctionReuse::Capture(analyses));
+        self
+    }
+
+    /// Uses the analyses of an original file for the functions that `edit` does not touch in this file.
+    ///
+    /// The result is equal to the one of a full analysis if [`FunctionAnalyses::contain`] is true for the edit, the
+    /// settings and the plugins are the same, and the codebase has the same declarations as the one of the original
+    /// file, apart from their positions. Without these conditions, a function can keep an analysis that is out of date.
+    #[must_use]
+    pub fn with_function_replay(mut self, analyses: &'ctx FunctionAnalyses, edit: SourceEdit) -> Self {
+        self.function_reuse = Some(FunctionReuse::Replay(analyses, edit));
         self
     }
 
@@ -234,6 +259,7 @@ where
             self.external_analysis_session,
             self.additional_symbol_references,
         );
+        context.function_reuse = self.function_reuse;
 
         let mut block_context = BlockContext::new(
             ScopeContext::new(ReferenceOrigin::File(word(context.source_file.name.as_ref()))),

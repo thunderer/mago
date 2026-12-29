@@ -1,0 +1,32 @@
+[package]
+name = "mago-mutator"
+description = "A PHP mutation engine that generates small, valid changes to source code for mutation testing."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mago-allocator = { workspace = true }
+mago-collector = { workspace = true }
+mago-database = { workspace = true }
+mago-names = { workspace = true }
+mago-php-version = { workspace = true }
+mago-reporting = { workspace = true }
+mago-semantics = { workspace = true }
+mago-span = { workspace = true }
+mago-syntax = { workspace = true }
+mago-text-edit = { workspace = true }
+mago-word = { workspace = true }
+indoc = { workspace = true }
+rayon = { workspace = true }
+xxhash-rust = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

@@ -914,3 +914,53 @@ impl OwnedPragma {
         }
     }
 }
+
+/// The part of a pragma that decides which issues it still suppresses, apart from its position.
+#[derive(Debug, Clone, Eq, PartialEq)]
+pub struct PragmaState {
+    matches: u16,
+    expected_matches: u16,
+    own_line: bool,
+    has_scope: bool,
+    shares_line: bool,
+}
+
+impl<A> Collector<'_, '_, A>
+where
+    A: Arena,
+{
+    /// Returns the issues that this collector has so far, without the ones of an active recording.
+    #[must_use]
+    pub fn get_issues(&self) -> &IssueCollection {
+        &self.issues
+    }
+
+    /// Adds an issue that another collector already returned, without a check for suppression pragmas.
+    pub fn restore_issue(&mut self, issue: Issue) {
+        self.issues.push(issue);
+    }
+
+    /// Returns the state of each pragma, in the order of the file.
+    #[must_use]
+    pub fn get_pragma_states(&self) -> std::vec::Vec<PragmaState> {
+        let mut previous_line = None;
+
+        self.pragmas
+            .iter()
+            .map(|pragma| PragmaState {
+                matches: pragma.matches,
+                expected_matches: pragma.expected_matches,
+                own_line: pragma.own_line,
+                has_scope: pragma.scope_span.is_some(),
+                shares_line: previous_line.replace(pragma.start_line) == Some(pragma.start_line),
+            })
+            .collect()
+    }
+
+    /// Sets the number of issues that each pragma suppressed to the one in `states`.
+    pub fn restore_pragma_states(&mut self, states: &[PragmaState]) {
+        for (pragma, state) in self.pragmas.iter_mut().zip(states) {
+            pragma.matches = state.matches;
+        }
+    }
+}

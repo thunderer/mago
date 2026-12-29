@@ -34,6 +34,36 @@ impl ClassLikeMetadata {
         })
     }
 
+    /// Returns the visibility that an adaptation gives to the method `method` of a trait when this class-like gets it as
+    /// `name`, or `Some(None)` if the method keeps its own visibility. `is_trait` checks if a name denotes the trait.
+    ///
+    /// Returns `None` if this class-like does not get the method of the trait as `name`.
+    #[must_use]
+    pub fn get_trait_method_adaptation(
+        &self,
+        method: Word,
+        name: Word,
+        is_trait: impl Fn(Word) -> bool,
+    ) -> Option<Option<Visibility>> {
+        let adaptations = self.trait_method_adaptations.as_ref();
+        let is_method = |id: &MethodIdentifier| id.get_method_name() == method && is_trait(id.get_class_name());
+        let is_included = !adaptations.is_some_and(|adaptations| adaptations.excluded_methods.iter().any(is_method));
+        let is_alias = self.trait_alias_map.get(&name) == Some(&method)
+            && adaptations
+                .and_then(|adaptations| adaptations.alias_sources.get(&name))
+                .map_or(is_included, |source| is_trait(*source));
+        if !is_alias && (name != method || !is_included) {
+            return None;
+        }
+
+        let qualified = adaptations
+            .filter(|_| name == method)
+            .and_then(|adaptations| adaptations.modifiers.iter().find(|(id, _)| is_method(id)))
+            .and_then(|(_, modifiers)| modifiers.visibility);
+
+        Some(qualified.or_else(|| self.trait_visibility_map.get(&name).copied()))
+    }
+
     pub(crate) fn trait_alias_applies(
         &self,
         source: Word,

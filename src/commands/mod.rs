@@ -31,6 +31,7 @@
 //! - **`analyze`** ([`AnalyzeCommand`]): Perform static analysis
 //! - **`format`** ([`FormatCommand`]): Format PHP code
 //! - **`guard`** ([`GuardCommand`]): Enforce architectural rules
+//! - **`mutate`** ([`MutateCommand`]): Run mutation testing
 //! - **`inspect-baseline`** ([`InspectBaselineCommand`]): Visualize a baseline file
 //! - **`cst`** ([`CstCommand`]): Display the concrete syntax tree
 //! - **`self-update`** ([`SelfUpdateCommand`]): Update Mago to the latest version
@@ -70,6 +71,7 @@ use crate::commands::inspect_baseline::InspectBaselineCommand;
 use crate::commands::language_server::LanguageServerCommand;
 use crate::commands::lint::LintCommand;
 use crate::commands::list_files::ListFilesCommand;
+use crate::commands::mutate::MutateCommand;
 use crate::commands::self_update::SelfUpdateCommand;
 use crate::commands::twig_format::TwigFormatCommand;
 use crate::commands::twig_lint::TwigLintCommand;
@@ -91,6 +93,7 @@ pub mod inspect_baseline;
 pub mod language_server;
 pub mod lint;
 pub mod list_files;
+pub mod mutate;
 mod outcome;
 pub mod self_update;
 pub mod stdin_input;
@@ -134,7 +137,7 @@ pub const CLAP_STYLING: Styles = Styles::styled()
 /// the `execute()` method on each command variant. Most commands follow a common pattern:
 ///
 /// 1. Load the database using the orchestrator
-/// 2. Create the appropriate service (lint, analyze, format, guard)
+/// 2. Create the appropriate service (lint, analyze, format, guard, mutate)
 /// 3. Run the service and collect results
 /// 4. Report results using the configured output format
 ///
@@ -232,6 +235,15 @@ pub enum MagoCommand {
     /// **Usage**: `mago guard [OPTIONS]`
     #[command(name = "guard")]
     Guard(GuardCommand),
+
+    /// Run mutation testing on PHP code.
+    ///
+    /// Makes small changes to the code that a good test suite detects, and runs the tests against
+    /// them. A change that no test detects shows code that the tests do not check.
+    ///
+    /// **Usage**: `mago mutate [OPTIONS] [PATH]...`
+    #[command(name = "mutate")]
+    Mutate(MutateCommand),
 
     /// Inspect and visualize a baseline file.
     ///

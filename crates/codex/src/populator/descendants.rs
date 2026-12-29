@@ -68,6 +68,34 @@ pub(super) fn update(codebase: &mut CodebaseMetadata, repopulated: &WordSet) {
     }
 }
 
+/// Adds the given class-likes to the descendants of their ancestors, and sets their own children.
+pub(super) fn link(codebase: &mut CodebaseMetadata, class_likes: &WordSet) {
+    let mut parents_to_refresh = class_likes.clone();
+    for name in class_likes {
+        let Some(metadata) = codebase.class_likes.get(name) else {
+            continue;
+        };
+
+        for parent in metadata.direct_parent_interfaces.iter().copied().chain(metadata.direct_parent_class) {
+            if codebase.direct_classlike_descendants.entry(parent).or_default().insert(*name) {
+                parents_to_refresh.insert(parent);
+            }
+        }
+
+        for parent in
+            metadata.all_parent_interfaces.iter().chain(&metadata.all_parent_classes).chain(&metadata.used_traits)
+        {
+            codebase.all_class_like_descendants.entry(*parent).or_default().insert(*name);
+        }
+    }
+
+    for parent in parents_to_refresh {
+        if let Some(metadata) = codebase.class_likes.get_mut(&parent) {
+            metadata.child_class_likes = codebase.direct_classlike_descendants.get(&parent).cloned();
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::borrow::Cow;
@@ -86,6 +114,7 @@ mod tests {
 
     use crate::metadata::CodebaseMetadata;
     use crate::populator::populate_codebase;
+    use crate::populator::populate_codebase_entries;
     use crate::populator::populate_codebase_targeted;
     use crate::reference::SymbolReferences;
     use crate::scanner::scan_program;
@@ -205,5 +234,51 @@ mod tests {
                 assert_eq!(codebase.class_likes[&word(parent)].child_class_likes.as_ref(), Some(descendants));
             }
         }
+    }
+
+    #[test]
+    fn fresh_entries_populate_like_the_whole_codebase() {
+        let source = "<?php
+/** @template T */
+interface Source { /** @return list<T> */ public function all(): array; }
+/** @implements Source<int> */
+abstract class Base implements Source {
+    public const int A = 1;
+    public ?Base $next = null;
+    public function all(): array { return []; }
+    protected function first(): ?Base { return $this->next; }
+}
+trait Named { public function name(): string { return ''; } }
+class Child extends Base { use Named; public function all(): array { return [1]; } }
+class Other implements Source { public function all(): array { return []; } }
+function create(Base $base): Source { return $base; }
+const LIMIT = 5;
+";
+        let scanned = scan(source);
+        let mut expected = scanned.clone();
+        populate_full(&mut expected);
+
+        let mut codebase = expected.clone();
+        let class_likes: WordSet = [word("base"), word("child")].into_iter().collect();
+        for name in &class_likes {
+            codebase.class_likes.insert(*name, scanned.class_likes[name].clone());
+        }
+
+        let function_likes: Vec<_> = scanned
+            .function_likes
+            .keys()
+            .filter(|(scope, _)| scope.is_empty() || class_likes.contains(scope))
+            .copied()
+            .collect();
+        for key in &function_likes {
+            codebase.function_likes.insert(*key, scanned.function_likes[key].clone());
+        }
+
+        let constants = [word("LIMIT")];
+        codebase.constants.insert(constants[0], scanned.constants[&constants[0]].clone());
+        assert!(codebase != expected, "The entries are fresh.");
+
+        populate_codebase_entries(&mut codebase, &class_likes, &function_likes, &constants);
+        assert!(codebase == expected, "The population is not complete.");
     }
 }

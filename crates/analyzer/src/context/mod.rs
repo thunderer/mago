@@ -33,6 +33,7 @@ use crate::context::assertion::AssertionContext;
 use crate::context::block::BlockContext;
 use crate::external::ExternalAnalysisSession;
 use crate::plugin::PluginRegistry;
+use crate::replay::FunctionReuse;
 use crate::resolver::function::resolve_function_name;
 use crate::settings::Settings;
 
@@ -66,6 +67,7 @@ where
     pub(super) additional_symbol_references: Option<&'ctx SymbolReferences>,
     pub(super) property_types: HashMap<(Word, bool), PropertyTypes>,
     pub(super) reconciling_docblock_type: bool,
+    pub(super) function_reuse: Option<FunctionReuse<'ctx>>,
     class_initializers: WordMap<WordSet>,
 }
 
@@ -102,6 +104,7 @@ where
             additional_symbol_references,
             property_types: HashMap::default(),
             reconciling_docblock_type: false,
+            function_reuse: None,
             class_initializers: WordMap::default(),
         }
     }

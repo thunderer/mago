@@ -2,7 +2,7 @@
   "configuration": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "Configuration",
-    "description": "The main configuration structure for Mago CLI.\n\nAggregates all settings: top-level scalars (`php-version`, `threads`, …) plus\nservice-specific sub-configurations (linter, analyzer, formatter, guard, parser).\n\nLoaded by [`Configuration::load`]; see the [module-level documentation](self) for the\nfull precedence order and `extends` semantics. Strict validation via\n`deny_unknown_fields` catches typos early (note that the `extends` directive itself is\nstripped from each layer before deserialization, so it never trips the strict check).",
+    "description": "The main configuration structure for Mago CLI.\n\nAggregates all settings: top-level scalars (`php-version`, `threads`, …) plus\nservice-specific sub-configurations (linter, analyzer, formatter, guard, mutate, parser).\n\nLoaded by [`Configuration::load`]; see the [module-level documentation](self) for the\nfull precedence order and `extends` semantics. Strict validation via\n`deny_unknown_fields` catches typos early (note that the `extends` directive itself is\nstripped from each layer before deserialization, so it never trips the strict check).",
     "type": "object",
     "properties": {
       "$schema": {
@@ -1111,6 +1111,18 @@
           "structural": {
             "rules": []
           }
+        }
+      },
+      "mutate": {
+        "description": "Mutation testing configuration.\n\nSelects the mutators and the files that `mago mutate` uses. Defaults to an empty\nconfiguration if not specified in the config file.",
+        "$ref": "#/$defs/MutateConfiguration",
+        "default": {
+          "excludes": [],
+          "mutators": {},
+          "analyzer": true,
+          "phpunit": "vendor/bin/phpunit",
+          "phpunit-config": null,
+          "min-mutation-coverage": null
         }
       },
       "editor-url": {
@@ -10856,6 +10868,69 @@
             "description": "`None` indicates the rule requires no constraints.",
             "type": "null"
           }
+        ]
+      },
+      "MutateConfiguration": {
+        "type": "object",
+        "properties": {
+          "excludes": {
+            "description": "A list of patterns to exclude from mutation.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "mutators": {
+            "description": "Settings for single mutators, by the code of the mutator, such as `\"flip-boolean\"`.\n\nThe mutators that are not in this table run.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/MutatorConfiguration"
+            },
+            "default": {}
+          },
+          "analyzer": {
+            "description": "Check each mutant with the analyzer before the tests, with the configuration of the `[analyzer]` section.",
+            "type": "boolean",
+            "default": true
+          },
+          "phpunit": {
+            "description": "The PHPUnit script, absolute or relative to the workspace.",
+            "type": "string",
+            "default": "vendor/bin/phpunit"
+          },
+          "phpunit-config": {
+            "description": "The PHPUnit configuration file or its directory, absolute or relative to the workspace.\n\nDefaults to `phpunit.xml`, `phpunit.dist.xml`, or `phpunit.xml.dist` in the workspace.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "min-mutation-coverage": {
+            "description": "The lowest mutation coverage with which the command succeeds, in percent.\n\nThe mutation coverage is the share of the detected mutants in all mutants.\n\nCan be overridden by the `--min-mutation-coverage` CLI flag.",
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "default": null
+          }
+        },
+        "additionalProperties": false
+      },
+      "MutatorConfiguration": {
+        "description": "The settings of a single mutator.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "Enable or disable the mutator.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "enabled"
         ]
       }
     }
@@ -21125,6 +21200,73 @@
           }
         },
         "additionalProperties": false
+      }
+    }
+  },
+  "mutate": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "MutateConfiguration",
+    "type": "object",
+    "properties": {
+      "excludes": {
+        "description": "A list of patterns to exclude from mutation.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      },
+      "mutators": {
+        "description": "Settings for single mutators, by the code of the mutator, such as `\"flip-boolean\"`.\n\nThe mutators that are not in this table run.",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/$defs/MutatorConfiguration"
+        },
+        "default": {}
+      },
+      "analyzer": {
+        "description": "Check each mutant with the analyzer before the tests, with the configuration of the `[analyzer]` section.",
+        "type": "boolean",
+        "default": true
+      },
+      "phpunit": {
+        "description": "The PHPUnit script, absolute or relative to the workspace.",
+        "type": "string",
+        "default": "vendor/bin/phpunit"
+      },
+      "phpunit-config": {
+        "description": "The PHPUnit configuration file or its directory, absolute or relative to the workspace.\n\nDefaults to `phpunit.xml`, `phpunit.dist.xml`, or `phpunit.xml.dist` in the workspace.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "min-mutation-coverage": {
+        "description": "The lowest mutation coverage with which the command succeeds, in percent.\n\nThe mutation coverage is the share of the detected mutants in all mutants.\n\nCan be overridden by the `--min-mutation-coverage` CLI flag.",
+        "type": [
+          "number",
+          "null"
+        ],
+        "format": "double",
+        "default": null
+      }
+    },
+    "additionalProperties": false,
+    "$defs": {
+      "MutatorConfiguration": {
+        "description": "The settings of a single mutator.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "Enable or disable the mutator.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "enabled"
+        ]
       }
     }
   },

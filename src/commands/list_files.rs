@@ -48,6 +48,7 @@ enum Command {
     Formatter,
     Analyzer,
     Guard,
+    Mutate,
 }
 
 /// Display all files that will be scanned given the current configuration
@@ -68,7 +69,7 @@ pub struct ListFilesCommand {
     /// If given, the exclude rules for that command are taken into
     /// consideration. Otherwise, only the `sources` configuration is used.
     ///
-    /// Available commands: linter, formatter, analyzer, guard.
+    /// Available commands: linter, formatter, analyzer, guard, mutate.
     #[arg(long, value_enum)]
     command: Option<Command>,
 
@@ -117,6 +118,7 @@ impl ListFilesCommand {
                 Command::Formatter => orchestrator.add_exclude_patterns(configuration.formatter.excludes.iter()),
                 Command::Analyzer => orchestrator.add_exclude_patterns(configuration.analyzer.excludes.iter()),
                 Command::Guard => orchestrator.add_exclude_patterns(configuration.guard.excludes.iter()),
+                Command::Mutate => orchestrator.add_exclude_patterns(configuration.mutate.excludes.iter()),
             }
         }
 

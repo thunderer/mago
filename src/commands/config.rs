@@ -37,6 +37,7 @@ use crate::config::analyzer::AnalyzerConfiguration;
 use crate::config::extension::ExtensionHostConfiguration;
 use crate::config::formatter::FormatterConfiguration;
 use crate::config::linter::LinterConfiguration;
+use crate::config::mutate::MutateConfiguration;
 use crate::config::parser::ParserConfiguration;
 use crate::config::source::SourceConfiguration;
 use crate::config::twig::TwigConfiguration;
@@ -63,6 +64,7 @@ enum ConfigSection {
     #[value(name = "twig.linter")]
     TwigLinter,
     Analyzer,
+    Mutate,
     Parser,
     Baseline,
 }
@@ -107,7 +109,7 @@ pub struct ConfigCommand {
     /// Instead of showing the entire configuration, focus on just one section.
     ///
     /// Available sections: source, extension-hosts, linter, formatter, analyzer,
-    /// parser, and baseline.
+    /// mutate, parser, and baseline.
     #[arg(long, value_enum)]
     show: Option<ConfigSection>,
 
@@ -214,6 +216,13 @@ impl ConfigCommand {
                         serde_json::to_string_pretty(&configuration.analyzer)?
                     }
                 }
+                ConfigSection::Mutate => {
+                    if self.default {
+                        serde_json::to_string_pretty(&MutateConfiguration::default())?
+                    } else {
+                        serde_json::to_string_pretty(&configuration.mutate)?
+                    }
+                }
                 ConfigSection::Parser => {
                     if self.default {
                         serde_json::to_string_pretty(&ParserConfiguration::default())?
@@ -265,6 +274,7 @@ mod tests {
             "twig.formatter": schema_for!(TwigFormatterConfiguration),
             "twig.linter": schema_for!(TwigLinterConfiguration),
             "analyzer": schema_for!(AnalyzerConfiguration),
+            "mutate": schema_for!(MutateConfiguration),
             "parser": schema_for!(ParserConfiguration),
             "baseline": schema_for!(Baseline),
         });

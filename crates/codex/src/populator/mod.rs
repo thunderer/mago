@@ -658,6 +658,57 @@ fn populate_constant(
     constant.flags |= MetadataFlags::POPULATED;
 }
 
+/// Populates fresh entries of a codebase whose other entries are populated, in time that depends on these entries only.
+///
+/// The entries replace entries of the same names, except for closures and anonymous classes. The result is the one of
+/// [`populate_codebase`] on the whole codebase if these conditions hold:
+///
+/// - No name, kind, ancestor, or class alias differs from the replaced entries.
+/// - `class_likes` has every descendant of a class-like that it has.
+/// - The replaced entries have the same types, because an unrelated class can compare them with its own.
+/// - The links from the ancestors to a replaced anonymous class are gone.
+pub fn populate_codebase_entries(
+    codebase: &mut CodebaseMetadata,
+    class_likes: &WordSet,
+    function_likes: &[SymbolIdentifier],
+    constants: &[Word],
+) {
+    let mut references = SymbolReferences::new();
+    for name in class_likes {
+        if let Some(metadata) = codebase.class_likes.get_mut(name) {
+            metadata.reset_for_population();
+        }
+    }
+
+    let mut seeds = methods::OverrideSeeds::default();
+    for name in sorter::sort_class_likes(codebase, class_likes) {
+        hierarchy::populate_class_like_metadata_iterative(name, codebase, &mut references, &mut seeds);
+    }
+
+    for key in function_likes {
+        if let Some(metadata) = codebase.function_likes.get_mut(key) {
+            let source = ReferenceSource::Symbol(true, key.1);
+            signatures::populate_function_like_metadata(metadata, &codebase.symbols, &source, &mut references, true);
+        }
+    }
+
+    for name in class_likes {
+        if let Some(metadata) = codebase.class_likes.get_mut(name) {
+            hierarchy::populate_class_like_types(*name, metadata, &codebase.symbols, &mut references, true);
+        }
+    }
+
+    for name in constants {
+        if let Some(constant) = codebase.constants.get_mut(name) {
+            populate_constant(*name, constant, &codebase.symbols, &mut references, true);
+        }
+    }
+
+    descendants::link(codebase, class_likes);
+    docblock::inherit_method_docblocks(codebase, &WordSet::default(), Some(class_likes), false);
+    docblock::inherit_property_docblocks(codebase, &WordSet::default(), Some(class_likes), false);
+}
+
 #[cfg(test)]
 mod tests {
     use std::borrow::Cow;

@@ -127,11 +127,15 @@ publish $CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE="allow":
     cargo publish -p mago-prelude
     cargo publish -p mago-algebra
     cargo publish -p mago-guard
+    cargo publish -p mago-mutator
+    cargo publish -p mago-mutant-runner
     cargo publish -p mago-extension
     cargo publish -p mago-analyzer
     cargo publish -p mago-linter
     cargo publish -p mago-twig-linter
     cargo publish -p mago-orchestrator
+    cargo publish -p mago-mutant-judge
+    cargo publish -p mago-mutation
     cargo publish -p mago-wasm
     cargo publish -p mago-server
     cargo publish

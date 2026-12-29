@@ -37,6 +37,8 @@ use rayon::ThreadPoolBuildError;
 
 use mago_analyzer::error::AnalysisError;
 use mago_database::error::DatabaseError;
+use mago_mutation::error::MutationError;
+use mago_mutator::configuration::ConfigurationError;
 use mago_orchestrator::OrchestratorError;
 use mago_php_version::PHPVersion;
 use mago_php_version::error::ParsingError;
@@ -541,5 +543,23 @@ impl From<OrchestratorError> for Error {
 impl From<VersionPinParseError> for Error {
     fn from(error: VersionPinParseError) -> Self {
         Self::InvalidProjectVersionPin(error)
+    }
+}
+
+/// Converts mutator configuration errors into CLI errors.
+impl From<ConfigurationError> for Error {
+    fn from(error: ConfigurationError) -> Self {
+        Self::InvalidArgument(error.to_string())
+    }
+}
+
+/// Converts mutation testing errors into CLI errors.
+impl From<MutationError> for Error {
+    fn from(error: MutationError) -> Self {
+        match error {
+            MutationError::Invalid(message) => Self::InvalidArgument(message),
+            MutationError::Json(error) => Self::Json(error),
+            MutationError::Orchestrator(error) => Self::Orchestrator(error),
+        }
     }
 }

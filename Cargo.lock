@@ -1455,6 +1455,10 @@ dependencies = [
  "mago-formatter",
  "mago-guard",
  "mago-linter",
+ "mago-mutant-judge",
+ "mago-mutant-runner",
+ "mago-mutation",
+ "mago-mutator",
  "mago-names",
  "mago-orchestrator",
  "mago-php-version",
@@ -1794,6 +1798,102 @@ dependencies = [
  "serde_json",
  "strum",
  "tracing",
+]
+
+[[package]]
+name = "mago-mutant-judge"
+version = "1.74.1"
+dependencies = [
+ "foldhash",
+ "indoc",
+ "mago-allocator",
+ "mago-analyzer",
+ "mago-codex",
+ "mago-database",
+ "mago-formatter",
+ "mago-guard",
+ "mago-linter",
+ "mago-mutator",
+ "mago-names",
+ "mago-orchestrator",
+ "mago-php-version",
+ "mago-prelude",
+ "mago-reporting",
+ "mago-semantics",
+ "mago-span",
+ "mago-syntax",
+ "mago-word",
+ "pretty_assertions",
+ "rayon",
+ "tempfile",
+ "tracing",
+]
+
+[[package]]
+name = "mago-mutant-runner"
+version = "1.74.1"
+dependencies = [
+ "indoc",
+ "libc",
+ "mago-allocator",
+ "mago-database",
+ "mago-mutator",
+ "mago-names",
+ "mago-php-version",
+ "mago-span",
+ "mago-syntax",
+ "mago-text-edit",
+ "pretty_assertions",
+ "rayon",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tracing",
+]
+
+[[package]]
+name = "mago-mutation"
+version = "1.74.1"
+dependencies = [
+ "diffy",
+ "indicatif",
+ "mago-allocator",
+ "mago-bytes",
+ "mago-database",
+ "mago-mutant-judge",
+ "mago-mutant-runner",
+ "mago-mutator",
+ "mago-names",
+ "mago-orchestrator",
+ "mago-php-version",
+ "mago-reporting",
+ "mago-syntax",
+ "pretty_assertions",
+ "rayon",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "mago-mutator"
+version = "1.74.1"
+dependencies = [
+ "indoc",
+ "mago-allocator",
+ "mago-collector",
+ "mago-database",
+ "mago-names",
+ "mago-php-version",
+ "mago-reporting",
+ "mago-semantics",
+ "mago-span",
+ "mago-syntax",
+ "mago-text-edit",
+ "mago-word",
+ "pretty_assertions",
+ "rayon",
+ "xxhash-rust",
 ]
 
 [[package]]

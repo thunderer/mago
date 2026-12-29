@@ -22,6 +22,7 @@ use mago_syntax::cst::Node;
 use mago_syntax::cst::PartialArgument;
 use mago_syntax::cst::Statement;
 use mago_word::Word;
+use mago_word::empty_word;
 use mago_word::word;
 
 use crate::Context;
@@ -32,6 +33,7 @@ use crate::context::block::BlockContext;
 use crate::error::AnalysisError;
 use crate::plugin::HookAction;
 use crate::plugin::context::HookContext;
+use crate::replay::analyze_function;
 use crate::utils::docblock::populate_docblock_variables;
 use crate::utils::docblock::populate_docblock_variables_excluding;
 use crate::utils::docblock::populate_docblock_variables_keeping;
@@ -210,7 +212,7 @@ impl<'ast, 'arena> Analyzable<'ast, 'arena> for Statement<'arena> {
 
                 context.scope.add(NameKind::Function, function_name, &None::<&str>);
 
-                function.analyze(context, block_context, artifacts)
+                analyze_function(function, (empty_word(), empty_word()), context, block_context, artifacts)
             }
             Statement::Block(block) => {
                 analyze_statements(block.statements.as_slice(), context, block_context, artifacts)

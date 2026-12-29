@@ -4,6 +4,7 @@ use mago_codex::metadata::class_like::ClassLikeMetadata;
 use mago_codex::metadata::flags::MetadataFlags;
 use mago_codex::metadata::property::PropertyMetadata;
 use mago_codex::ttype::atomic::TAtomic;
+use mago_database::file::FileId;
 use mago_php_version::feature::Feature;
 use mago_reporting::Annotation;
 use mago_reporting::Issue;
@@ -18,6 +19,7 @@ use crate::code::IssueCode;
 use crate::context::Context;
 use crate::context::block::BlockContext;
 use crate::expression::assignment::PropertyWriteKind;
+use crate::replay::SourceEdit;
 use crate::statement::class_like::initialization::compute_class_initializer_initializations;
 use crate::statement::class_like::initialization::compute_transitive_initializations;
 
@@ -796,4 +798,20 @@ where
     }
 
     context.collector.report_with_code(IssueCode::PossiblyInvalidPropertyWrite, issue);
+}
+
+impl PendingReadonlyPropertyWrite {
+    /// Returns the same write in a version of the file with an edit.
+    pub(crate) fn shifted(&self, edit: &SourceEdit, file_id: FileId) -> Self {
+        let mut write = self.clone();
+        for span in [Some(&mut write.access_span), Some(&mut write.member_span), write.definition_span.as_mut()] {
+            if let Some(span) = span
+                && span.file_id == file_id
+            {
+                edit.shift_span(span);
+            }
+        }
+
+        write
+    }
 }

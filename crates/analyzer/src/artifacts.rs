@@ -166,6 +166,10 @@ impl AnalysisArtifacts {
         self.retain_completed_expression_types || self.expression_type_checkpoints.has_visible_checkpoints()
     }
 
+    pub(crate) fn has_expression_type_checkpoints(&self) -> bool {
+        self.expression_type_checkpoints.has_visible_checkpoints()
+    }
+
     pub(crate) fn retains_completed_expression_types(&self) -> bool {
         self.retain_completed_expression_types
     }

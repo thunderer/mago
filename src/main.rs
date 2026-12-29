@@ -21,6 +21,7 @@
 //! - `mago analyze`: Perform static analysis
 //! - `mago format`: Format PHP code
 //! - `mago guard`: Enforce architectural rules
+//! - `mago mutate`: Run mutation testing
 //! - `mago cst`: Display the concrete syntax tree
 //! - `mago list-files`: List all files that would be processed
 //! - `mago self-update`: Update Mago to the latest version
@@ -360,6 +361,7 @@ pub fn run(main_start: Instant) -> Result<ExitCode, Error> {
         MagoCommand::Cst(cmd) => cmd.execute(configuration, arguments.colors),
         MagoCommand::Analyze(cmd) => cmd.execute(configuration, arguments.colors).map(|outcome| outcome.exit_code),
         MagoCommand::Guard(cmd) => cmd.execute(configuration, arguments.colors).map(|outcome| outcome.exit_code),
+        MagoCommand::Mutate(cmd) => cmd.execute(configuration, arguments.colors),
         MagoCommand::InspectBaseline(cmd) => cmd.execute(configuration, arguments.colors),
         MagoCommand::GenerateCompletions(cmd) => cmd.execute(),
         MagoCommand::LanguageServer(cmd) => cmd.execute(configuration, options),

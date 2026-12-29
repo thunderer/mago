@@ -1,0 +1,35 @@
+[package]
+name = "mago-mutation"
+description = "Tests the mutants of a PHP project, scores the result, and reports the mutants that no test kills."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mago-bytes = { workspace = true }
+mago-database = { workspace = true }
+mago-mutant-judge = { workspace = true }
+mago-mutant-runner = { workspace = true }
+mago-mutator = { workspace = true }
+mago-orchestrator = { workspace = true }
+mago-reporting = { workspace = true }
+mago-syntax = { workspace = true }
+indicatif = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+mago-allocator = { workspace = true }
+mago-names = { workspace = true }
+mago-php-version = { workspace = true }
+diffy = { workspace = true }
+pretty_assertions = { workspace = true }

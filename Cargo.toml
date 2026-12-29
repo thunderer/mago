@@ -195,6 +195,10 @@ mago-semantics = { path = "crates/semantics", version = "1.74.1" }
 mago-collector = { path = "crates/collector", version = "1.74.1", default-features = false }
 mago-database = { path = "crates/database", version = "1.74.1" }
 mago-guard = { path = "crates/guard", version = "1.74.1" }
+mago-mutation = { path = "crates/mutation", version = "1.74.1" }
+mago-mutant-judge = { path = "crates/mutant-judge", version = "1.74.1" }
+mago-mutant-runner = { path = "crates/mutant-runner", version = "1.74.1" }
+mago-mutator = { path = "crates/mutator", version = "1.74.1" }
 mago-orchestrator = { path = "crates/orchestrator", version = "1.74.1" }
 mago-extension = { path = "crates/extension", version = "1.74.1" }
 mago-server = { path = "crates/server", version = "1.74.1" }
@@ -292,6 +296,10 @@ mago-analyzer = { workspace = true }
 mago-algebra = { workspace = true }
 mago-codex = { workspace = true }
 mago-guard = { workspace = true, features = ["serde"] }
+mago-mutant-judge = { workspace = true }
+mago-mutant-runner = { workspace = true }
+mago-mutation = { workspace = true }
+mago-mutator = { workspace = true }
 mago-orchestrator = { workspace = true }
 mago-extension = { workspace = true }
 mago-server = { workspace = true }

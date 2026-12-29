@@ -167,6 +167,13 @@ impl CodebaseMetadata {
         self.class_like_alias_declarations.iter().map(|(alias, (target, span, _))| (*alias, *target, *span))
     }
 
+    /// Takes over the positions of the class alias declarations of `other`.
+    ///
+    /// Every alias of `other` needs a declaration here with the same target. The resolved aliases stay as they are.
+    pub fn move_class_like_alias_declarations(&mut self, other: &Self) {
+        self.class_like_alias_declarations.extend(other.class_like_alias_declarations.iter().map(|(k, v)| (*k, *v)));
+    }
+
     pub fn populate_class_like_aliases(&mut self) -> bool {
         if !self.class_like_aliases_dirty {
             return false;

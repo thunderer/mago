@@ -81,6 +81,7 @@ use crate::context::Context;
 use crate::context::block::BlockContext;
 use crate::error::AnalysisError;
 use crate::plugin::context::HookContext;
+use crate::replay::analyze_function;
 use crate::statement::attributes::analyze_class_like_attributes;
 use crate::statement::class_like::method_signature::SignatureCompatibilityIssue;
 use crate::statement::function_like::check_type_metadata;
@@ -1196,7 +1197,8 @@ where
                 enum_case.analyze(context, &mut block_context, artifacts)?;
             }
             ClassLikeMember::Method(method) => {
-                method.analyze(context, &mut block_context, artifacts)?;
+                let key = (class_like_metadata.name, ascii_lowercase_word(method.name.value));
+                analyze_function(method, key, context, &mut block_context, artifacts)?;
             }
             _ => {}
         }

@@ -106,6 +106,7 @@ use crate::config::formatter::FormatterConfiguration;
 use crate::config::guard::GuardConfiguration;
 use crate::config::language_server::LanguageServerConfiguration;
 use crate::config::linter::LinterConfiguration;
+use crate::config::mutate::MutateConfiguration;
 use crate::config::parser::ParserConfiguration;
 use crate::config::source::SourceConfiguration;
 use crate::config::twig::TwigConfiguration;
@@ -119,6 +120,7 @@ pub mod formatter;
 pub mod guard;
 pub mod language_server;
 pub mod linter;
+pub mod mutate;
 pub mod parser;
 pub mod source;
 pub mod twig;
@@ -175,7 +177,7 @@ enum ExtendsDirective {
 /// The main configuration structure for Mago CLI.
 ///
 /// Aggregates all settings: top-level scalars (`php-version`, `threads`, …) plus
-/// service-specific sub-configurations (linter, analyzer, formatter, guard, parser).
+/// service-specific sub-configurations (linter, analyzer, formatter, guard, mutate, parser).
 ///
 /// Loaded by [`Configuration::load`]; see the [module-level documentation](self) for the
 /// full precedence order and `extends` semantics. Strict validation via
@@ -349,6 +351,13 @@ pub struct Configuration {
     /// if not specified in the config file.
     #[serde(default)]
     pub guard: GuardConfiguration,
+
+    /// Mutation testing configuration.
+    ///
+    /// Selects the mutators and the files that `mago mutate` uses. Defaults to an empty
+    /// configuration if not specified in the config file.
+    #[serde(default)]
+    pub mutate: MutateConfiguration,
 
     /// Editor URL template for OSC 8 terminal hyperlinks on file paths in diagnostics.
     ///
@@ -650,7 +659,7 @@ impl Configuration {
     ///
     /// This constructor initializes a configuration with sensible defaults suitable
     /// for immediate use. All service-specific configurations (linter, formatter,
-    /// analyzer, guard) use their default settings.
+    /// analyzer, guard, mutate) use their default settings.
     ///
     /// # Default Values
     ///
@@ -663,6 +672,7 @@ impl Configuration {
     /// - **formatter**: Default formatter configuration
     /// - **analyzer**: Default analyzer configuration
     /// - **guard**: Default guard configuration
+    /// - **mutate**: Default mutation testing configuration
     ///
     /// This method is primarily used as the starting point for configuration loading,
     /// with values subsequently overridden by config files and environment variables.
@@ -696,6 +706,7 @@ impl Configuration {
             twig: None,
             analyzer: AnalyzerConfiguration::default(),
             guard: GuardConfiguration::default(),
+            mutate: MutateConfiguration::default(),
             editor_url: None,
             config_file: None,
             config_file_is_explicit: false,
@@ -727,6 +738,7 @@ impl Configuration {
             "formatter": self.formatter.to_value(),
             "analyzer": self.analyzer,
             "guard": self.guard,
+            "mutate": self.mutate,
         });
 
         if let Some(twig) = &self.twig {
